@@ -469,7 +469,7 @@
       </div>
       <p class="rise-note" id="riseNote">Precio de lanzamiento para las 5 primeras licencias. En cuanto se venda la 5.ª, sube a 249&nbsp;$.</p>
 
-      <a class="btn btn-primary buy-btn" id="buyBtn" href="mailto:antonioferrergarcia2013@gmail.com?subject=Licencia%20de%20por%20vida%20%E2%80%94%20Carruseles%20TikTok%20(99%20%24)&amp;body=Hola%2C%20quiero%20comprar%20la%20licencia%20de%20por%20vida%20de%20la%20herramienta%20de%20carruseles%20de%20TikTok%20al%20precio%20actual%20de%2099%20%24.">Comprar licencia — <span class="js-price">99&nbsp;$</span></a>
+      <a class="btn btn-primary buy-btn" id="buyBtn" href="https://buy.stripe.com/aFa8wHgJec9q6xBdL07EQ04" target="_blank" rel="noopener">Comprar licencia — <span class="js-price">99&nbsp;$</span></a>
 
       <ul class="checklist" style="margin-top:20px">
         <li><span class="check-ico">✓</span><span>El flujo <strong>«Roba como un artista»</strong>: biblioteca de <strong>10 carruseles reales verificados</strong>, con su enlace a TikTok y sus visualizaciones, para copiar su estructura al editor + botón para buscar más virales en TikTok</span></li>
@@ -1105,9 +1105,9 @@
     }
 
     var buy = $('buyBtn');
-    buy.href = 'mailto:antonioferrergarcia2013@gmail.com?subject='
-      + encodeURIComponent('Licencia de por vida — Carruseles TikTok (' + currentPrice + ' $)')
-      + '&body=' + encodeURIComponent('Hola, quiero comprar la licencia de por vida de la herramienta de carruseles de TikTok al precio actual de ' + currentPrice + ' $.');
+    buy.href = 'https://buy.stripe.com/aFa8wHgJec9q6xBdL07EQ04';
+    buy.target = '_blank';
+    buy.rel = 'noopener';
   }
   renderPricing();
 
