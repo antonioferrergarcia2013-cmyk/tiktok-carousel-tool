@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0b0b0e" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="icon" href="data:," />
+<title>Herramienta de TikTok — Creador de Carruseles</title>
+<script defer src="https://www.ship-or-die.com/hackathon/verify.js" data-site="148b03fb297e9ca68d30422587e227d344cf586d"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0e; --panel:#131318; --panel2:#1a1a21; --line:#26262f; --line2:#33333f;
+    --text:#f4f4f6; --muted:#9a9aa8; --muted2:#6e6e7c;
+    --pink:#fe2c55; --cyan:#25f4ee; --yellow:#ffd60a; --green:#2ee06f;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  button,[role="button"],select,input,textarea{font-family:inherit}
+  button,select,input[type="text"]{min-height:40px}
+  a{color:var(--cyan)}
+  .topbar{position:sticky;top:0;z-index:20;background:rgba(11,11,14,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:-.02em;font-size:18px}
+  .logo-mark{width:34px;height:34px;border-radius:10px;background:#000;border:1px solid var(--line2);display:grid;place-items:center;position:relative;overflow:hidden}
+  .logo-mark::before{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:var(--cyan);left:4px;top:6px;mix-blend-mode:screen;opacity:.9}
+  .logo-mark::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:var(--pink);right:4px;bottom:6px;mix-blend-mode:screen;opacity:.95}
+  .logo small{display:block;font-family:'Inter',sans-serif;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.02em}
+  .top-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .btn{border:1px solid var(--line2);background:var(--panel2);color:var(--text);padding:9px 14px;border-radius:999px;font-weight:600;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:40px}
+  .btn:hover{border-color:#4a4a5a}
+  .btn-primary{background:var(--pink);border-color:var(--pink);color:#fff}
+  .btn-primary:hover{background:#ff3d67;border-color:#ff3d67}
+  .btn-cyan{background:#0e2a2a;border-color:#1d4d4a;color:#bffcfa}
+  .layout{max-width:1440px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-template-columns:300px 1fr 340px;gap:18px;align-items:start}
+  .layout>*{min-width:0}
+  .panel{min-width:0}
+  .tpl>span:last-child{min-width:0;flex:1}
+  .tpl h3,.tpl p{overflow-wrap:break-word;word-break:break-word}
+  .tabs{min-width:0}.tab{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  @media(max-width:1100px){.layout{grid-template-columns:280px 1fr}.col-editor{grid-column:1/-1}}
+  @media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr);padding:14px 12px 32px}.topbar{padding:10px 12px}.logo{font-size:16px;min-width:0}.logo small{white-space:normal}.top-actions{margin-left:0;width:100%}.top-actions .btn{flex:1;justify-content:center}}
+  /* ===== MÓVIL WEB — usable con una mano, sin zoom ni scroll lateral ===== */
+  .mobile-bar{display:none}
+  @media(max-width:760px){
+    html{-webkit-text-size-adjust:100%}
+    body{overflow-x:hidden;padding-bottom:76px}
+    .layout{display:flex;flex-direction:column;gap:16px;padding:12px 10px 20px}
+    .layout>*{width:100%;max-width:100%}
+    .layout>.stage{order:1}
+    .layout>.col-editor{order:2}
+    .layout>aside:first-child{order:3}
+    .topbar{position:sticky;top:0;padding:10px 12px calc(10px + env(safe-area-inset-top,0px));gap:10px}
+    .logo{gap:8px}.logo small{font-size:11px;line-height:1.3}
+    .top-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .top-actions .btn{min-height:46px;font-size:13px;padding:10px 8px;text-align:center}
+    .top-actions #btnExportAll{grid-column:1/-1;min-height:50px;font-size:14px}
+    .panel{border-radius:18px}
+    .panel-head{padding:14px 14px 8px}
+    .panel-body{padding:0 12px 16px}
+    /* Vista previa: protagonista en móvil */
+    .stage{gap:12px}
+    .phone{width:min(92vw,360px);border-width:4px;border-radius:24px;touch-action:pan-y}
+    .slide-view{padding:22px 18px 64px}
+    .slide-title{line-height:1.08}
+    .progress{width:min(92vw,360px)}
+    .stat-grid{width:100%!important}
+    .stat{padding:10px 6px}.stat b{font-size:17px}
+    .strip{gap:8px;padding-bottom:12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+    .thumb,.add-slide{width:58px;height:90px;scroll-snap-align:start}
+    /* Editor táctil: objetivos grandes y sin zoom en iOS (16px) */
+    .field textarea,.field input[type="text"],.search,select.sel{font-size:16px!important;padding:13px 12px;min-height:48px}
+    .field textarea{min-height:88px}
+    .field label{font-size:12.5px}
+    .btn,.chip,.tab{min-height:46px}
+    .tab{font-size:13.5px;padding:10px 4px}
+    .swatches{gap:8px}.sw{height:52px;border-radius:12px}
+    .seg button{min-height:44px;font-size:14px}
+    input[type="range"]{min-height:44px}
+    .mini-actions{grid-template-columns:1fr 1fr 1fr}
+    .mini-actions .btn,.row .btn{min-height:46px}
+    .tpl{padding:14px 12px;min-height:72px}
+    .hook{padding:13px 12px;min-height:52px}
+    .hook strong{font-size:14.5px}
+    .caption-box{font-size:14px}
+    /* Barra inferior fija móvil */
+    .mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(11,11,14,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line2);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));gap:8px}
+    .mobile-bar button{flex:1;border-radius:999px;border:1px solid var(--line2);background:var(--panel2);color:#fff;font-weight:700;font-size:13px;min-height:50px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+    .mobile-bar button.primary{background:var(--pink);border-color:var(--pink);flex:1.25}
+    .mobile-bar button:active{transform:scale(.98)}
+    .toast{bottom:86px}
+  }
+  @media(max-width:380px){
+    .phone{width:94vw}
+    .top-actions{grid-template-columns:1fr}
+    .mini-actions{grid-template-columns:1fr 1fr}
+  }
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .panel-head{padding:14px 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .panel-head h2{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+  .panel-head span{font-size:12px;color:var(--muted)}
+  .panel-body{padding:0 14px 16px}
+  .tabs{display:flex;gap:6px;padding:0 14px 12px}
+  .tab{flex:1;padding:9px 6px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:600;font-size:13px;cursor:pointer;min-height:38px}
+  .tab.active{background:#fff;color:#000;border-color:#fff}
+  .tpl{display:flex;gap:12px;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;cursor:pointer;color:var(--text)}
+  .tpl:hover{border-color:#454556}
+  .tpl.active{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink) inset}
+  .tpl-thumb{width:52px;height:78px;border-radius:8px;flex-shrink:0;display:flex;flex-direction:column;justify-content:flex-end;padding:6px;color:#fff;font-weight:800;font-size:9px;line-height:1.15}
+  .tpl h3{margin:0 0 3px;font-size:14px;font-family:'Plus Jakarta Sans',sans-serif}
+  .tpl p{margin:0;font-size:12.5px;line-height:1.45;color:var(--muted)}
+  .tpl-meta{margin-top:6px;font-size:11px;color:var(--cyan);font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+  .hook{width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px;cursor:pointer;color:var(--text)}
+  .hook:hover{border-color:#454556}
+  .hook strong{display:block;font-size:13.5px;line-height:1.4;font-weight:600}
+  .hook span{font-size:11.5px;color:var(--muted)}
+  .search{width:100%;background:#0f0f13;border:1px solid var(--line);border-radius:999px;padding:10px 14px;color:#fff;font-size:14px;margin-bottom:12px;outline:none}
+  .search:focus{border-color:var(--pink)}
+  select.sel{width:100%;background:#0f0f13;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:#fff;font-size:14px}
+  /* Preview */
+  .stage{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .phone-wrap{display:flex;align-items:center;gap:10px;width:100%;justify-content:center}
+  .nav-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--panel2);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
+  .nav-btn:disabled{opacity:.3;cursor:default}
+  .phone{width:min(360px,86vw);aspect-ratio:9/16;background:#000;border-radius:28px;border:6px solid #1e1e26;overflow:hidden;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  .slide-view{position:absolute;inset:0;display:flex;flex-direction:column;padding:28px 24px 72px;color:#fff;overflow:hidden}
+  .slide-view .bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .slide-view .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,.05) 40%,rgba(0,0,0,.72) 100%)}
+  .slide-content{position:relative;z-index:2;display:flex;flex-direction:column;height:100%}
+  .kicker{align-self:flex-start;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22);padding:6px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .kicker.center{align-self:center}
+  .slide-title{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;line-height:1.04;letter-spacing:-.02em;margin:14px 0 10px;text-wrap:balance}
+  .slide-body{font-size:15.5px;line-height:1.55;color:rgba(255,255,255,.92);white-space:pre-wrap}
+  .slide-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+  .dots{display:flex;gap:5px}
+  .dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}
+  .dot.on{background:#fff;width:18px;border-radius:999px}
+  .counter{font-size:12px;font-weight:700;background:rgba(0,0,0,.45);padding:5px 9px;border-radius:999px}
+  .tiktok-ui{position:absolute;right:10px;bottom:86px;z-index:3;display:flex;flex-direction:column;gap:14px;align-items:center;opacity:.95}
+  .tiktok-ui div{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:16px}
+  .progress{width:min(360px,86vw);height:4px;background:#22222a;border-radius:999px;overflow:hidden}
+  .progress i{display:block;height:100%;background:var(--pink);border-radius:999px;transition:width .25s}
+  .strip{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 10px;width:100%;scrollbar-width:thin}
+  .thumb{width:62px;height:96px;border-radius:10px;border:2px solid transparent;flex-shrink:0;position:relative;cursor:pointer;overflow:hidden;padding:0;background:#222}
+  .thumb.active{border-color:var(--pink)}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb-label{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-size:9px;font-weight:700;padding:12px 5px 5px;line-height:1.2;text-align:left}
+  .thumb-num{position:absolute;top:5px;left:5px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;font-weight:700;width:18px;height:18px;border-radius:50%;display:grid;place-items:center}
+  .add-slide{width:62px;height:96px;border-radius:10px;border:1.5px dashed var(--line2);background:transparent;color:var(--muted);font-size:22px;cursor:pointer;flex-shrink:0}
+  /* Editor */
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .field textarea,.field input[type="text"]{width:100%;background:#0f0f13;border:1px solid var(--line);border-radius:10px;color:#fff;padding:11px 12px;font-size:14.5px;line-height:1.45;outline:none;resize:vertical}
+  .field textarea:focus,.field input[type="text"]:focus{border-color:var(--pink)}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line2);background:var(--panel2);color:var(--text);padding:8px 11px;border-radius:999px;font-size:12.5px;font-weight:600;cursor:pointer;min-height:36px}
+  .chip.active{background:#fff;color:#000;border-color:#fff}
+  .swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .sw{height:44px;border-radius:10px;border:2px solid transparent;cursor:pointer;padding:0}
+  .sw.active{border-color:#fff;box-shadow:0 0 0 2px var(--pink)}
+  input[type="range"]{width:100%;accent-color:var(--pink);min-height:36px}
+  .seg{display:flex;background:#0f0f13;border:1px solid var(--line);border-radius:999px;padding:3px}
+  .seg button{flex:1;border:0;background:transparent;color:var(--muted);padding:8px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer;min-height:36px}
+  .seg button.active{background:#fff;color:#000}
+  .mini-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .divider{height:1px;background:var(--line);margin:16px 0}
+  .caption-box{background:#0f0f13;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13.5px;line-height:1.55;color:#e8e8ee;white-space:pre-wrap;word-break:break-word}
+  .checklist{list-style:none;margin:0;padding:0}
+  .checklist li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45;color:#d8d8e0}
+  .checklist li:last-child{border-bottom:0}
+  .check-ico{width:22px;height:22px;border-radius:50%;background:#123324;color:var(--green);display:grid;place-items:center;font-size:12px;flex-shrink:0;margin-top:1px;font-weight:800}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .stat b{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:18px}
+  .stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#fff;color:#000;padding:11px 16px;border-radius:999px;font-weight:600;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 30px rgba(0,0,0,.4);max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .hidden-file{display:none}
+  .hint{font-size:12px;color:var(--muted);line-height:1.5}
+  a.btn{text-decoration:none}
+  /* ===== Licencia de por vida / escalera de precios ===== */
+  .pricing{max-width:1440px;margin:0 auto;padding:2px 16px 44px}
+  .pricing-inner{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:grid;grid-template-columns:1fr 1.15fr;gap:34px}
+  .pricing-title{margin:0 0 8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:26px;font-weight:800;letter-spacing:-.02em}
+  .pricing-sub{margin:0;font-size:14.5px;line-height:1.6;color:#d8d8e0;max-width:46ch}
+  .pricing-sub strong{color:#fff}
+  .price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:20px 0 4px}
+  .price-now{font-family:'Plus Jakarta Sans',sans-serif;font-size:58px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .price-once{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--cyan)}
+  .rise-note{margin:0 0 18px;font-size:13.5px;color:var(--yellow);font-weight:600}
+  .buy-btn{width:100%;justify-content:center;min-height:52px;font-size:15.5px;border-radius:14px}
+  .sold-box{margin-top:22px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .sold-num{display:flex;align-items:baseline;gap:10px}
+  .sold-num b{font-family:'Plus Jakarta Sans',sans-serif;font-size:40px;font-weight:800;line-height:1}
+  .sold-num span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .sold-bar{height:8px;background:#26262f;border-radius:999px;overflow:hidden;margin:12px 0 10px}
+  .sold-bar i{display:block;height:100%;background:var(--pink);border-radius:999px}
+  .ladder-title{margin:2px 0 8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800}
+  .ladder{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .ladder-row{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--panel2);border-bottom:1px solid var(--line)}
+  .ladder-row:last-child{border-bottom:0}
+  .ladder-row.past{opacity:.45}
+  .ladder-row.now{background:#2a1220;box-shadow:inset 0 0 0 1px var(--pink)}
+  .ladder-when{display:flex;flex-direction:column;min-width:118px}
+  .ladder-when b{font-size:13.5px;font-family:'Plus Jakarta Sans',sans-serif}
+  .ladder-when small{font-size:12px;color:var(--muted)}
+  .ladder-price{margin-left:auto;font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:800;white-space:nowrap}
+  .ladder-tag{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:#33333f;color:var(--muted);white-space:nowrap}
+  .ladder-row.now .ladder-tag{background:var(--pink);color:#fff}
+  .ladder-tag.final{background:#0e2a2a;color:#bffcfa}
+  @media(max-width:900px){.pricing-inner{grid-template-columns:1fr;gap:26px}}
+  @media(max-width:760px){
+    .pricing{padding:2px 10px 30px}
+    .pricing-inner{padding:20px 16px;border-radius:18px}
+    .price-now{font-size:50px}
+    .ladder-when{min-width:96px}
+    .ladder-row{padding:12px 12px}
+    .buy-btn{min-height:54px}
+  }
+  /* ===== Roba como un artista / Biblioteca viral ===== */
+  .steal-steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  .steal-step{background:#0f0f13;border:1px solid var(--line);border-radius:12px;padding:10px}
+  .steal-step b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--cyan);margin-bottom:3px}
+  .steal-step span{font-size:12.5px;line-height:1.4;color:#d8d8e0}
+  .tiktok-search-btn{width:100%;justify-content:center;text-decoration:none;margin-bottom:6px;min-height:48px}
+  .viral-card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px}
+  .viral-card:hover{border-color:#454556}
+  .viral-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:7px}
+  .viral-badge{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:#2a1220;color:#ff8fa3;border:1px solid #4a2430}
+  .viral-badge.niche{background:#0e2a2a;color:#bffcfa;border-color:#1d4d4a}
+  .viral-badge.metric{background:#12260f;color:#a7f3a0;border-color:#274d1d}
+  .patterns-note{margin-top:14px;background:#0f0f13;border:1px solid var(--line);border-radius:14px;padding:14px}
+  .patterns-note>strong{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;color:#fff;margin-bottom:8px}
+  .patterns-note ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.55;color:#d8d8e0}
+  .patterns-note li{margin-bottom:4px}
+  .patterns-note li:last-child{margin-bottom:0}
+  .patterns-note strong{color:var(--yellow)}
+  .viral-card h3{margin:0 0 4px;font-size:14.5px;line-height:1.3;font-family:'Plus Jakarta Sans',sans-serif}
+  .viral-card p{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+  .viral-slides{margin:8px 0 0;padding-left:18px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+  .viral-slides li{margin-bottom:2px}
+  .viral-actions{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+  .viral-actions .btn{flex:1;justify-content:center;white-space:nowrap}
+  .viral-filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+  .viral-filters .chip{min-height:36px;padding:7px 11px;font-size:12px}
+  .viral-empty{background:#0f0f13;border:1px dashed var(--line2);border-radius:14px;padding:16px 14px;font-size:13px;line-height:1.55;color:var(--muted);margin-bottom:10px}
+  .viral-empty strong{color:#fff}
+  @media(max-width:760px){ .nav-btn{display:none} .phone{width:min(340px,92vw)} .steal-steps{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <div class="logo-mark" aria-hidden="true"></div>
+    <div>Carruseles TikTok<small>Copia la estructura viral · Rellena · Exporta en 1080 × 1920</small></div>
+  </div>
+  <div class="top-actions">
+    <a class="btn" href="#licencia">Licencia · <span class="js-price">99&nbsp;$</span></a>
+    <button class="btn" id="btnRandomHook" type="button">⚡ Hook aleatorio</button>
+    <button class="btn btn-cyan" id="btnCopyCaption" type="button">Copiar pie de publicación</button>
+    <button class="btn btn-primary" id="btnExportAll" type="button">↓ Exportar todo (.PNG)</button>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- LEFT: Templates + Hooks -->
+  <aside>
+    <section class="panel" aria-label="Estructuras virales">
+      <div class="panel-head"><h2>Estructuras virales</h2><span id="tplCount"></span></div>
+      <div class="tabs" role="tablist" aria-label="Tipo de contenido">
+        <button class="tab active" data-tab="virales" type="button">🔥 Virales</button>
+        <button class="tab" data-tab="templates" type="button">Plantillas</button>
+        <button class="tab" data-tab="hooks" type="button">Hooks</button>
+        <button class="tab" data-tab="niches" type="button">Nichos</button>
+      </div>
+
+      <div class="panel-body" id="tab-virales">
+        <p class="hint" style="margin:0 0 12px"><strong style="color:#fff">Roba como un artista:</strong> no inventes desde cero. Abajo tienes 10 carruseles <strong style="color:#fff">reales de TikTok, con su enlace y sus visualizaciones verificadas</strong>. Elige uno, copia su estructura y rellénala con tu contenido. Es el método de slideshow.sh.</p>
+        <div class="steal-steps">
+          <div class="steal-step"><b>1 · Elige nicho</b><span>Abajo, en Nichos, o deja el actual: <strong id="stealNicheName" style="color:#fff">Negocios y dinero</strong></span></div>
+          <div class="steal-step"><b>2 · Elige un viral</b><span>Toca un carrusel real de la biblioteca y míralo en TikTok.</span></div>
+          <div class="steal-step"><b>3 · Copia estructura</b><span>Pulsa «Copiar al editor» y se carga igual, slide a slide.</span></div>
+          <div class="steal-step"><b>4 · Rellena y exporta</b><span>Cambia textos y fotos por los tuyos y exporta en PNG.</span></div>
+        </div>
+        <a class="btn btn-primary tiktok-search-btn" id="btnTikTokSearch" href="https://www.tiktok.com/search?q=carrusel%20viral%20emprendimiento" target="_blank" rel="noopener noreferrer">🔍 Buscar carruseles virales en TikTok — <span id="tiktokSearchNiche">Negocios y dinero</span></a>
+        <p class="hint" style="margin:0 0 12px">Se abre TikTok con la búsqueda de tu nicho. Fíjate en los que más se repiten, guárdalos y vuelve aquí a copiar su estructura.</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+          <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px">Biblioteca viral · <span id="viralNicheLabel">Negocios y dinero</span></strong>
+          <span class="hint" id="viralCount"></span>
+        </div>
+        <div class="viral-filters" id="viralFilters" role="group" aria-label="Filtrar la biblioteca por nicho"></div>
+        <div id="viralList"></div>
+        <div class="patterns-note">
+          <strong>Patrones de estos 10 virales reales</strong>
+          <ul>
+            <li>Ganan los extremos: <strong>2 o 10 diapositivas</strong>, casi nada en el medio.</li>
+            <li><strong>Menos de 50 palabras</strong> en todo el carrusel.</li>
+            <li>Las <strong>fotos reales</strong> superan a las tarjetas de texto.</li>
+          </ul>
+        </div>
+        <p class="hint" style="margin:8px 0 0">«Ver en TikTok» abre el carrusel original de cada autor. La estructura se copia tal cual; el contenido lo pones tú, no copies textos de otros.</p>
+      </div>
+
+      <div class="panel-body" id="tab-templates" hidden>
+        <p class="hint" style="margin:0 0 12px">Estas son las estructuras que slideshow.sh y los creadores que más crecen repiten: gancho fuerte en la 1, tensión en el medio y cierre con guardado / comentario. Toca una para cargarla.</p>
+        <div id="templateList"></div>
+      </div>
+
+      <div class="panel-body" id="tab-hooks" hidden>
+        <input class="search" id="hookSearch" type="text" placeholder="Buscar hook… ej: error, nadie, deja de" aria-label="Buscar hooks" />
+        <div id="hookList"></div>
+      </div>
+
+      <div class="panel-body" id="tab-niches" hidden>
+        <label for="nicheSel" style="display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:7px">Tu nicho</label>
+        <select class="sel" id="nicheSel"></select>
+        <div style="height:12px"></div>
+        <div id="nicheInfo"></div>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:18px" aria-label="Checklist viral">
+      <div class="panel-head"><h2>Antes de publicar</h2></div>
+      <div class="panel-body">
+        <ul class="checklist">
+          <li><span class="check-ico">✓</span><span><strong>Slide 1 en menos de 3 segundos:</strong> si no se entiende el beneficio al instante, se desliza.</span></li>
+          <li><span class="check-ico">✓</span><span><strong>Una idea por slide.</strong> Texto grande, máximo 18–22 palabras por pantalla.</span></li>
+          <li><span class="check-ico">✓</span><span><strong>La penúltima slide crea curiosidad</strong> y la última pide guardar o comentar, no solo “sígueme”.</span></li>
+          <li><span class="check-ico">🎵</span><span><strong>Pon música en tendencia dentro de TikTok al publicar — obligatorio:</strong> los PNG que exportas <strong>no llevan sonido</strong>. Al subirlos en TikTok toca <strong>«Añadir sonido»</strong> antes de publicar, elige un audio en tendencia (el que tenga la flechita de tendencia o muchos vídeos recientes) y déjalo a volumen bajo de fondo. Sin ese paso el carrusel se publica en silencio y pierde alcance.</span></li>
+          <li><span class="check-ico">✓</span><span><strong>Publica y responde</strong> los 5 primeros comentarios en la primera hora.</span></li>
+        </ul>
+      </div>
+    </section>
+  </aside>
+
+  <!-- CENTER: Preview -->
+  <main class="stage" aria-label="Vista previa del carrusel">
+    <div class="stat-grid" style="width:min(560px,100%)">
+      <div class="stat"><b id="statSlides">0</b><span>Slides</span></div>
+      <div class="stat"><b id="statWords">0</b><span>Palabras</span></div>
+      <div class="stat"><b id="statRead">0s</b><span>Lectura est.</span></div>
+    </div>
+
+    <div class="phone-wrap">
+      <button class="nav-btn" id="prevBtn" type="button" aria-label="Slide anterior">‹</button>
+      <div class="phone" id="phone">
+        <div class="slide-view" id="slideView"></div>
+        <div class="tiktok-ui" aria-hidden="true"><div>♥</div><div>💬</div><div>↗</div></div>
+      </div>
+      <button class="nav-btn" id="nextBtn" type="button" aria-label="Slide siguiente">›</button>
+    </div>
+
+    <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+    <div style="width:100%;max-width:640px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px">
+        <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14px">Tu carrusel</strong>
+        <span class="hint" id="stripHint">Desliza la imagen o toca una miniatura</span>
+      </div>
+      <div class="strip" id="strip"></div>
+    </div>
+
+    <section class="panel" style="width:100%;max-width:640px" aria-label="Pie de publicación">
+      <div class="panel-head"><h2>Pie de publicación listo</h2><button class="btn" id="btnCopyCaption2" type="button" style="min-height:36px;padding:6px 12px">Copiar</button></div>
+      <div class="panel-body"><div class="caption-box" id="captionBox"></div></div>
+    </section>
+  </main>
+
+  <!-- RIGHT: Editor -->
+  <aside class="col-editor">
+    <section class="panel" style="margin-bottom:18px" aria-label="Generador de carruseles">
+      <div class="panel-head"><h2>Generador</h2><span>Tema → borrador completo</span></div>
+      <div class="panel-body">
+        <div class="field">
+          <label for="genTopic">Tema del carrusel</label>
+          <input type="text" id="genTopic" maxlength="70" placeholder="Ej: perder peso sin gimnasio" />
+        </div>
+        <div class="field">
+          <label for="genNiche">Nicho</label>
+          <select class="sel" id="genNiche"></select>
+        </div>
+        <div class="field">
+          <label for="genStruct">Estructura viral</label>
+          <select class="sel" id="genStruct"></select>
+        </div>
+        <button class="btn btn-primary" id="btnGenerate" type="button" style="width:100%;justify-content:center;min-height:48px;font-size:14.5px">⚡ Generar carrusel</button>
+        <p class="hint" style="margin:10px 0 0">Crea un borrador completo en el editor: un gancho de la biblioteca de 24 hooks adaptado a tu tema y los textos de cada slide según la estructura elegida. Después edita cada slide a tu gusto y exporta.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Editor de slide">
+      <div class="panel-head"><h2>Editar slide</h2><span id="editorPos">—</span></div>
+      <div class="panel-body">
+        <div class="field">
+          <label for="fKicker">Etiqueta superior</label>
+          <input type="text" id="fKicker" maxlength="42" placeholder="Ej: FINANZAS · ERROR Nº1" />
+        </div>
+        <div class="field">
+          <label for="fTitle">Titular — lo que se lee primero</label>
+          <textarea id="fTitle" rows="3" maxlength="110" placeholder="Escribe un titular que pare el pulgar…"></textarea>
+        </div>
+        <div class="field">
+          <label for="fBody">Texto de apoyo</label>
+          <textarea id="fBody" rows="4" maxlength="260" placeholder="Una idea clara. Frases cortas. Sin relleno."></textarea>
+        </div>
+
+        <div class="field">
+          <label>Fondo</label>
+          <div class="swatches" id="swatches"></div>
+          <div style="height:10px"></div>
+          <div class="row">
+            <label class="btn" for="imgInput" style="cursor:pointer">🖼 Subir foto de fondo</label>
+            <button class="btn" id="btnRemoveImg" type="button">Quitar foto</button>
+            <input class="hidden-file" type="file" id="imgInput" accept="image/*" />
+          </div>
+          <p class="hint" style="margin:8px 0 0">La foto se recorta sola a 9:16. Usa una foto vertical y con poco detalle detrás del texto.</p>
+        </div>
+
+        <div class="field">
+          <label for="fSize">Tamaño del titular · <span id="sizeVal">46</span>px</label>
+          <input type="range" id="fSize" min="30" max="64" step="1" value="46" />
+        </div>
+
+        <div class="field">
+          <label>Alineación</label>
+          <div class="seg" id="alignSeg">
+            <button type="button" data-align="left">Izquierda</button>
+            <button type="button" data-align="center">Centro</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="mini-actions">
+          <button class="btn" id="btnDup" type="button">Duplicar</button>
+          <button class="btn" id="btnMoveL" type="button">← Mover</button>
+          <button class="btn" id="btnMoveR" type="button">Mover →</button>
+        </div>
+        <div style="height:8px"></div>
+        <div class="row">
+          <button class="btn" id="btnExportOne" type="button" style="flex:1;justify-content:center">↓ Esta slide en PNG</button>
+          <button class="btn" id="btnDelete" type="button" style="color:#ff8fa3;border-color:#4a2430">Borrar slide</button>
+        </div>
+
+        <div class="divider"></div>
+        <p class="hint" style="margin:0">Exportación en <strong style="color:#fff">1080 × 1920</strong>, el tamaño exacto que TikTok no comprime de más. Sube las imágenes en orden: 01, 02, 03… y elige “Foto” al publicar. <strong style="color:#ffd60a">Recuerda:</strong> los PNG no llevan música — añade un sonido en tendencia con «Añadir sonido» dentro de TikTok antes de publicar.</p>
+      </div>
+    </section>
+  </aside>
+</div>
+
+<!-- LICENCIA DE POR VIDA -->
+<section class="pricing" id="licencia" aria-label="Licencia de por vida y precios">
+  <div class="pricing-inner">
+    <div>
+      <h2 class="pricing-title">Licencia de por vida</h2>
+      <p class="pricing-sub">Un solo pago y la herramienta es tuya para siempre. <strong>Sin suscripción</strong>, sin renovaciones y sin mensualidades: el mismo modelo de cobro que slideshow.sh.</p>
+
+      <div class="price-row">
+        <span class="price-now" id="priceNow">99&nbsp;$</span>
+        <span class="price-once">Pago único · Para siempre</span>
+      </div>
+      <p class="rise-note" id="riseNote">Precio de lanzamiento para las 5 primeras licencias. En cuanto se venda la 5.ª, sube a 249&nbsp;$.</p>
+
+      <a class="btn btn-primary buy-btn" id="buyBtn" href="mailto:antonioferrergarcia2013@gmail.com?subject=Licencia%20de%20por%20vida%20%E2%80%94%20Carruseles%20TikTok%20(99%20%24)&amp;body=Hola%2C%20quiero%20comprar%20la%20licencia%20de%20por%20vida%20de%20la%20herramienta%20de%20carruseles%20de%20TikTok%20al%20precio%20actual%20de%2099%20%24.">Comprar licencia — <span class="js-price">99&nbsp;$</span></a>
+
+      <ul class="checklist" style="margin-top:20px">
+        <li><span class="check-ico">✓</span><span>El flujo <strong>«Roba como un artista»</strong>: biblioteca de <strong>10 carruseles reales verificados</strong>, con su enlace a TikTok y sus visualizaciones, para copiar su estructura al editor + botón para buscar más virales en TikTok</span></li>
+        <li><span class="check-ico">✓</span><span>Las <strong>6 estructuras virales</strong> y la biblioteca de <strong>24 hooks</strong></span></li>
+        <li><span class="check-ico">✓</span><span>Los <strong>8 nichos</strong> con sus hashtags listos para el pie de publicación</span></li>
+        <li><span class="check-ico">✓</span><span><strong>Exportación ilimitada</strong> en PNG 1080 × 1920, en ordenador y en el móvil</span></li>
+        <li><span class="check-ico">✓</span><span><strong>Todas las mejoras futuras incluidas</strong>, sin pagar nunca más</span></li>
+      </ul>
+
+      <div class="sold-box">
+        <div class="sold-num"><b id="soldCount">0</b><span>Licencias vendidas</span></div>
+        <div class="sold-bar" aria-hidden="true"><i id="soldBar" style="width:0%"></i></div>
+        <p class="hint" id="soldHint" style="margin:0">Contador público desde el lanzamiento. Quedan <strong style="color:#fff" id="soldLeft">5</strong> licencias al precio actual.</p>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="ladder-title">Escalera de precios pública</h3>
+      <p class="hint" style="margin:0;font-size:13px">El precio sube <strong style="color:#fff">según las licencias vendidas</strong>, no por fechas: 99&nbsp;$ las 5 primeras, 249&nbsp;$ después y 299&nbsp;$ como precio final fijo. Sin sorpresas ni ofertas ocultas: esta es la escalera completa, anunciada desde el primer día.</p>
+      <div class="ladder" id="ladder"></div>
+      <p class="hint" style="margin:12px 0 0;font-size:13px">Quien compra antes paga menos, y su licencia vale para siempre al precio que pagó. Al llegar a 25 licencias vendidas, el precio se queda fijo en 299&nbsp;$.</p>
+    </div>
+  </div>
+</section>
+
+<nav class="mobile-bar" aria-label="Acciones rápidas móvil">
+  <button type="button" id="mBtnHook">⚡ Hook</button>
+  <button type="button" id="mBtnCaption">Copiar pie</button>
+  <button type="button" class="primary" id="mBtnExport">↓ Exportar PNG</button>
+</nav>
+
+<div class="toast" id="toast" role="status"></div>
+<canvas id="exportCanvas" width="1080" height="1920" style="display:none"></canvas>
+
+<script>
+(function(){
+  "use strict";
+
+  var GRADIENTS = [
+    {id:'negro-rosa', name:'Negro / Rosa', c1:'#0f0f14', c2:'#3d0a1e', accent:'#fe2c55'},
+    {id:'océano', name:'Océano', c1:'#06202b', c2:'#0a4d5c', accent:'#25f4ee'},
+    {id:'bosque', name:'Bosque', c1:'#0a1f14', c2:'#14532d', accent:'#2ee06f'},
+    {id:'atardecer', name:'Atardecer', c1:'#2b1206', c2:'#7c2d12', accent:'#ffb020'},
+    {id:'grafito', name:'Grafito', c1:'#111116', c2:'#2a2a35', accent:'#ffffff'},
+    {id:'vino', name:'Vino', c1:'#1f0714', c2:'#581c3a', accent:'#ff6b9d'},
+    {id:'arena', name:'Arena', c1:'#221a0e', c2:'#574425', accent:'#ffd60a'},
+    {id:'azul-noche', name:'Azul noche', c1:'#0a1030', c2:'#1e2a6b', accent:'#7aa2ff'},
+    {id:'menta', name:'Menta', c1:'#06231f', c2:'#0f4d43', accent:'#5eead4'},
+    {id:'coral', name:'Coral', c1:'#2a0d0d', c2:'#6b1f1f', accent:'#ff7a59'}
+  ];
+
+  var TEMPLATES = [
+    {
+      id:'error', name:'El error que todos cometen', desc:'Señalas un error, lo explicas y das la corrección: formato pensado para que se guarde y se comente.', meta:'6 slides · Guardados', grad:'negro-rosa',
+      slides:[
+        {kicker:'[NICHO] · ERROR Nº1', title:'Estás haciendo esto mal (y te cuesta dinero)', body:'El 90% empieza por aquí. Por eso no avanza.'},
+        {kicker:'EL PROBLEMA', title:'El error no es la falta de esfuerzo', body:'Es hacer lo difícil antes que lo importante. Orden equivocado = meses perdidos.'},
+        {kicker:'POR QUÉ PASA', title:'Nadie te enseñó el orden correcto', body:'Copias lo que ves en vídeos de 30 segundos, sin el contexto de lo que va antes.'},
+        {kicker:'LA CORRECCIÓN', title:'Haz esto primero, durante 7 días', body:'Un solo paso, repetido cada mañana. Nada más. Anota el resultado cada noche.'},
+        {kicker:'EL RESULTADO', title:'En una semana notas el cambio', body:'No es magia: es dejar de dispersarte. Guarda esto para repasarlo el día 3, cuando quieras rendirte.'},
+        {kicker:'TU TURNO', title:'¿Cuál de estos errores cometes tú?', body:'Déjalo en comentarios y te digo por dónde empezaría yo en tu caso.'}
+      ]
+    },
+    {
+      id:'lista', name:'Lista numerada — 5 cosas', desc:'Formato evergreen. Promesa clara en la 1 y la mejor idea guardada para el final.', meta:'7 slides · Alcance', grad:'océano',
+      slides:[
+        {kicker:'GUARDA ESTO', title:'5 cosas que ojalá hubiera sabido antes de empezar', body:'La nº 5 me habría ahorrado meses.'},
+        {kicker:'01 / 05', title:'La primera', body:'Escribe aquí la idea más contraintuitiva. La que nadie espera.'},
+        {kicker:'02 / 05', title:'La segunda', body:'Un ejemplo concreto vale más que 10 consejos genéricos.'},
+        {kicker:'03 / 05', title:'La tercera', body:'Lo que hace la gente que sí obtiene resultados, en silencio.'},
+        {kicker:'04 / 05', title:'La cuarta', body:'El detalle pequeño que cambia el resultado final.'},
+        {kicker:'05 / 05 · LA IMPORTANTE', title:'La que casi nadie aplica', body:'Por eso funciona. Si solo haces una de las cinco, que sea esta.'},
+        {kicker:'RESUMEN', title:'Guárdalo y repásalo mañana', body:'Comenta “LISTA” y te mando el orden exacto en el que yo las aplicaría.'}
+      ]
+    },
+    {
+      id:'mito', name:'Mito vs. Realidad', desc:'Contraste directo. Perfecto para nichos con mucha desinformación.', meta:'5 slides · Comentarios', grad:'bosque',
+      slides:[
+        {kicker:'MITO VS REALIDAD', title:'Te han mentido sobre esto', body:'Y esa mentira es justo lo que te frena.'},
+        {kicker:'EL MITO', title:'“Necesitas [lo difícil / caro / lento]”', body:'Suena lógico. Por eso todo el mundo lo repite sin comprobarlo.'},
+        {kicker:'LA REALIDAD', title:'Lo que funciona es mucho más simple', body:'Menos pasos, más constancia. Esto es lo que hacen los que avanzan.'},
+        {kicker:'LA PRUEBA', title:'Haz la prueba esta semana', body:'Aplica la versión simple 7 días y compara. Sin opinión: con datos.'},
+        {kicker:'CIERRE', title:'¿Tú de qué lado estás?', body:'Comenta MITO o REALIDAD y debatimos con respeto en los comentarios.'}
+      ]
+    },
+    {
+      id:'historia', name:'Historia en 6 actos', desc:'Storytelling corto: dónde estabas, qué cambió y qué aprendiste. Conecta y se comparte.', meta:'6 slides · Compartidos', grad:'atardecer',
+      slides:[
+        {kicker:'MI HISTORIA', title:'Hace un año estaba en cero', body:'Sin contactos, sin dinero y sin tener ni idea de por dónde empezar.'},
+        {kicker:'EL MOMENTO', title:'Todo cambió un martes cualquiera', body:'No fue un golpe de suerte. Fue una decisión pequeña que repetí cada día.'},
+        {kicker:'LO DIFÍCIL', title:'La parte que nadie cuenta', body:'Hubo semanas sin resultados. Casi lo dejo dos veces.'},
+        {kicker:'EL GIRO', title:'Lo que por fin funcionó', body:'Dejé de buscar el atajo y construí un sistema aburrido que no falla.'},
+        {kicker:'HOY', title:'Esto es lo que haría si empezara de nuevo', body:'Mismo sistema, sin los errores del primer año.'},
+        {kicker:'PARA TI', title:'Tu martes puede ser hoy', body:'Guarda esto para el día que quieras rendirte. Ese día llega para todos.'}
+      ]
+    },
+    {
+      id:'antes', name:'Antes / Después', desc:'Transformación visual y numérica. Ideal para fitness, dinero, orden, reformas y negocios.', meta:'4 slides · Prueba social', grad:'vino',
+      slides:[
+        {kicker:'ANTES', title:'Así estaba hace 90 días', body:'Describe el punto de partida con un número real: peso, ingresos, horas, lo que aplique.'},
+        {kicker:'EL CAMBIO', title:'Solo cambié 3 cosas', body:'1) …  2) …  3) …  Nada extremo, nada que no puedas repetir tú.'},
+        {kicker:'DESPUÉS', title:'Así está hoy', body:'El mismo número, 90 días después. La diferencia no es talento: es el sistema.'},
+        {kicker:'EMPIEZA HOY', title:'Tu día 1 puede ser hoy', body:'Comenta “EMPIEZO” y te digo cuál de las 3 cosas haría primero en tu caso.'}
+      ]
+    },
+    {
+      id:'checklist', name:'Checklist guardable', desc:'La slide que la gente guarda para consultar. Alto guardado = el algoritmo lo empuja días.', meta:'5 slides · Guardados', grad:'azul-noche',
+      slides:[
+        {kicker:'CHECKLIST', title:'Antes de [acción], revisa estas 5 cosas', body:'La mayoría falla en la nº 2 y ni lo sabe.'},
+        {kicker:'REVISAR · 1–2', title:'1 y 2: lo que casi todos saltan', body:'1) …\n2) … ← aquí está el fallo más común.'},
+        {kicker:'REVISAR · 3–4', title:'3 y 4: lo que marca la diferencia', body:'3) …\n4) …'},
+        {kicker:'REVISAR · 5', title:'5: el control final de 30 segundos', body:'Si esto no está, todo lo anterior no sirve de nada.'},
+        {kicker:'GUÁRDALO', title:'Guárdalo para tu próxima vez', body:'Y compártelo con esa persona que siempre falla en la nº 2.'}
+      ]
+    }
+  ];
+
+  var HOOKS = [
+    {t:'Deja de hacer [X]. Te está costando [resultado].', c:'Error / dolor'},
+    {t:'Nadie te cuenta esto sobre [tema] porque no vende cursos.', c:'Secreto'},
+    {t:'Hice [X] durante 30 días. Esto pasó.', c:'Experimento'},
+    {t:'El error nº1 en [nicho] no es el que crees.', c:'Error / dolor'},
+    {t:'Si estás empezando en [nicho], mira esto antes que nada.', c:'Principiantes'},
+    {t:'3 señales de que [X] va a salir mal (la 3ª es la clara).', c:'Lista'},
+    {t:'Lo que haría si tuviera que empezar [tema] desde cero hoy.', c:'Autoridad'},
+    {t:'Gasté [cantidad] en [X] para que tú no tengas que hacerlo.', c:'Prueba'},
+    {t:'[Número] cosas que ojalá hubiera sabido antes de [tema].', c:'Lista'},
+    {t:'Esto es legal, nadie lo hace y funciona en [nicho].', c:'Curiosidad'},
+    {t:'Tu problema no es [obvio]. Es [real].', c:'Reencuadre'},
+    {t:'Guarda esto: lo vas a necesitar el día que [situación].', c:'Guardado'},
+    {t:'La diferencia entre quien avanza y quien no, en [nicho]:', c:'Contraste'},
+    {t:'Probé el consejo más repetido de [nicho]. Resultado:', c:'Experimento'},
+    {t:'No necesitas [recurso caro]. Necesitas esto:', c:'Reencuadre'},
+    {t:'Hace un año no sabía ni [básico]. Hoy [resultado].', c:'Historia'},
+    {t:'Si [situación común], este carrusel te ahorra meses.', c:'Beneficio'},
+    {t:'El 90% hace [X] mal por este detalle de 10 segundos.', c:'Error / dolor'},
+    {t:'Pregunta incómoda sobre [tema] que nadie quiere responder:', c:'Comentarios'},
+    {t:'Orden correcto para [objetivo] (casi todos lo hacen al revés):', c:'Sistema'},
+    {t:'Lo que [experto / gente que gana] hace y no publica:', c:'Secreto'},
+    {t:'Antes de pagar por [X], prueba esto gratis 7 días.', c:'Beneficio'},
+    {t:'Señales de que vas por buen camino en [tema] (aunque no lo parezca):', c:'Motivación'},
+    {t:'Esto tarda 2 minutos y cambia cómo haces [X] para siempre.', c:'Beneficio'}
+  ];
+
+  var NICHES = {
+    'Negocios y dinero': {tags:'#emprendimiento #negocios #dinero #ventas #marketingdigital', angle:'Promesa: sistema, orden y números reales. Evita prometer ingresos sin prueba.', grad:'arena'},
+    'Fitness y salud': {tags:'#fitness #gymtok #salud #perderpeso #habitos', angle:'Promesa: constancia y proceso, no milagros. Antes/después con fechas funciona muy bien.', grad:'bosque'},
+    'Cocina y recetas': {tags:'#recetasfaciles #cocina #recetastiktok #comidacasera', angle:'Promesa: pocos ingredientes y resultado visible en la última slide.', grad:'coral'},
+    'Viajes': {tags:'#viajes #viajarbarato #traveltok #escapadas', angle:'Promesa: precios, errores a evitar y rutas guardables por días.', grad:'océano'},
+    'Tecnología e IA': {tags:'#tecnologia #inteligenciaartificial #ia #productividad #apps', angle:'Promesa: una herramienta, un uso concreto y el paso a paso en pantalla.', grad:'azul-noche'},
+    'Motivación y hábitos': {tags:'#motivacion #habitos #disciplina #crecimientopersonal', angle:'Promesa: historias cortas y sistemas aburridos que se repiten.', grad:'atardecer'},
+    'Belleza y estilo': {tags:'#belleza #skincare #maquillaje #beautytok', angle:'Promesa: rutina en orden, errores comunes y productos con alternativa barata.', grad:'vino'},
+    'Educación e idiomas': {tags:'#aprender #idiomas #ingles #estudiar #educacion', angle:'Promesa: el error que todos cometen y la corrección en una frase.', grad:'menta'}
+  };
+
+  var VIRAL_LIBRARY = [
+    {id:'vr-1', niche:'Fitness y salud', cat:'Fitness · Antes / después', author:'@stronger_gymapp', metric:'36.052.865 visualizaciones', hook:'before and after 1 year of being locked in at the gym', n:2, url:'https://www.tiktok.com/@stronger_gymapp/photo/7584849994226683158', struct:'Antes / después en 2 diapositivas: el antes y el después de 1 año de gimnasio.', grad:'bosque'},
+    {id:'vr-2', niche:'Fitness y salud', cat:'Fitness · 75 Hard', author:'@jessicamaedixon', metric:'1.910.276 visualizaciones', hook:'As a girl who completed 75 hard here are my 75 Medium Rules', n:2, url:'https://www.tiktok.com/@jessicamaedixon/photo/7453098112089869601', struct:'Productividad en 2 diapositivas: completó el reto 75 Hard y comparte su versión «75 Medium» de las reglas.', grad:'bosque'},
+    {id:'vr-3', niche:'Belleza y estilo', cat:'Moda · Outfit del día', author:'@lizukiii', metric:'11,9M visualizaciones', hook:'outfit of the day', n:9, url:'https://www.tiktok.com/@lizukiii/photo/7705466805166345504', struct:'Outfit del día en 9 diapositivas.', grad:'vino'},
+    {id:'vr-4', niche:null, cat:'Mascotas · Cámara trampa', author:'@corememoryarchives', metric:'8,5M visualizaciones', hook:'animals staring at the trail cam', n:10, url:'https://www.tiktok.com/@corememoryarchives/photo/7699954405646388494', struct:'10 diapositivas: animales mirando a la cámara trampa.', grad:'atardecer'},
+    {id:'vr-5', niche:null, cat:'Relaciones · Storytime', author:'@iamcoragreen', metric:'7,3M visualizaciones', hook:'I said i miss someone i used to see everyday', n:3, url:'https://www.tiktok.com/@iamcoragreen/photo/7705263301940251917', struct:'Storytime de relaciones en 3 diapositivas.', grad:'negro-rosa'},
+    {id:'vr-6', niche:null, cat:'Comparación · Tendencia', author:'@xyz.km.xyz', metric:'5,6M visualizaciones', hook:'everyone doing this trend', n:2, url:'https://www.tiktok.com/@xyz.km.xyz/photo/7705423669463403808', struct:'Comparación de una tendencia en 2 diapositivas.', grad:'azul-noche'},
+    {id:'vr-7', niche:'Belleza y estilo', cat:'Belleza · Transformación de piel', author:'@bellamaddd', metric:'937.931 visualizaciones', hook:"I can't", n:2, url:'https://www.tiktok.com/@bellamaddd/photo/7558429491605933333', struct:'Transformación de piel en 2 diapositivas.', grad:'coral'},
+    {id:'vr-8', niche:'Educación e idiomas', cat:'Educación · Condiciones oculares', author:'@lucasvisual', metric:'5,1M visualizaciones', hook:'How People With Different Eye Conditions See The World', n:10, url:'https://www.tiktok.com/@lucasvisual/photo/7699160264918256928', struct:'10 diapositivas: cómo se ve el mundo con distintas condiciones oculares.', grad:'menta'},
+    {id:'vr-9', niche:'Viajes', cat:'Viajes · Top 10 Croacia', author:'@mayrontrip', metric:'10,2K likes', hook:'Top 10 de Croacia', n:10, url:'https://www.tiktok.com/@mayrontrip/photo/7592149873735126294', struct:'Lista del 10 al 1 en 10 diapositivas, un lugar por diapositiva.', grad:'océano', itemsLabel:'Del 10 al 1', items:['Korčula','Pula','Krka','Zadar','Hvar','Rovinj','Zagreb','Plitvice','Split','Dubrovnik']},
+    {id:'vr-10', niche:'Negocios y dinero', cat:'Dinero · Ganar dinero online', author:'@digital.dammy', metric:'65,4K likes', hook:'10 consejos para ganar dinero online', n:10, url:'https://www.tiktok.com/@digital.dammy/photo/7631154853535878408', struct:'Lista del 1 al 10 en 10 diapositivas, un consejo por diapositiva.', grad:'arena', itemsLabel:'Del 1 al 10', items:['invierte en ti','aprende una habilidad digital','no dependas de un solo ingreso','documenta tu camino','usa el móvil para construir','rodéate de gente que construye','sé constante','prioriza tu tiempo','piensa a largo plazo','empieza ahora']}
+  ];
+
+  var TIKTOK_QUERIES = {
+    'Negocios y dinero':'carrusel viral emprendimiento negocios slideshow',
+    'Fitness y salud':'fitness slideshow carrusel viral gymtok',
+    'Cocina y recetas':'recetas slideshow carrusel viral cocina',
+    'Viajes':'viajes slideshow ruta carrusel viral traveltok',
+    'Tecnología e IA':'inteligencia artificial slideshow carrusel viral prompts',
+    'Motivación y hábitos':'habitos slideshow carrusel viral motivacion',
+    'Belleza y estilo':'skincare slideshow carrusel viral beautytok',
+    'Educación e idiomas':'aprender ingles slideshow carrusel viral idiomas'
+  };
+
+  var uid = 1;
+  function makeSlide(data, gradId){
+    return { id: uid++, kicker: data.kicker||'', title: data.title||'', body: data.body||'', grad: gradId||'negro-rosa', img: null, size: 46, align:'left' };
+  }
+
+  var state = {
+    templateId: 'error',
+    niche: 'Negocios y dinero',
+    slides: [],
+    current: 0
+  };
+
+  var viralFilter = 'Todos';
+
+  function loadTemplate(id){
+    var tpl = TEMPLATES.find(function(x){return x.id===id;});
+    if(!tpl) return;
+    state.templateId = id;
+    state.slides = tpl.slides.map(function(s){ return makeSlide(s, tpl.grad); });
+    state.current = 0;
+    renderAll();
+    toast('Plantilla cargada: ' + tpl.name);
+  }
+
+  function cur(){ return state.slides[state.current]; }
+
+  function gradById(id){ return GRADIENTS.find(function(g){return g.id===id;}) || GRADIENTS[0]; }
+
+  function $(id){ return document.getElementById(id); }
+
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+
+  /* ---------- Render: templates ---------- */
+  function renderTemplates(){
+    $('tplCount').textContent = TEMPLATES.length + ' listas';
+    $('templateList').innerHTML = TEMPLATES.map(function(tpl){
+      var g = gradById(tpl.grad);
+      var first = tpl.slides[0];
+      return '<button type="button" class="tpl'+(state.templateId===tpl.id?' active':'')+'" data-tpl="'+tpl.id+'">'
+        + '<span class="tpl-thumb" style="background:linear-gradient(160deg,'+g.c1+','+g.c2+')"><span>'+escapeHtml(first.title.slice(0,42))+'…</span></span>'
+        + '<span><h3>'+escapeHtml(tpl.name)+'</h3><p>'+escapeHtml(tpl.desc)+'</p><span class="tpl-meta">'+escapeHtml(tpl.meta)+'</span></span>'
+        + '</button>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tpl]'), function(b){
+      b.addEventListener('click', function(){ loadTemplate(b.getAttribute('data-tpl')); });
+    });
+  }
+
+  function renderHooks(filter){
+    var q = (filter||'').toLowerCase().trim();
+    var list = HOOKS.filter(function(h){ return !q || (h.t+' '+h.c).toLowerCase().indexOf(q)>-1; });
+    $('hookList').innerHTML = list.length ? list.map(function(h,i){
+      return '<button type="button" class="hook" data-hook="'+escapeHtml(h.t)+'"><strong>'+escapeHtml(h.t)+'</strong><span>'+escapeHtml(h.c)+' · Toca para ponerlo en la slide 1</span></button>';
+    }).join('') : '<p class="hint">Ningún hook coincide. Prueba con “error”, “deja” o “nadie”.</p>';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-hook]'), function(b){
+      b.addEventListener('click', function(){
+        if(!state.slides.length) loadTemplate('error');
+        state.slides[0].title = b.getAttribute('data-hook');
+        state.current = 0;
+        renderAll();
+        toast('Hook aplicado a la slide 1. Ahora personalízalo.');
+      });
+    });
+  }
+
+  function renderNiches(){
+    var sel = $('nicheSel');
+    sel.innerHTML = Object.keys(NICHES).map(function(n){ return '<option value="'+escapeHtml(n)+'"'+(state.niche===n?' selected':'')+'>'+escapeHtml(n)+'</option>'; }).join('');
+    var info = NICHES[state.niche];
+    $('nicheInfo').innerHTML = '<div class="caption-box" style="margin-bottom:10px">'+escapeHtml(info.angle)+'</div>'
+      + '<p class="hint" style="margin:0 0 6px">Hashtags que se añaden a tu pie de publicación:</p>'
+      + '<div class="caption-box">'+escapeHtml(info.tags)+'</div>';
+    var gsel = $('genNiche');
+    if(gsel){ gsel.innerHTML = sel.innerHTML; gsel.value = state.niche; }
+  }
+
+  function tiktokSearchUrl(niche){
+    var q = TIKTOK_QUERIES[niche] || ('carrusel viral ' + niche);
+    return 'https://www.tiktok.com/search?q=' + encodeURIComponent(q);
+  }
+  function renderVirales(){
+    if($('stealNicheName')) $('stealNicheName').textContent = state.niche;
+    if($('tiktokSearchNiche')) $('tiktokSearchNiche').textContent = state.niche;
+    if($('viralNicheLabel')) $('viralNicheLabel').textContent = 'reales verificados';
+    var btn = $('btnTikTokSearch');
+    if(btn) btn.href = tiktokSearchUrl(state.niche);
+    var filterEl = $('viralFilters');
+    if(filterEl){
+      var filterNames = ['Todos'].concat(Object.keys(NICHES));
+      filterEl.innerHTML = filterNames.map(function(n){
+        return '<button type="button" class="chip'+(viralFilter===n?' active':'')+'" data-viral-filter="'+escapeHtml(n)+'" aria-pressed="'+(viralFilter===n?'true':'false')+'">'+escapeHtml(n)+'</button>';
+      }).join('');
+      Array.prototype.forEach.call(filterEl.querySelectorAll('[data-viral-filter]'), function(b){
+        b.addEventListener('click', function(){ viralFilter = b.getAttribute('data-viral-filter'); renderVirales(); });
+      });
+    }
+    var filtered = viralFilter==='Todos' ? VIRAL_LIBRARY : VIRAL_LIBRARY.filter(function(v){ return v.niche===viralFilter; });
+    if($('viralCount')) $('viralCount').textContent = viralFilter==='Todos' ? (VIRAL_LIBRARY.length + ' con enlace') : (filtered.length + ' de ' + VIRAL_LIBRARY.length + ' con enlace');
+    if(!filtered.length){
+      $('viralList').innerHTML = '<div class="viral-empty"><strong>Sin carruseles de «'+escapeHtml(viralFilter)+'» todavía.</strong><br>La biblioteca verificada aún no tiene ningún carrusel de este nicho. Pulsa «Todos» para ver los '+VIRAL_LIBRARY.length+'.</div>';
+      return;
+    }
+    $('viralList').innerHTML = filtered.map(function(v){
+      var itemsHtml = '';
+      if(v.items){
+        itemsHtml = '<ol class="viral-slides">' + v.items.map(function(it, i){
+          var num = v.itemsLabel === 'Del 10 al 1' ? (v.items.length - i) : (i + 1);
+          return '<li><strong style="color:#e8e8ee">Nº ' + num + ':</strong> ' + escapeHtml(it) + '</li>';
+        }).join('') + '</ol>';
+      }
+      return '<article class="viral-card">'
+        + '<div class="viral-top"><span class="viral-badge">' + escapeHtml(v.cat) + '</span><span class="viral-badge metric">' + escapeHtml(v.metric) + '</span></div>'
+        + '<h3>&ldquo;' + escapeHtml(v.hook) + '&rdquo;</h3>'
+        + '<p>' + escapeHtml(v.author) + ' · ' + v.n + ' diapositivas</p>'
+        + '<p style="margin-top:4px">' + escapeHtml(v.struct) + '</p>'
+        + itemsHtml
+        + '<div class="viral-actions"><button type="button" class="btn btn-primary" data-viral="' + v.id + '">Copiar estructura al editor</button>'
+        + '<a class="btn" href="' + v.url + '" target="_blank" rel="noopener noreferrer">Ver en TikTok ↗</a></div>'
+        + '</article>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-viral]'), function(b){
+      b.addEventListener('click', function(){ loadViral(b.getAttribute('data-viral')); });
+    });
+  }
+  function viralEditorSlides(v){
+    if(v.items){
+      return v.items.map(function(it, i){
+        var num = v.itemsLabel === 'Del 10 al 1' ? (v.items.length - i) : (i + 1);
+        return {kicker: v.cat.toUpperCase() + ' · Nº ' + num, title: it, body: ''};
+      });
+    }
+    var out = [{kicker: v.cat.toUpperCase(), title: v.hook, body: ''}];
+    for(var i = 2; i <= v.n; i++){
+      out.push({kicker: 'SLIDE ' + i + ' DE ' + v.n, title: 'Tu foto y tu texto aquí', body: 'Sustituye esta slide por tu foto y tu texto corto.'});
+    }
+    return out;
+  }
+  function loadViral(id){
+    var v = VIRAL_LIBRARY.find(function(x){return x.id===id;});
+    if(!v) return;
+    state.templateId = 'viral-'+v.id;
+    state.slides = viralEditorSlides(v).map(function(s){ return makeSlide(s, v.grad); });
+    state.current = 0;
+    renderAll();
+    toast('Estructura copiada al editor: ' + v.cat + ' (' + v.author + ')');
+    var ed = document.querySelector('.col-editor');
+    if(ed && window.innerWidth>760) ed.scrollIntoView({behavior:'smooth', block:'start'});
+    else window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  /* ---------- Render: preview ---------- */
+  function slideBackgroundCSS(s){
+    var g = gradById(s.grad);
+    return 'linear-gradient(165deg,'+g.c1+' 0%,'+g.c2+' 100%)';
+  }
+
+  function renderPreview(){
+    var s = cur(); var view = $('slideView');
+    if(!s){ view.innerHTML=''; return; }
+    var alignClass = s.align==='center' ? 'center' : '';
+    var textAlign = s.align==='center' ? 'center' : 'left';
+    var bgImg = s.img ? '<img class="bg-img" src="'+s.img+'" alt="" /><div class="scrim"></div>' : '';
+    view.style.background = s.img ? '#000' : slideBackgroundCSS(s);
+    view.innerHTML = bgImg
+      + '<div class="slide-content" style="text-align:'+textAlign+'">'
+      + (s.kicker ? '<span class="kicker '+alignClass+'">'+escapeHtml(s.kicker)+'</span>' : '')
+      + '<div class="slide-title" style="font-size:'+s.size+'px">'+escapeHtml(s.title||'Escribe tu titular…')+'</div>'
+      + '<div class="slide-body">'+escapeHtml(s.body||'')+'</div>'
+      + '<div class="slide-foot"><span class="dots">'+ state.slides.map(function(_,i){ return '<span class="dot'+(i===state.current?' on':'')+'"></span>'; }).join('') +'</span>'
+      + '<span class="counter">'+(state.current+1)+' / '+state.slides.length+'</span></div>'
+      + '</div>';
+    $('progressBar').style.width = state.slides.length ? (((state.current+1)/state.slides.length)*100)+'%':'0%';
+    $('prevBtn').disabled = state.current===0;
+    $('nextBtn').disabled = state.current>=state.slides.length-1;
+    $('editorPos').textContent = 'Slide '+(state.current+1)+' de '+state.slides.length;
+  }
+
+  function renderStrip(){
+    var strip = $('strip');
+    strip.innerHTML = state.slides.map(function(s,i){
+      var inner = s.img ? '<img src="'+s.img+'" alt="" />' : '<span style="position:absolute;inset:0;background:'+slideBackgroundCSS(s)+'"></span>';
+      return '<button type="button" class="thumb'+(i===state.current?' active':'')+'" data-idx="'+i+'" aria-label="Editar slide '+(i+1)+'">'
+        + inner + '<span class="thumb-num">'+(i+1)+'</span><span class="thumb-label">'+escapeHtml((s.title||'Sin título').slice(0,26))+'</span></button>';
+    }).join('') + '<button type="button" class="add-slide" id="btnAddSlide" aria-label="Añadir slide">+</button>';
+    Array.prototype.forEach.call(strip.querySelectorAll('[data-idx]'), function(b){
+      b.addEventListener('click', function(){ state.current = parseInt(b.getAttribute('data-idx'),10); renderAll(); });
+    });
+    $('btnAddSlide').addEventListener('click', function(){
+      var g = cur() ? cur().grad : 'negro-rosa';
+      state.slides.push(makeSlide({kicker:'NUEVA SLIDE', title:'Escribe el titular aquí', body:'Una idea. Frases cortas.'}, g));
+      state.current = state.slides.length-1;
+      renderAll(); toast('Slide añadida al final');
+    });
+  }
+
+  function renderEditor(){
+    var s = cur(); if(!s) return;
+    $('fKicker').value = s.kicker; $('fTitle').value = s.title; $('fBody').value = s.body;
+    $('fSize').value = s.size; $('sizeVal').textContent = s.size;
+    Array.prototype.forEach.call(document.querySelectorAll('#alignSeg button'), function(b){
+      b.classList.toggle('active', b.getAttribute('data-align')===s.align);
+    });
+    $('swatches').innerHTML = GRADIENTS.map(function(g){
+      return '<button type="button" class="sw'+(s.grad===g.id && !s.img?' active':'')+'" data-grad="'+g.id+'" title="'+escapeHtml(g.name)+'" aria-label="Fondo '+escapeHtml(g.name)+'" style="background:linear-gradient(150deg,'+g.c1+','+g.c2+')"></button>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-grad]'), function(b){
+      b.addEventListener('click', function(){ var ss=cur(); ss.grad=b.getAttribute('data-grad'); ss.img=null; renderAll(); });
+    });
+  }
+
+  function renderStatsCaption(){
+    var words = state.slides.reduce(function(a,s){ return a + ((s.title+' '+s.body).trim() ? (s.title+' '+s.body).trim().split(/\s+/).length : 0); },0);
+    $('statSlides').textContent = state.slides.length;
+    $('statWords').textContent = words;
+    $('statRead').textContent = Math.max(4, Math.round(words/2.2)) + 's';
+    var first = state.slides[0];
+    var niche = NICHES[state.niche];
+    var title = first ? first.title : '';
+    var cap = title + '\n\nGuárdalo para repasarlo y compártelo con quien lo necesita.\nComenta tu caso y te respondo.\n\n' + (niche ? niche.tags : '') + ' #tiktokmademebuyit #parati #fyp';
+    // Cleaner default tags: keep niche tags + generic
+    cap = title + '\n\nGuárdalo para repasarlo y compártelo con quien lo necesita.\nComenta tu caso y te respondo.\n\n' + (niche ? niche.tags : '') + ' #parati #fyp #carrusel';
+    $('captionBox').textContent = cap;
+  }
+
+  function renderAll(){ renderTemplates(); renderHooks($('hookSearch').value); renderNiches(); renderVirales(); renderPreview(); renderStrip(); renderEditor(); renderStatsCaption(); }
+
+  function escapeHtml(str){
+    return String(str==null?'':str).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
+  }
+
+  /* ---------- Tabs ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(tab){
+    tab.addEventListener('click', function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){ t.classList.remove('active'); });
+      tab.classList.add('active');
+      ['virales','templates','hooks','niches'].forEach(function(k){ var el=$('tab-'+k); if(el) el.hidden = (k!==tab.getAttribute('data-tab')); });
+    });
+  });
+  $('hookSearch').addEventListener('input', function(){ renderHooks(this.value); });
+  $('nicheSel').addEventListener('change', function(){ state.niche = this.value; renderNiches(); renderVirales(); renderStatsCaption(); toast('Nicho: '+this.value); });
+
+  /* ---------- Editor events ---------- */
+  $('fKicker').addEventListener('input', function(){ cur().kicker=this.value; renderPreview(); renderStrip(); });
+  $('fTitle').addEventListener('input', function(){ cur().title=this.value; renderPreview(); renderStrip(); renderStatsCaption(); });
+  $('fBody').addEventListener('input', function(){ cur().body=this.value; renderPreview(); renderStatsCaption(); });
+  $('fSize').addEventListener('input', function(){ cur().size=parseInt(this.value,10); $('sizeVal').textContent=this.value; renderPreview(); });
+  Array.prototype.forEach.call(document.querySelectorAll('#alignSeg button'), function(b){
+    b.addEventListener('click', function(){ cur().align=b.getAttribute('data-align'); renderAll(); });
+  });
+  $('imgInput').addEventListener('change', function(){
+    var file = this.files && this.files[0]; if(!file) return;
+    var url = URL.createObjectURL(file); cur().img = url; renderAll(); toast('Foto aplicada a esta slide');
+    this.value='';
+  });
+  $('btnRemoveImg').addEventListener('click', function(){ cur().img=null; renderAll(); });
+  $('prevBtn').addEventListener('click', function(){ if(state.current>0){ state.current--; renderAll(); } });
+  $('nextBtn').addEventListener('click', function(){ if(state.current<state.slides.length-1){ state.current++; renderAll(); } });
+  document.addEventListener('keydown', function(e){
+    if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    if(e.key==='ArrowLeft' && state.current>0){ state.current--; renderAll(); }
+    if(e.key==='ArrowRight' && state.current<state.slides.length-1){ state.current++; renderAll(); }
+  });
+  // Swipe on phone
+  (function(){
+    var x0=null; var el=$('phone');
+    el.addEventListener('touchstart', function(e){ x0=e.touches[0].clientX; }, {passive:true});
+    el.addEventListener('touchend', function(e){
+      if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; x0=null;
+      if(dx<-40 && state.current<state.slides.length-1){ state.current++; renderAll(); }
+      if(dx>40 && state.current>0){ state.current--; renderAll(); }
+    }, {passive:true});
+  })();
+
+  $('btnDup').addEventListener('click', function(){
+    var s=cur(); var copy=makeSlide({kicker:s.kicker,title:s.title,body:s.body}, s.grad); copy.img=s.img; copy.size=s.size; copy.align=s.align;
+    state.slides.splice(state.current+1,0,copy); state.current++; renderAll(); toast('Slide duplicada');
+  });
+  $('btnDelete').addEventListener('click', function(){
+    if(state.slides.length<=1){ toast('Necesitas al menos 1 slide'); return; }
+    state.slides.splice(state.current,1); if(state.current>=state.slides.length) state.current=state.slides.length-1; renderAll(); toast('Slide borrada');
+  });
+  $('btnMoveL').addEventListener('click', function(){
+    if(state.current===0) return; var a=state.slides[state.current-1]; state.slides[state.current-1]=state.slides[state.current]; state.slides[state.current]=a; state.current--; renderAll();
+  });
+  $('btnMoveR').addEventListener('click', function(){
+    if(state.current>=state.slides.length-1) return; var a=state.slides[state.current+1]; state.slides[state.current+1]=state.slides[state.current]; state.slides[state.current]=a; state.current++; renderAll();
+  });
+  $('btnRandomHook').addEventListener('click', function(){
+    var h = HOOKS[Math.floor(Math.random()*HOOKS.length)];
+    if(!state.slides.length) loadTemplate('error');
+    state.slides[0].title = h.t; state.current=0; renderAll(); toast('Hook: '+h.t);
+  });
+  // Barra móvil: mismos acciones, botones grandes para el pulgar
+  var mHook=$('mBtnHook'), mCap=$('mBtnCaption'), mExp=$('mBtnExport');
+  if(mHook) mHook.addEventListener('click', function(){ $('btnRandomHook').click(); window.scrollTo({top:0,behavior:'smooth'}); });
+  if(mCap) mCap.addEventListener('click', function(){ copyCaption(); });
+  if(mExp) mExp.addEventListener('click', function(){ $('btnExportAll').click(); });
+
+  function copyCaption(){
+    var txt = $('captionBox').textContent;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ toast('Pie copiado. Pégalo al publicar en TikTok.'); }, function(){ fallbackCopy(txt); });
+    } else fallbackCopy(txt);
+  }
+  function fallbackCopy(txt){
+    var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast('Pie copiado.'); }catch(e){ toast('Copia el texto del cuadro manualmente.'); }
+    document.body.removeChild(ta);
+  }
+  $('btnCopyCaption').addEventListener('click', copyCaption);
+  $('btnCopyCaption2').addEventListener('click', copyCaption);
+
+  /* ---------- Export PNG 1080x1920 ---------- */
+  function wrapText(ctx, text, maxWidth){
+    var lines=[]; var paragraphs = String(text||'').split('\n');
+    paragraphs.forEach(function(p){
+      var words=p.split(/\s+/).filter(Boolean); var line='';
+      if(!words.length){ lines.push(''); return; }
+      words.forEach(function(w){
+        var test = line ? line+' '+w : w;
+        if(ctx.measureText(test).width>maxWidth && line){ lines.push(line); line=w; } else line=test;
+      });
+      if(line) lines.push(line);
+    });
+    return lines;
+  }
+
+  function drawSlideToCanvas(s, idx, total, done){
+    var canvas=$('exportCanvas'); var ctx=canvas.getContext('2d');
+    var W=1080,H=1920; canvas.width=W; canvas.height=H;
+    var g=gradById(s.grad);
+    function paint(){
+      // scrim
+      var scrim=ctx.createLinearGradient(0,0,0,H);
+      scrim.addColorStop(0,'rgba(0,0,0,0.20)'); scrim.addColorStop(0.45,'rgba(0,0,0,0.06)'); scrim.addColorStop(1,'rgba(0,0,0,0.74)');
+      ctx.fillStyle=scrim; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle='#fff'; ctx.textBaseline='top';
+      var x = s.align==='center' ? W/2 : 84; ctx.textAlign = s.align==='center' ? 'center' : 'left';
+      var y=110;
+      if(s.kicker){
+        ctx.font='700 30px Inter, Arial, sans-serif';
+        var kw=ctx.measureText(s.kicker.toUpperCase()).width+52;
+        var kx = s.align==='center' ? (W-kw)/2 : 84;
+        ctx.fillStyle='rgba(255,255,255,0.18)';
+        roundRect(ctx,kx,y,kw,58,29); ctx.fill();
+        ctx.fillStyle='#fff'; ctx.textAlign='center';
+        ctx.fillText(s.kicker.toUpperCase(), kx+kw/2, y+14);
+        ctx.textAlign = s.align==='center' ? 'center' : 'left';
+        y+=92;
+      }
+      var titleSize = Math.round(s.size*2.35);
+      ctx.font='800 '+titleSize+'px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillStyle='#fff';
+      var tLines=wrapText(ctx, s.title||'', W-168);
+      var lh=Math.round(titleSize*1.08);
+      tLines.forEach(function(line){ ctx.fillText(line, x, y); y+=lh; });
+      y+=26;
+      if(s.body){
+        ctx.font='400 44px Inter, Arial, sans-serif'; ctx.fillStyle='rgba(255,255,255,0.93)';
+        var bLines=wrapText(ctx, s.body, W-168); var blh=66;
+        bLines.forEach(function(line){ ctx.fillText(line, x, y); y+=blh; });
+      }
+      // footer dots + counter
+      ctx.textAlign='left'; ctx.font='700 30px Inter, Arial, sans-serif'; ctx.fillStyle='rgba(255,255,255,0.95)';
+      ctx.fillText((idx+1)+' / '+total, 84, H-110);
+      var dx = W-84 - total*26;
+      for(var i=0;i<total;i++){ ctx.beginPath(); ctx.fillStyle = i===idx ? '#fff':'rgba(255,255,255,0.35)'; ctx.arc(dx+i*26, H-92, i===idx?9:6, 0, Math.PI*2); ctx.fill(); }
+      done(canvas);
+    }
+    if(s.img){
+      var img=new Image();
+      img.onload=function(){
+        // cover draw
+        var scale=Math.max(W/img.width, H/img.height); var dw=img.width*scale, dh=img.height*scale;
+        ctx.drawImage(img,(W-dw)/2,(H-dh)/2,dw,dh); paint();
+      };
+      img.onerror=function(){ var gr=ctx.createLinearGradient(0,0,W,H); gr.addColorStop(0,g.c1); gr.addColorStop(1,g.c2); ctx.fillStyle=gr; ctx.fillRect(0,0,W,H); paint(); };
+      img.src=s.img;
+    } else {
+      var gr=ctx.createLinearGradient(0,0,W*0.3,H); gr.addColorStop(0,g.c1); gr.addColorStop(1,g.c2); ctx.fillStyle=gr; ctx.fillRect(0,0,W,H); paint();
+    }
+  }
+  function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+
+  function downloadCanvas(canvas, name){
+    var a=document.createElement('a'); a.download=name; a.href=canvas.toDataURL('image/png'); document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  }
+  function pad(n){ return (n<10?'0':'')+n; }
+
+  $('btnExportOne').addEventListener('click', function(){
+    drawSlideToCanvas(cur(), state.current, state.slides.length, function(cv){ downloadCanvas(cv,'tiktok-'+pad(state.current+1)+'.png'); toast('Slide '+(state.current+1)+' descargada en 1080×1920'); });
+  });
+  $('btnExportAll').addEventListener('click', function(){
+    var i=0; toast('Exportando '+state.slides.length+' slides… no cierres la pestaña');
+    function next(){
+      if(i>=state.slides.length){ toast('Listo: '+state.slides.length+' PNG descargados. Súbelos en orden a TikTok.'); return; }
+      var idx=i;
+      drawSlideToCanvas(state.slides[idx], idx, state.slides.length, function(cv){ downloadCanvas(cv,'tiktok-'+pad(idx+1)+'.png'); i++; setTimeout(next, 450); });
+    }
+    next();
+  });
+
+  /* ---------- Licencia: escalera de precios por ventas y contador ---------- */
+  var SOLD = 0; // Contador público de licencias vendidas: arranca en 0 en el lanzamiento
+  // Escalera exacta de slideshow.sh: el precio depende de las licencias vendidas, no de fechas.
+  var LADDER = [
+    {price:99,  from:0,  to:4,        title:'Primeras 5 licencias', range:'De 0 a 4 vendidas'},
+    {price:249, from:5,  to:24,       title:'Licencias 6 a 25',     range:'De 5 a 24 vendidas'},
+    {price:299, from:25, to:Infinity, title:'Precio final',         range:'Desde 25 vendidas'}
+  ];
+
+  function renderPricing(){
+    var step = 0;
+    for (var i = 0; i < LADDER.length; i++) { if (SOLD >= LADDER[i].from) step = i; }
+    var current = LADDER[step];
+    var isFinal = step === LADDER.length - 1;
+    var currentPrice = current.price;
+
+    Array.prototype.forEach.call(document.querySelectorAll('.js-price'), function(el){ el.textContent = currentPrice + ' $'; });
+    $('priceNow').textContent = currentPrice + ' $';
+
+    if (isFinal) {
+      $('riseNote').textContent = 'Precio final alcanzado: 299 $, fijo para siempre. Ya no sube más.';
+    } else {
+      var next = LADDER[step + 1];
+      var left = current.to - SOLD + 1;
+      $('riseNote').textContent = (step === 0 ? 'Precio de lanzamiento para las 5 primeras licencias. ' : '')
+        + 'Quedan ' + left + (left === 1 ? ' licencia' : ' licencias') + ' a ' + currentPrice
+        + ' $: al venderse la ' + next.from + '.ª, el precio sube a ' + next.price + ' $.';
+    }
+
+    var rows = LADDER.map(function(tier, i){
+      var cls = i < step ? 'past' : (i === step ? 'now' : '');
+      var tag;
+      if (i === step) tag = '<span class="ladder-tag">Ahora</span>';
+      else if (i < step) tag = '<span class="ladder-tag">Agotado</span>';
+      else if (i === LADDER.length - 1) tag = '<span class="ladder-tag final">Fijo para siempre</span>';
+      else tag = '<span class="ladder-tag">Anunciado</span>';
+      return '<div class="ladder-row ' + cls + '"><span class="ladder-when"><b>' + tier.title + '</b><small>'
+        + tier.range + '</small></span><span class="ladder-price">' + tier.price + ' $</span>' + tag + '</div>';
+    });
+    $('ladder').innerHTML = rows.join('');
+
+    $('soldCount').textContent = SOLD;
+    if (isFinal) {
+      $('soldBar').style.width = '100%';
+      $('soldHint').innerHTML = 'Contador público desde el lanzamiento. El precio final de <strong style="color:#fff">299&nbsp;$</strong> ya está activo y es fijo para siempre.';
+    } else {
+      $('soldBar').style.width = Math.min(100, (SOLD / (current.to + 1)) * 100) + '%';
+      $('soldLeft').textContent = Math.max(0, current.to - SOLD + 1);
+    }
+
+    var buy = $('buyBtn');
+    buy.href = 'mailto:antonioferrergarcia2013@gmail.com?subject='
+      + encodeURIComponent('Licencia de por vida — Carruseles TikTok (' + currentPrice + ' $)')
+      + '&body=' + encodeURIComponent('Hola, quiero comprar la licencia de por vida de la herramienta de carruseles de TikTok al precio actual de ' + currentPrice + ' $.');
+  }
+  renderPricing();
+
+  /* ---------- Generador: tema + nicho + estructura → borrador en el editor ---------- */
+  function fillHook(t, topic, niche){
+    var reps = {
+      '[tema]': topic,
+      '[nicho]': niche.toLowerCase(),
+      '[X]': topic,
+      '[resultado]': 'resultados reales',
+      '[cantidad]': 'dinero',
+      '[Número]': '5',
+      '[obvio]': 'la falta de tiempo',
+      '[real]': 'el orden en el que lo haces',
+      '[situación]': 'lo necesites',
+      '[situación común]': 'estás empezando',
+      '[recurso caro]': 'un curso caro',
+      '[básico]': 'por dónde empezar',
+      '[experto / gente que gana]': 'los que sí avanzan'
+    };
+    var out = String(t);
+    Object.keys(reps).forEach(function(k){ out = out.split(k).join(reps[k]); });
+    out = out.replace(/\[[^\]]*\]/g, topic);
+    return out;
+  }
+
+  var GEN_BUILDERS = {
+    error: function(c){ return [
+      {kicker: c.nicheUp + ' · ERROR Nº1', title: c.hook, body: 'No es falta de esfuerzo: es un error concreto que se repite en casi todos los que empiezan con ' + c.topic + '.'},
+      {kicker:'EL PROBLEMA', title:'El error: intentarlo todo a la vez', body:'Con ' + c.topic + ' la mayoría cambia todo en una semana. Resultado: abandono en el día 4.'},
+      {kicker:'POR QUÉ PASA', title:'Nadie te enseñó el orden correcto', body:'Copias trucos sueltos de vídeos de 30 segundos, sin saber qué va antes y qué va después.'},
+      {kicker:'LA CORRECCIÓN', title:'Un solo paso, repetido 7 días', body:'Elige la acción más pequeña de ' + c.topic + ' y repítela cada día. Nada más. Anota el resultado cada noche.'},
+      {kicker:'EL RESULTADO', title:'En una semana notas el cambio', body:'No es magia: es dejar de dispersarte. Guarda esto para repasarlo el día 3, cuando quieras rendirte.'},
+      {kicker:'TU TURNO', title:'¿Cuál de estos errores cometes tú?', body:'Déjalo en comentarios y te digo por dónde empezaría yo con ' + c.topic + ' en tu caso.'}
+    ];},
+    lista: function(c){ return [
+      {kicker:'GUARDA ESTO', title: c.hook, body:'La nº 5 es la que marca la diferencia. Quédate hasta el final.'},
+      {kicker:'01 / 05', title:'Define el objetivo en una frase', body:'Antes de tocar nada de ' + c.topic + ', escribe qué quieres conseguir en 30 días. Sin objetivo claro, todo parece urgente.'},
+      {kicker:'02 / 05', title:'Elimina lo que sobra', body:'La mayoría falla en ' + c.topic + ' por exceso, no por defecto. Quita la mitad de lo que haces y quédate con lo que funciona.'},
+      {kicker:'03 / 05', title:'Crea una rutina de 10 minutos', body:'Lo pequeño y diario gana a lo grande y ocasional: 10 minutos al día con ' + c.topic + ' superan a un atracón de fin de semana.'},
+      {kicker:'04 / 05', title:'Mide una sola cosa', body:'Elige un número relacionado con ' + c.topic + ' y revísalo cada domingo. Lo que se mide, mejora.'},
+      {kicker:'05 / 05 · LA IMPORTANTE', title:'Constancia aburrida, 90 días', body:'Repetir lo básico sin buscar novedades. Por eso funciona: casi nadie aguanta tanto. Si solo haces una de las cinco, que sea esta.'},
+      {kicker:'RESUMEN', title:'Guárdalo y repásalo mañana', body:'Comenta «LISTA» y te digo en qué orden aplicaría estas 5 cosas a tu caso con ' + c.topic + '.'}
+    ];},
+    mito: function(c){ return [
+      {kicker:'MITO VS REALIDAD', title: c.hook, body:'Y esa mentira es justo lo que te frena con ' + c.topic + '.'},
+      {kicker:'EL MITO', title:'«Necesitas lo difícil, lo caro y lo lento»', body:'Suena lógico. Por eso todo el mundo lo repite sin comprobarlo.'},
+      {kicker:'LA REALIDAD', title:'Lo que funciona es mucho más simple', body:'Menos pasos, más constancia. Esto es lo que hace la gente que de verdad avanza con ' + c.topic + '.'},
+      {kicker:'LA PRUEBA', title:'Haz la prueba esta semana', body:'Aplica la versión simple durante 7 días y compara. Sin opiniones: con datos.'},
+      {kicker:'CIERRE', title:'¿Tú de qué lado estás?', body:'Comenta MITO o REALIDAD y debatimos con respeto en los comentarios.'}
+    ];},
+    historia: function(c){ return [
+      {kicker:'MI HISTORIA', title: c.hook, body:'Sin contactos, sin dinero y sin tener ni idea de por dónde empezar con ' + c.topic + '.'},
+      {kicker:'EL MOMENTO', title:'Todo cambió un martes cualquiera', body:'No fue un golpe de suerte. Fue una decisión pequeña sobre ' + c.topic + ' que repetí cada día.'},
+      {kicker:'LO DIFÍCIL', title:'La parte que nadie cuenta', body:'Hubo semanas sin resultados. Casi lo dejo dos veces.'},
+      {kicker:'EL GIRO', title:'Lo que por fin funcionó', body:'Dejé de buscar el atajo y construí un sistema aburrido con ' + c.topic + ' que no falla.'},
+      {kicker:'HOY', title:'Esto haría si empezara de nuevo', body:'El mismo sistema, sin los errores del primer año.'},
+      {kicker:'PARA TI', title:'Tu martes puede ser hoy', body:'Guarda esto para el día que quieras rendirte. Ese día llega para todos.'}
+    ];},
+    antes: function(c){ return [
+      {kicker:'ANTES', title: c.hook, body:'Así estaba hace 90 días con ' + c.topic + '. Escribe aquí tu punto de partida con un número real.'},
+      {kicker:'EL CAMBIO', title:'Solo cambié 3 cosas', body:'1) Un paso pequeño cada día. 2) Medir el avance cada semana. 3) No rendirme en la semana 2. Nada extremo, nada que no puedas repetir tú.'},
+      {kicker:'DESPUÉS', title:'Así está hoy', body:'El mismo número, 90 días después. La diferencia no es talento: es el sistema.'},
+      {kicker:'EMPIEZA HOY', title:'Tu día 1 puede ser hoy', body:'Comenta «EMPIEZO» y te digo cuál de las 3 cosas haría primero con ' + c.topic + ' en tu caso.'}
+    ];},
+    checklist: function(c){ return [
+      {kicker:'CHECKLIST', title: c.hook, body:'Antes de lanzarte con ' + c.topic + ', revisa estas 5 cosas. La mayoría falla en la nº 2 y ni lo sabe.'},
+      {kicker:'REVISAR · 1–2', title:'1 y 2: lo que casi todos saltan', body:'1) Objetivo claro en una frase.\n2) El primer paso definido para mañana ← aquí está el fallo más común.'},
+      {kicker:'REVISAR · 3–4', title:'3 y 4: lo que marca la diferencia', body:'3) Un hueco fijo en tu día para ' + c.topic + '.\n4) Una forma de medir el avance cada semana.'},
+      {kicker:'REVISAR · 5', title:'5: el control final de 30 segundos', body:'Pregúntate: ¿puedo mantener esto 90 días? Si la respuesta es no, simplifica antes de empezar.'},
+      {kicker:'GUÁRDALO', title:'Guárdalo para tu próxima vez', body:'Y compártelo con esa persona que siempre falla en la nº 2 con ' + c.topic + '.'}
+    ];}
+  };
+
+  function generateCarousel(){
+    var topic = $('genTopic').value.trim();
+    if(!topic){ toast('Escribe primero el tema del carrusel'); $('genTopic').focus(); return; }
+    var niche = $('genNiche').value || state.niche;
+    var tpl = TEMPLATES.find(function(x){ return x.id === $('genStruct').value; }) || TEMPLATES[1];
+    var hook = fillHook(HOOKS[Math.floor(Math.random()*HOOKS.length)].t, topic, niche);
+    var builder = GEN_BUILDERS[tpl.id] || GEN_BUILDERS.lista;
+    var ctx = { topic: topic, niche: niche, nicheUp: niche.toUpperCase(), hook: hook };
+    var grad = (NICHES[niche] && NICHES[niche].grad) || tpl.grad;
+    state.niche = niche;
+    state.templateId = tpl.id;
+    state.slides = builder(ctx).map(function(s){ return makeSlide(s, grad); });
+    state.current = 0;
+    renderAll();
+    toast('Carrusel generado: «' + tpl.name + '» sobre ' + topic + '. Edítalo a tu gusto y exporta.');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  $('genStruct').innerHTML = TEMPLATES.map(function(t){
+    return '<option value="' + t.id + '">' + escapeHtml(t.name) + ' · ' + escapeHtml(t.meta) + '</option>';
+  }).join('');
+  $('genStruct').value = 'lista';
+  $('btnGenerate').addEventListener('click', generateCarousel);
+  $('genTopic').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); generateCarousel(); } });
+
+  /* ---------- Init ---------- */
+  loadTemplate('error');
+})();
+</script>
+</body>
+</html>
