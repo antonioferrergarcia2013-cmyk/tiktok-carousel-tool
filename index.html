@@ -467,7 +467,7 @@
         <span class="price-now" id="priceNow">99&nbsp;$</span>
         <span class="price-once">Pago único · Para siempre</span>
       </div>
-      <p class="rise-note" id="riseNote">Precio de lanzamiento para las 5 primeras licencias. En cuanto se venda la 5.ª, sube a 249&nbsp;$.</p>
+      <p class="rise-note" id="riseNote">Precio de lanzamiento para las 5 primeras licencias. Quedan 5 licencias a 99&nbsp;$: en cuanto se venda la 5.ª, sube a 129&nbsp;$.</p>
 
       <a class="btn btn-primary buy-btn" id="buyBtn" href="https://buy.stripe.com/aFa8wHgJec9q6xBdlO7EQ04" target="_blank" rel="noopener">Comprar licencia — <span class="js-price">99&nbsp;$</span></a>
 
@@ -482,15 +482,15 @@
       <div class="sold-box">
         <div class="sold-num"><b id="soldCount">0</b><span>Licencias vendidas</span></div>
         <div class="sold-bar" aria-hidden="true"><i id="soldBar" style="width:0%"></i></div>
-        <p class="hint" id="soldHint" style="margin:0">Contador público desde el lanzamiento. Quedan <strong style="color:#fff" id="soldLeft">5</strong> licencias al precio actual.</p>
+        <p class="hint" id="soldHint" style="margin:0">Contador público desde el lanzamiento. Quedan <strong style="color:#fff" id="soldLeft">5</strong> licencias a <strong style="color:#fff" class="js-price">99&nbsp;$</strong>.</p>
       </div>
     </div>
 
     <div>
       <h3 class="ladder-title">Escalera de precios pública</h3>
-      <p class="hint" style="margin:0;font-size:13px">El precio sube <strong style="color:#fff">según las licencias vendidas</strong>, no por fechas: 99&nbsp;$ las 5 primeras, 249&nbsp;$ después y 299&nbsp;$ como precio final fijo. Sin sorpresas ni ofertas ocultas: esta es la escalera completa, anunciada desde el primer día.</p>
+      <p class="hint" style="margin:0;font-size:13px">El precio sube <strong style="color:#fff">según las licencias vendidas</strong>, no por fechas: 99&nbsp;$ las 5 primeras, 129&nbsp;$ las 5 siguientes, 149&nbsp;$ las 15 siguientes, 199&nbsp;$ las 50 siguientes, 249&nbsp;$ las 75 siguientes, 299&nbsp;$ las 50 siguientes y 399&nbsp;$ para siempre. Sin sorpresas ni ofertas ocultas: esta es la escalera completa, anunciada desde el primer día.</p>
       <div class="ladder" id="ladder"></div>
-      <p class="hint" style="margin:12px 0 0;font-size:13px">Quien compra antes paga menos, y su licencia vale para siempre al precio que pagó. Al llegar a 25 licencias vendidas, el precio se queda fijo en 299&nbsp;$.</p>
+      <p class="hint" style="margin:12px 0 0;font-size:13px">Quien compra antes paga menos, y su licencia vale para siempre al precio que pagó. Al llegar a 200 licencias vendidas, el precio se queda fijo en 399&nbsp;$.</p>
     </div>
   </div>
 </section>
@@ -1058,9 +1058,13 @@
   var SOLD = 0; // Contador público de licencias vendidas: arranca en 0 en el lanzamiento
   // Escalera exacta de slideshow.sh: el precio depende de las licencias vendidas, no de fechas.
   var LADDER = [
-    {price:99,  from:0,  to:4,        title:'Primeras 5 licencias', range:'De 0 a 4 vendidas'},
-    {price:249, from:5,  to:24,       title:'Licencias 6 a 25',     range:'De 5 a 24 vendidas'},
-    {price:299, from:25, to:Infinity, title:'Precio final',         range:'Desde 25 vendidas'}
+    {price:99,  from:0,   to:4,        title:'Primeras 5 licencias',  range:'De 0 a 4 vendidas'},
+    {price:129, from:5,   to:9,        title:'Licencias 6 a 10',      range:'De 5 a 9 vendidas'},
+    {price:149, from:10,  to:24,       title:'Licencias 11 a 25',     range:'De 10 a 24 vendidas'},
+    {price:199, from:25,  to:74,       title:'Licencias 26 a 75',     range:'De 25 a 74 vendidas'},
+    {price:249, from:75,  to:149,      title:'Licencias 76 a 150',    range:'De 75 a 149 vendidas'},
+    {price:299, from:150, to:199,      title:'Licencias 151 a 200',   range:'De 150 a 199 vendidas'},
+    {price:399, from:200, to:Infinity, title:'Precio final',          range:'Desde 200 vendidas'}
   ];
 
   function renderPricing(){
@@ -1074,7 +1078,7 @@
     $('priceNow').textContent = currentPrice + ' $';
 
     if (isFinal) {
-      $('riseNote').textContent = 'Precio final alcanzado: 299 $, fijo para siempre. Ya no sube más.';
+      $('riseNote').textContent = 'Precio final alcanzado: ' + currentPrice + ' $, fijo para siempre. Ya no sube más.';
     } else {
       var next = LADDER[step + 1];
       var left = current.to - SOLD + 1;
@@ -1098,7 +1102,7 @@
     $('soldCount').textContent = SOLD;
     if (isFinal) {
       $('soldBar').style.width = '100%';
-      $('soldHint').innerHTML = 'Contador público desde el lanzamiento. El precio final de <strong style="color:#fff">299&nbsp;$</strong> ya está activo y es fijo para siempre.';
+      $('soldHint').innerHTML = 'Contador público desde el lanzamiento. El precio final de <strong style="color:#fff">' + currentPrice + '&nbsp;$</strong> ya está activo y es fijo para siempre.';
     } else {
       $('soldBar').style.width = Math.min(100, (SOLD / (current.to + 1)) * 100) + '%';
       $('soldLeft').textContent = Math.max(0, current.to - SOLD + 1);
