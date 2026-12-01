@@ -255,9 +255,36 @@
   .viral-empty{background:#0f0f13;border:1px dashed var(--line2);border-radius:14px;padding:16px 14px;font-size:13px;line-height:1.55;color:var(--muted);margin-bottom:10px}
   .viral-empty strong{color:#fff}
   @media(max-width:760px){ .nav-btn{display:none} .phone{width:min(340px,92vw)} .steal-steps{grid-template-columns:1fr 1fr} }
+  /* ===== Bloqueo por clave de licencia ===== */
+  .license-gate{max-width:1440px;margin:0 auto;padding:18px 16px 0}
+  .license-gate-inner{background:var(--panel);border:1px solid var(--pink);border-radius:var(--radius);padding:26px;max-width:640px;margin:0 auto;text-align:center;box-shadow:0 0 0 1px var(--pink) inset}
+  .license-gate-badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:#2a1220;color:#ff8fa3;border:1px solid #4a2430;margin-bottom:14px}
+  .license-gate h2{margin:0 0 8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800;letter-spacing:-.02em}
+  .license-gate p{margin:0 auto 16px;font-size:14.5px;line-height:1.6;color:#d8d8e0;max-width:48ch}
+  .pago-ok{display:none;background:#123324;border:1px solid #274d1d;color:#a7f3a0;border-radius:12px;padding:13px 14px;font-size:14.5px;font-weight:600;line-height:1.5;margin:0 auto 16px;max-width:48ch}
+  .pago-ok.show{display:block}
+  .license-form{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+  .license-form label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .license-form input[type="text"]{flex:1 1 260px;min-height:52px;background:#0f0f13;border:1px solid var(--line2);border-radius:12px;color:#fff;padding:12px 14px;font-size:16px;outline:none;text-transform:uppercase}
+  .license-form input[type="text"]:focus{border-color:var(--pink)}
+  .license-form button{min-height:52px;border-radius:12px;font-size:15px;padding:10px 20px}
+  .license-error{display:none;background:#2a1220;border:1px solid #4a2430;color:#ff8fa3;border-radius:12px;padding:11px 14px;font-size:13.5px;font-weight:600;margin:0 auto 14px;max-width:48ch}
+  .license-error.show{display:block}
+  .license-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12.5px;font-weight:600;margin:18px 0 14px}
+  .license-divider::before,.license-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+  .license-buy{width:100%;justify-content:center;min-height:52px;font-size:15.5px;border-radius:14px;text-decoration:none}
+  .license-gate .hint{margin:12px auto 0}
+  body.is-locked .layout{pointer-events:none;user-select:none;-webkit-user-select:none;filter:blur(7px) saturate(.65);opacity:.45}
+  body.is-locked .mobile-bar{display:none!important}
+  body.is-locked .top-actions button{pointer-events:none;opacity:.45}
+  @media(max-width:760px){
+    .license-gate{padding:14px 10px 0}
+    .license-gate-inner{padding:20px 16px;border-radius:18px}
+    .license-form button{width:100%;justify-content:center}
+  }
 </style>
 </head>
-<body>
+<body class="is-locked">
 
 <header class="topbar">
   <div class="logo">
@@ -272,7 +299,26 @@
   </div>
 </header>
 
-<div class="layout">
+<!-- BLOQUEO POR CLAVE DE LICENCIA -->
+<section class="license-gate" id="licenseGate" aria-label="Desbloquear la herramienta con tu clave de licencia">
+  <div class="license-gate-inner">
+    <span class="license-gate-badge">🔒 Licencia necesaria</span>
+    <h2>Introduce tu clave de licencia</h2>
+    <p>La herramienta solo funciona con licencia. Al comprar en Stripe, <strong style="color:#fff">tu clave de licencia te llega por correo</strong>: cópiala aquí y se desbloquea al momento. Sin clave válida no se puede usar ni el editor, ni el generador, ni la biblioteca de virales.</p>
+    <div class="pago-ok" id="pagoOkMsg" role="status">Pago recibido. Tu clave de licencia va de camino a tu correo</div>
+    <form class="license-form" id="licenseForm" novalidate>
+      <label for="licenseInput">Clave de licencia</label>
+      <input type="text" id="licenseInput" placeholder="Tu clave de licencia" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+      <button class="btn btn-primary" id="btnUnlock" type="submit">Desbloquear</button>
+    </form>
+    <p class="license-error" id="licenseError" role="alert"></p>
+    <div class="license-divider">¿Aún no tienes licencia?</div>
+    <a class="btn btn-primary license-buy" href="https://buy.stripe.com/aFa8wHgJec9q6xBdlO7EQ04" target="_blank" rel="noopener">Comprar licencia — 99&nbsp;$</a>
+    <p class="hint">Pago único en Stripe, sin suscripción. En cuanto pagas, recibes tu clave por correo y la pegas arriba. La presentación y los precios de abajo se pueden ver sin clave.</p>
+  </div>
+</section>
+
+<div class="layout" id="toolLayout" inert aria-hidden="true">
 
   <!-- LEFT: Templates + Hooks -->
   <aside>
@@ -1218,6 +1264,113 @@
 
   /* ---------- Init ---------- */
   loadTemplate('error');
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  var STORAGE_KEY = 'herramienta_tiktok_licencia';
+  var gate = document.getElementById('licenseGate');
+  var layout = document.getElementById('toolLayout');
+  var form = document.getElementById('licenseForm');
+  var input = document.getElementById('licenseInput');
+  var btn = document.getElementById('btnUnlock');
+  var errorBox = document.getElementById('licenseError');
+  var pagoOk = document.getElementById('pagoOkMsg');
+  var toolButtons = ['btnRandomHook','btnCopyCaption','btnExportAll','mBtnHook','mBtnCaption','mBtnExport'];
+
+  // Mensaje tras volver de Stripe con ?pago=ok
+  try {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('pago') === 'ok' && pagoOk) pagoOk.classList.add('show');
+  } catch (e) { /* sin parámetros: no pasa nada */ }
+
+  function setToolButtons(disabled){
+    toolButtons.forEach(function(id){
+      var el = document.getElementById(id);
+      if (el && 'disabled' in el) el.disabled = disabled;
+    });
+  }
+
+  function lock(){
+    document.body.classList.add('is-locked');
+    if (gate) gate.hidden = false;
+    if (layout) { layout.setAttribute('inert',''); layout.setAttribute('aria-hidden','true'); }
+    setToolButtons(true);
+  }
+
+  function unlock(){
+    document.body.classList.remove('is-locked');
+    if (gate) gate.hidden = true;
+    if (layout) { layout.removeAttribute('inert'); layout.removeAttribute('aria-hidden'); }
+    setToolButtons(false);
+  }
+
+  function showError(msg){
+    if (!errorBox) return;
+    errorBox.textContent = msg;
+    errorBox.classList.add('show');
+  }
+  function hideError(){ if (errorBox) errorBox.classList.remove('show'); }
+
+  function normalize(k){ return String(k == null ? '' : k).trim().toUpperCase(); }
+
+  function extractKeys(data){
+    var list = Array.isArray(data) ? data : (data && Array.isArray(data.keys) ? data.keys : []);
+    return list.map(normalize).filter(Boolean);
+  }
+
+  function loadKeys(){
+    // keys.json vive junto a la web, en assets/ (lista de claves válidas)
+    return fetch('data:application/json;base64,W10K', {cache:'no-store'})
+      .then(function(r){ if (!r.ok) throw new Error('keys'); return r.json(); })
+      .catch(function(){
+        return fetch('keys.json', {cache:'no-store'})
+          .then(function(r){ if (!r.ok) throw new Error('keys'); return r.json(); });
+      })
+      .then(extractKeys);
+  }
+
+  function checkKey(key){
+    var wanted = normalize(key);
+    if (!wanted) return Promise.resolve(false);
+    return loadKeys().then(function(keys){ return keys.indexOf(wanted) > -1; });
+  }
+
+  // Arranque: si hay una clave guardada en este navegador, se comprueba y se desbloquea sin pedirla
+  lock();
+  var saved = null;
+  try { saved = window.localStorage.getItem(STORAGE_KEY); } catch (e) { saved = null; }
+  if (saved) {
+    checkKey(saved).then(function(ok){
+      if (ok) unlock();
+      else { try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {} lock(); }
+    }).catch(function(){ lock(); });
+  }
+
+  if (form) form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    hideError();
+    var key = input ? input.value : '';
+    if (!normalize(key)) { showError('Escribe tu clave de licencia. Te llegó por correo al comprar en Stripe.'); return; }
+    if (btn) { btn.disabled = true; btn.textContent = 'Comprobando…'; }
+    checkKey(key).then(function(ok){
+      if (btn) { btn.disabled = false; btn.textContent = 'Desbloquear'; }
+      if (ok) {
+        try { window.localStorage.setItem(STORAGE_KEY, normalize(key)); } catch (e) {}
+        unlock();
+        window.scrollTo({top:0, behavior:'smooth'});
+      } else {
+        showError('Clave no válida. Revisa el correo que recibiste al pagar en Stripe y cópiala tal cual, sin espacios al principio ni al final.');
+        if (input) input.focus();
+      }
+    }).catch(function(){
+      if (btn) { btn.disabled = false; btn.textContent = 'Desbloquear'; }
+      showError('No se ha podido comprobar la clave ahora mismo. Inténtalo de nuevo en unos segundos.');
+    });
+  });
 })();
 </script>
 </body>
