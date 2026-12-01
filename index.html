@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <link rel="icon" href="data:," />
-<title>Herramienta de TikTok — Creador de Carruseles</title>
+<title>TikTok Tool — Carousel Creator</title>
 <script defer src="https://www.ship-or-die.com/hackathon/verify.js" data-site="148b03fb297e9ca68d30422587e227d344cf586d"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +47,7 @@
   .tab{min-width:0}
   @media(max-width:1100px){.layout{grid-template-columns:280px 1fr}.col-editor{grid-column:1/-1}}
   @media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr);padding:14px 12px 32px}.topbar{padding:10px 12px}.logo{font-size:16px;min-width:0}.logo small{white-space:normal}.top-actions{margin-left:0;width:100%}.top-actions .btn{flex:1;justify-content:center}}
-  /* ===== MÓVIL WEB — usable con una mano, sin zoom ni scroll lateral ===== */
+  /* ===== MOBILE WEB — one-handed, no zoom or sideways scroll ===== */
   .mobile-bar{display:none}
   @media(max-width:760px){
     html{-webkit-text-size-adjust:100%}
@@ -65,7 +65,7 @@
     .panel{border-radius:18px}
     .panel-head{padding:14px 14px 8px}
     .panel-body{padding:0 12px 16px}
-    /* Vista previa: protagonista en móvil */
+    /* Preview: hero on mobile */
     .stage{gap:12px}
     .phone{width:min(92vw,360px);border-width:4px;border-radius:24px;touch-action:pan-y}
     .slide-view{padding:22px 18px 64px}
@@ -76,7 +76,7 @@
     .stat{padding:10px 6px}.stat b{font-size:17px}
     .strip{gap:8px;padding-bottom:12px;flex-wrap:wrap;overflow-x:visible;overflow-y:visible;justify-content:flex-start}
     .thumb,.add-slide{width:58px;height:90px;flex:0 1 58px}
-    /* Editor táctil: objetivos grandes y sin zoom en iOS (16px) */
+    /* Touch editor: large targets, no iOS zoom (16px) */
     .field textarea,.field input[type="text"],.search,select.sel{font-size:16px!important;padding:13px 12px;min-height:48px}
     .field textarea{min-height:88px}
     .field label{font-size:12.5px}
@@ -91,7 +91,7 @@
     .hook{padding:13px 12px;min-height:52px}
     .hook strong{font-size:14.5px}
     .caption-box{font-size:14px}
-    /* Barra inferior fija móvil */
+    /* Fixed mobile bottom bar */
     .mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(11,11,14,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line2);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));gap:8px}
     .mobile-bar button{flex:1;border-radius:999px;border:1px solid var(--line2);background:var(--panel2);color:#fff;font-weight:700;font-size:13px;min-height:50px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
     .mobile-bar button.primary{background:var(--pink);border-color:var(--pink);flex:1.25}
@@ -187,7 +187,7 @@
   .hidden-file{display:none}
   .hint{font-size:12px;color:var(--muted);line-height:1.5}
   a.btn{text-decoration:none}
-  /* ===== Licencia de por vida / escalera de precios ===== */
+  /* ===== Lifetime license / price ladder ===== */
   .pricing{max-width:1440px;margin:0 auto;padding:2px 16px 44px}
   .pricing-inner{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:grid;grid-template-columns:1fr 1.15fr;gap:34px}
   .pricing-title{margin:0 0 8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:26px;font-weight:800;letter-spacing:-.02em}
@@ -226,7 +226,7 @@
     .ladder-row{padding:12px 12px}
     .buy-btn{min-height:54px}
   }
-  /* ===== Roba como un artista / Biblioteca viral ===== */
+  /* ===== Steal like an artist / Viral library ===== */
   .steal-steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
   .steal-step{background:#0f0f13;border:1px solid var(--line);border-radius:12px;padding:10px}
   .steal-step b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--cyan);margin-bottom:3px}
@@ -255,7 +255,7 @@
   .viral-empty{background:#0f0f13;border:1px dashed var(--line2);border-radius:14px;padding:16px 14px;font-size:13px;line-height:1.55;color:var(--muted);margin-bottom:10px}
   .viral-empty strong{color:#fff}
   @media(max-width:760px){ .nav-btn{display:none} .phone{width:min(340px,92vw)} .steal-steps{grid-template-columns:1fr 1fr} }
-  /* ===== Bloqueo por clave de licencia ===== */
+  /* ===== License key gate ===== */
   .license-gate{max-width:1440px;margin:0 auto;padding:18px 16px 0}
   .license-gate-inner{background:var(--panel);border:1px solid var(--pink);border-radius:var(--radius);padding:26px;max-width:640px;margin:0 auto;text-align:center;box-shadow:0 0 0 1px var(--pink) inset}
   .license-gate-badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:#2a1220;color:#ff8fa3;border:1px solid #4a2430;margin-bottom:14px}
@@ -289,32 +289,32 @@
 <header class="topbar">
   <div class="logo">
     <div class="logo-mark" aria-hidden="true"></div>
-    <div>Carruseles TikTok<small>Copia la estructura viral · Rellena · Exporta en 1080 × 1920</small></div>
+    <div>TikTok Carousels<small>Copy the viral structure · Fill it in · Export at 1080 × 1920</small></div>
   </div>
   <div class="top-actions">
-    <a class="btn" href="#licencia">Licencia · <span class="js-price">99&nbsp;$</span></a>
-    <button class="btn" id="btnRandomHook" type="button">⚡ Hook aleatorio</button>
-    <button class="btn btn-cyan" id="btnCopyCaption" type="button">Copiar pie de publicación</button>
-    <button class="btn btn-primary" id="btnExportAll" type="button">↓ Exportar todo (.PNG)</button>
+    <a class="btn" href="#license">License · <span class="js-price">$99</span></a>
+    <button class="btn" id="btnRandomHook" type="button">⚡ Random hook</button>
+    <button class="btn btn-cyan" id="btnCopyCaption" type="button">Copy caption</button>
+    <button class="btn btn-primary" id="btnExportAll" type="button">↓ Export all (.PNG)</button>
   </div>
 </header>
 
-<!-- BLOQUEO POR CLAVE DE LICENCIA -->
-<section class="license-gate" id="licenseGate" aria-label="Desbloquear la herramienta con tu clave de licencia">
+<!-- LICENSE KEY GATE -->
+<section class="license-gate" id="licenseGate" aria-label="Unlock the tool with your license key">
   <div class="license-gate-inner">
-    <span class="license-gate-badge">🔒 Licencia necesaria</span>
-    <h2>Introduce tu clave de licencia</h2>
-    <p>La herramienta solo funciona con licencia. Al comprar en Stripe, <strong style="color:#fff">tu clave de licencia te llega por correo</strong>: cópiala aquí y se desbloquea al momento. Sin clave válida no se puede usar ni el editor, ni el generador, ni la biblioteca de virales.</p>
-    <div class="pago-ok" id="pagoOkMsg" role="status">Pago recibido. Tu clave de licencia va de camino a tu correo</div>
+    <span class="license-gate-badge">🔒 License required</span>
+    <h2>Enter your license key</h2>
+    <p>The tool only works with a license. When you buy on Stripe, <strong style="color:#fff">your license key is emailed to you</strong>: paste it here and it unlocks instantly. Without a valid key you can't use the editor, the generator, or the viral library.</p>
+    <div class="pago-ok" id="pagoOkMsg" role="status">Payment received. Your license key is on its way to your email</div>
     <form class="license-form" id="licenseForm" novalidate>
-      <label for="licenseInput">Clave de licencia</label>
-      <input type="text" id="licenseInput" placeholder="Tu clave de licencia" autocomplete="off" autocapitalize="characters" spellcheck="false" />
-      <button class="btn btn-primary" id="btnUnlock" type="submit">Desbloquear</button>
+      <label for="licenseInput">License key</label>
+      <input type="text" id="licenseInput" placeholder="Your license key" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+      <button class="btn btn-primary" id="btnUnlock" type="submit">Unlock</button>
     </form>
     <p class="license-error" id="licenseError" role="alert"></p>
-    <div class="license-divider">¿Aún no tienes licencia?</div>
-    <a class="btn btn-primary license-buy" href="https://buy.stripe.com/aFa8wHgJec9q6xBdlO7EQ04" target="_blank" rel="noopener">Comprar licencia — 99&nbsp;$</a>
-    <p class="hint">Pago único en Stripe, sin suscripción. En cuanto pagas, recibes tu clave por correo y la pegas arriba. La presentación y los precios de abajo se pueden ver sin clave.</p>
+    <div class="license-divider">Don't have a license yet?</div>
+    <a class="btn btn-primary license-buy" href="https://buy.stripe.com/aFa8wHgJec9q6xBdlO7EQ04" target="_blank" rel="noopener">Buy license — $99</a>
+    <p class="hint">One-time payment on Stripe, no subscription. As soon as you pay, you get your key by email and paste it above. You can view the preview and prices below without a key.</p>
   </div>
 </section>
 
@@ -322,234 +322,234 @@
 
   <!-- LEFT: Templates + Hooks -->
   <aside>
-    <section class="panel" aria-label="Estructuras virales">
-      <div class="panel-head"><h2>Estructuras virales</h2><span id="tplCount"></span></div>
-      <div class="tabs" role="tablist" aria-label="Tipo de contenido">
-        <button class="tab active" data-tab="virales" type="button">🔥 Virales</button>
-        <button class="tab" data-tab="templates" type="button">Plantillas</button>
+    <section class="panel" aria-label="Viral structures">
+      <div class="panel-head"><h2>Viral Structures</h2><span id="tplCount"></span></div>
+      <div class="tabs" role="tablist" aria-label="Content type">
+        <button class="tab active" data-tab="virales" type="button">🔥 Viral</button>
+        <button class="tab" data-tab="templates" type="button">Templates</button>
         <button class="tab" data-tab="hooks" type="button">Hooks</button>
-        <button class="tab" data-tab="niches" type="button">Nichos</button>
+        <button class="tab" data-tab="niches" type="button">Niches</button>
       </div>
 
       <div class="panel-body" id="tab-virales">
-        <p class="hint" style="margin:0 0 12px"><strong style="color:#fff">Roba como un artista:</strong> no inventes desde cero. Abajo tienes 10 carruseles <strong style="color:#fff">reales de TikTok, con su enlace y sus visualizaciones verificadas</strong>. Elige uno, copia su estructura y rellénala con tu contenido. Es el método de slideshow.sh.</p>
+        <p class="hint" style="margin:0 0 12px"><strong style="color:#fff">Steal like an artist:</strong> don't start from scratch. Below are 10 <strong style="color:#fff">real TikTok carousels, with their link and verified views</strong>. Pick one, copy its structure and fill it with your content. It's the slideshow.sh method.</p>
         <div class="steal-steps">
-          <div class="steal-step"><b>1 · Elige nicho</b><span>Abajo, en Nichos, o deja el actual: <strong id="stealNicheName" style="color:#fff">Negocios y dinero</strong></span></div>
-          <div class="steal-step"><b>2 · Elige un viral</b><span>Toca un carrusel real de la biblioteca y míralo en TikTok.</span></div>
-          <div class="steal-step"><b>3 · Copia estructura</b><span>Pulsa «Copiar al editor» y se carga igual, slide a slide.</span></div>
-          <div class="steal-step"><b>4 · Rellena y exporta</b><span>Cambia textos y fotos por los tuyos y exporta en PNG.</span></div>
+          <div class="steal-step"><b>1 · Choose a niche</b><span>Below, under Niches, or keep the current one: <strong id="stealNicheName" style="color:#fff">Business &amp; Money</strong></span></div>
+          <div class="steal-step"><b>2 · Pick a viral</b><span>Tap a real carousel from the library and watch it on TikTok.</span></div>
+          <div class="steal-step"><b>3 · Copy the structure</b><span>Press "Copy to editor" and it loads exactly, slide by slide.</span></div>
+          <div class="steal-step"><b>4 · Fill in &amp; export</b><span>Swap in your own texts and photos and export as PNG.</span></div>
         </div>
-        <a class="btn btn-primary tiktok-search-btn" id="btnTikTokSearch" href="https://www.tiktok.com/search?q=carrusel%20viral%20emprendimiento" target="_blank" rel="noopener noreferrer">🔍 Buscar carruseles virales en TikTok — <span id="tiktokSearchNiche">Negocios y dinero</span></a>
-        <p class="hint" style="margin:0 0 12px">Se abre TikTok con la búsqueda de tu nicho. Fíjate en los que más se repiten, guárdalos y vuelve aquí a copiar su estructura.</p>
+        <a class="btn btn-primary tiktok-search-btn" id="btnTikTokSearch" href="https://www.tiktok.com/search?q=viral%20carousel%20entrepreneurship" target="_blank" rel="noopener noreferrer">🔍 Search viral carousels on TikTok — <span id="tiktokSearchNiche">Business &amp; Money</span></a>
+        <p class="hint" style="margin:0 0 12px">TikTok opens with your niche search. Look for the ones that repeat the most, save them and come back here to copy their structure.</p>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
-          <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px">Biblioteca viral · <span id="viralNicheLabel">Negocios y dinero</span></strong>
+          <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px">Viral library · <span id="viralNicheLabel">Business &amp; Money</span></strong>
           <span class="hint" id="viralCount"></span>
         </div>
-        <div class="viral-filters" id="viralFilters" role="group" aria-label="Filtrar la biblioteca por nicho"></div>
+        <div class="viral-filters" id="viralFilters" role="group" aria-label="Filter the library by niche"></div>
         <div id="viralList"></div>
         <div class="patterns-note">
-          <strong>Patrones de estos 10 virales reales</strong>
+          <strong>Patterns from these 10 real virals</strong>
           <ul>
-            <li>Ganan los extremos: <strong>2 o 10 diapositivas</strong>, casi nada en el medio.</li>
-            <li><strong>Menos de 50 palabras</strong> en todo el carrusel.</li>
-            <li>Las <strong>fotos reales</strong> superan a las tarjetas de texto.</li>
+            <li>Extremes win: <strong>2 or 10 slides</strong>, almost nothing in between.</li>
+            <li><strong>Under 50 words</strong> in the whole carousel.</li>
+            <li><strong>Real photos</strong> beat text cards.</li>
           </ul>
         </div>
-        <p class="hint" style="margin:8px 0 0">«Ver en TikTok» abre el carrusel original de cada autor. La estructura se copia tal cual; el contenido lo pones tú, no copies textos de otros.</p>
+        <p class="hint" style="margin:8px 0 0">"Watch on TikTok" opens each author's original carousel. The structure is copied as-is; the content is yours — don't copy other people's text.</p>
       </div>
 
       <div class="panel-body" id="tab-templates" hidden>
-        <p class="hint" style="margin:0 0 12px">Estas son las estructuras que slideshow.sh y los creadores que más crecen repiten: gancho fuerte en la 1, tensión en el medio y cierre con guardado / comentario. Toca una para cargarla.</p>
+        <p class="hint" style="margin:0 0 12px">These are the structures slideshow.sh and the fastest-growing creators repeat: a strong hook on slide 1, tension in the middle and a close that asks for a save / comment. Tap one to load it.</p>
         <div id="templateList"></div>
       </div>
 
       <div class="panel-body" id="tab-hooks" hidden>
-        <input class="search" id="hookSearch" type="text" placeholder="Buscar hook… ej: error, nadie, deja de" aria-label="Buscar hooks" />
+        <input class="search" id="hookSearch" type="text" placeholder="Search hooks… e.g. mistake, nobody, stop" aria-label="Search hooks" />
         <div id="hookList"></div>
       </div>
 
       <div class="panel-body" id="tab-niches" hidden>
-        <label for="nicheSel" style="display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:7px">Tu nicho</label>
+        <label for="nicheSel" style="display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:7px">Your niche</label>
         <select class="sel" id="nicheSel"></select>
         <div style="height:12px"></div>
         <div id="nicheInfo"></div>
       </div>
     </section>
 
-    <section class="panel" style="margin-top:18px" aria-label="Checklist viral">
-      <div class="panel-head"><h2>Antes de publicar</h2></div>
+    <section class="panel" style="margin-top:18px" aria-label="Viral checklist">
+      <div class="panel-head"><h2>Before You Post</h2></div>
       <div class="panel-body">
         <ul class="checklist">
-          <li><span class="check-ico">✓</span><span><strong>Slide 1 en menos de 3 segundos:</strong> si no se entiende el beneficio al instante, se desliza.</span></li>
-          <li><span class="check-ico">✓</span><span><strong>Una idea por slide.</strong> Texto grande, máximo 18–22 palabras por pantalla.</span></li>
-          <li><span class="check-ico">✓</span><span><strong>La penúltima slide crea curiosidad</strong> y la última pide guardar o comentar, no solo “sígueme”.</span></li>
-          <li><span class="check-ico">🎵</span><span><strong>Pon música en tendencia dentro de TikTok al publicar — obligatorio:</strong> los PNG que exportas <strong>no llevan sonido</strong>. Al subirlos en TikTok toca <strong>«Añadir sonido»</strong> antes de publicar, elige un audio en tendencia (el que tenga la flechita de tendencia o muchos vídeos recientes) y déjalo a volumen bajo de fondo. Sin ese paso el carrusel se publica en silencio y pierde alcance.</span></li>
-          <li><span class="check-ico">✓</span><span><strong>Publica y responde</strong> los 5 primeros comentarios en la primera hora.</span></li>
+          <li><span class="check-ico">✓</span><span><strong>Slide 1 in under 3 seconds:</strong> if the benefit isn't instantly clear, they swipe away.</span></li>
+          <li><span class="check-ico">✓</span><span><strong>One idea per slide.</strong> Large text, max 18–22 words per screen.</span></li>
+          <li><span class="check-ico">✓</span><span><strong>The second-to-last slide builds curiosity</strong> and the last one asks them to save or comment, not just "follow me".</span></li>
+          <li><span class="check-ico">🎵</span><span><strong>Add trending music inside TikTok when you post — required:</strong> the PNGs you export <strong>have no sound</strong>. When you upload them in TikTok, tap <strong>"Add sound"</strong> before posting, pick a trending audio (the one with the trending arrow or lots of recent videos) and keep it low in the background. Without this step the carousel posts in silence and loses reach.</span></li>
+          <li><span class="check-ico">✓</span><span><strong>Post and reply</strong> to the first 5 comments within the first hour.</span></li>
         </ul>
       </div>
     </section>
   </aside>
 
   <!-- CENTER: Preview -->
-  <main class="stage" aria-label="Vista previa del carrusel">
+  <main class="stage" aria-label="Carousel preview">
     <div class="stat-grid" style="width:min(560px,100%)">
       <div class="stat"><b id="statSlides">0</b><span>Slides</span></div>
-      <div class="stat"><b id="statWords">0</b><span>Palabras</span></div>
-      <div class="stat"><b id="statRead">0s</b><span>Lectura est.</span></div>
+      <div class="stat"><b id="statWords">0</b><span>Words</span></div>
+      <div class="stat"><b id="statRead">0s</b><span>Est. read</span></div>
     </div>
 
     <div class="phone-wrap">
-      <button class="nav-btn" id="prevBtn" type="button" aria-label="Slide anterior">‹</button>
+      <button class="nav-btn" id="prevBtn" type="button" aria-label="Previous slide">‹</button>
       <div class="phone" id="phone">
         <div class="slide-view" id="slideView"></div>
         <div class="tiktok-ui" aria-hidden="true"><div>♥</div><div>💬</div><div>↗</div></div>
       </div>
-      <button class="nav-btn" id="nextBtn" type="button" aria-label="Slide siguiente">›</button>
+      <button class="nav-btn" id="nextBtn" type="button" aria-label="Next slide">›</button>
     </div>
 
     <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 
     <div class="strip-wrap">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px">
-        <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14px">Tu carrusel</strong>
-        <span class="hint" id="stripHint">Toca una miniatura para editarla</span>
+        <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14px">Your carousel</strong>
+        <span class="hint" id="stripHint">Tap a thumbnail to edit it</span>
       </div>
       <div class="strip" id="strip"></div>
     </div>
 
-    <section class="panel" style="width:100%;max-width:640px" aria-label="Pie de publicación">
-      <div class="panel-head"><h2>Pie de publicación listo</h2><button class="btn" id="btnCopyCaption2" type="button" style="min-height:36px;padding:6px 12px">Copiar</button></div>
+    <section class="panel" style="width:100%;max-width:640px" aria-label="Post caption">
+      <div class="panel-head"><h2>Ready-to-Post Caption</h2><button class="btn" id="btnCopyCaption2" type="button" style="min-height:36px;padding:6px 12px">Copy</button></div>
       <div class="panel-body"><div class="caption-box" id="captionBox"></div></div>
     </section>
   </main>
 
   <!-- RIGHT: Editor -->
   <aside class="col-editor">
-    <section class="panel" style="margin-bottom:18px" aria-label="Generador de carruseles">
-      <div class="panel-head"><h2>Generador</h2><span>Tema → borrador completo</span></div>
+    <section class="panel" style="margin-bottom:18px" aria-label="Carousel generator">
+      <div class="panel-head"><h2>Generator</h2><span>Topic → full draft</span></div>
       <div class="panel-body">
         <div class="field">
-          <label for="genTopic">Tema del carrusel</label>
-          <input type="text" id="genTopic" maxlength="70" placeholder="Ej: perder peso sin gimnasio" />
+          <label for="genTopic">Carousel topic</label>
+          <input type="text" id="genTopic" maxlength="70" placeholder="E.g. lose weight without a gym" />
         </div>
         <div class="field">
-          <label for="genNiche">Nicho</label>
+          <label for="genNiche">Niche</label>
           <select class="sel" id="genNiche"></select>
         </div>
         <div class="field">
-          <label for="genStruct">Estructura viral</label>
+          <label for="genStruct">Viral structure</label>
           <select class="sel" id="genStruct"></select>
         </div>
-        <button class="btn btn-primary" id="btnGenerate" type="button" style="width:100%;justify-content:center;min-height:48px;font-size:14.5px">⚡ Generar carrusel</button>
-        <p class="hint" style="margin:10px 0 0">Crea un borrador completo en el editor: un gancho de la biblioteca de 24 hooks adaptado a tu tema y los textos de cada slide según la estructura elegida. Después edita cada slide a tu gusto y exporta.</p>
+        <button class="btn btn-primary" id="btnGenerate" type="button" style="width:100%;justify-content:center;min-height:48px;font-size:14.5px">⚡ Generate carousel</button>
+        <p class="hint" style="margin:10px 0 0">Creates a full draft in the editor: a hook from the 24-hook library adapted to your topic and the text for each slide based on the structure you chose. Then edit each slide your way and export.</p>
       </div>
     </section>
 
-    <section class="panel" aria-label="Editor de slide">
-      <div class="panel-head"><h2>Editar slide</h2><span id="editorPos">—</span></div>
+    <section class="panel" aria-label="Slide editor">
+      <div class="panel-head"><h2>Edit Slide</h2><span id="editorPos">—</span></div>
       <div class="panel-body">
         <div class="field">
-          <label for="fKicker">Etiqueta superior</label>
-          <input type="text" id="fKicker" maxlength="42" placeholder="Ej: FINANZAS · ERROR Nº1" />
+          <label for="fKicker">Top label</label>
+          <input type="text" id="fKicker" maxlength="42" placeholder="E.g. FINANCE · MISTAKE #1" />
         </div>
         <div class="field">
-          <label for="fTitle">Titular — lo que se lee primero</label>
-          <textarea id="fTitle" rows="3" maxlength="110" placeholder="Escribe un titular que pare el pulgar…"></textarea>
+          <label for="fTitle">Headline — the first thing they read</label>
+          <textarea id="fTitle" rows="3" maxlength="110" placeholder="Write a headline that stops the thumb…"></textarea>
         </div>
         <div class="field">
-          <label for="fBody">Texto de apoyo</label>
-          <textarea id="fBody" rows="4" maxlength="260" placeholder="Una idea clara. Frases cortas. Sin relleno."></textarea>
+          <label for="fBody">Supporting text</label>
+          <textarea id="fBody" rows="4" maxlength="260" placeholder="One clear idea. Short sentences. No filler."></textarea>
         </div>
 
         <div class="field">
-          <label>Fondo</label>
+          <label>Background</label>
           <div class="swatches" id="swatches"></div>
           <div style="height:10px"></div>
           <div class="row">
-            <label class="btn" for="imgInput" style="cursor:pointer">🖼 Subir foto de fondo</label>
-            <button class="btn" id="btnRemoveImg" type="button">Quitar foto</button>
+            <label class="btn" for="imgInput" style="cursor:pointer">🖼 Upload background photo</label>
+            <button class="btn" id="btnRemoveImg" type="button">Remove photo</button>
             <input class="hidden-file" type="file" id="imgInput" accept="image/*" />
           </div>
-          <p class="hint" style="margin:8px 0 0">La foto se recorta sola a 9:16. Usa una foto vertical y con poco detalle detrás del texto.</p>
+          <p class="hint" style="margin:8px 0 0">The photo auto-crops to 9:16. Use a vertical photo with little detail behind the text.</p>
         </div>
 
         <div class="field">
-          <label for="fSize">Tamaño del titular · <span id="sizeVal">46</span>px</label>
+          <label for="fSize">Headline size · <span id="sizeVal">46</span>px</label>
           <input type="range" id="fSize" min="30" max="64" step="1" value="46" />
         </div>
 
         <div class="field">
-          <label>Alineación</label>
+          <label>Alignment</label>
           <div class="seg" id="alignSeg">
-            <button type="button" data-align="left">Izquierda</button>
-            <button type="button" data-align="center">Centro</button>
+            <button type="button" data-align="left">Left</button>
+            <button type="button" data-align="center">Center</button>
           </div>
         </div>
 
         <div class="divider"></div>
         <div class="mini-actions">
-          <button class="btn" id="btnDup" type="button">Duplicar</button>
-          <button class="btn" id="btnMoveL" type="button">← Mover</button>
-          <button class="btn" id="btnMoveR" type="button">Mover →</button>
+          <button class="btn" id="btnDup" type="button">Duplicate</button>
+          <button class="btn" id="btnMoveL" type="button">← Move</button>
+          <button class="btn" id="btnMoveR" type="button">Move →</button>
         </div>
         <div style="height:8px"></div>
         <div class="row">
-          <button class="btn" id="btnExportOne" type="button" style="flex:1;justify-content:center">↓ Esta slide en PNG</button>
-          <button class="btn" id="btnDelete" type="button" style="color:#ff8fa3;border-color:#4a2430">Borrar slide</button>
+          <button class="btn" id="btnExportOne" type="button" style="flex:1;justify-content:center">↓ This slide as PNG</button>
+          <button class="btn" id="btnDelete" type="button" style="color:#ff8fa3;border-color:#4a2430">Delete slide</button>
         </div>
 
         <div class="divider"></div>
-        <p class="hint" style="margin:0">Exportación en <strong style="color:#fff">1080 × 1920</strong>, el tamaño exacto que TikTok no comprime de más. Sube las imágenes en orden: 01, 02, 03… y elige “Foto” al publicar. <strong style="color:#ffd60a">Recuerda:</strong> los PNG no llevan música — añade un sonido en tendencia con «Añadir sonido» dentro de TikTok antes de publicar.</p>
+        <p class="hint" style="margin:0">Export at <strong style="color:#fff">1080 × 1920</strong>, the exact size TikTok doesn't over-compress. Upload the images in order: 01, 02, 03… and choose "Photo" when posting. <strong style="color:#ffd60a">Remember:</strong> PNGs have no music — add a trending sound with "Add sound" inside TikTok before you post.</p>
       </div>
     </section>
   </aside>
 </div>
 
-<!-- LICENCIA DE POR VIDA -->
-<section class="pricing" id="licencia" aria-label="Licencia de por vida y precios">
+<!-- LIFETIME LICENSE -->
+<section class="pricing" id="license" aria-label="Lifetime license and pricing">
   <div class="pricing-inner">
     <div>
-      <h2 class="pricing-title">Licencia de por vida</h2>
-      <p class="pricing-sub">Un solo pago y la herramienta es tuya para siempre. <strong>Sin suscripción</strong>, sin renovaciones y sin mensualidades: el mismo modelo de cobro que slideshow.sh.</p>
+      <h2 class="pricing-title">Lifetime License</h2>
+      <p class="pricing-sub">One payment and the tool is yours forever. <strong>No subscription</strong>, no renewals and no monthly fees: the same pricing model as slideshow.sh.</p>
 
       <div class="price-row">
-        <span class="price-now" id="priceNow">99&nbsp;$</span>
-        <span class="price-once">Pago único · Para siempre</span>
+        <span class="price-now" id="priceNow">$99</span>
+        <span class="price-once">One-time payment · Forever</span>
       </div>
-      <p class="rise-note" id="riseNote">Precio de lanzamiento para las 5 primeras licencias. Quedan 5 licencias a 99&nbsp;$: en cuanto se venda la 5.ª, sube a 129&nbsp;$.</p>
+      <p class="rise-note" id="riseNote">Launch price for the first 5 licenses. 5 licenses left at $99: as soon as the 5th sells, it goes up to $129.</p>
 
-      <a class="btn btn-primary buy-btn" id="buyBtn" href="https://buy.stripe.com/aFa8wHgJec9q6xBdlO7EQ04" target="_blank" rel="noopener">Comprar licencia — <span class="js-price">99&nbsp;$</span></a>
+      <a class="btn btn-primary buy-btn" id="buyBtn" href="https://buy.stripe.com/aFa8wHgJec9q6xBdlO7EQ04" target="_blank" rel="noopener">Buy license — <span class="js-price">$99</span></a>
 
       <ul class="checklist" style="margin-top:20px">
-        <li><span class="check-ico">✓</span><span>El flujo <strong>«Roba como un artista»</strong>: biblioteca de <strong>10 carruseles reales verificados</strong>, con su enlace a TikTok y sus visualizaciones, para copiar su estructura al editor + botón para buscar más virales en TikTok</span></li>
-        <li><span class="check-ico">↻</span><span><strong>Actualizada cada semana:</strong> cada semana entran los carruseles más virales del momento, verificados con enlace y visualizaciones. Nunca trabajas con estructuras viejas.</span></li>
-        <li><span class="check-ico">✦</span><span><strong>Generador incluido:</strong> crea el borrador completo de tu carrusel en segundos. Pagas una vez, sin suscripción ni créditos por uso.</span></li>
-        <li><span class="check-ico">✓</span><span>Las <strong>6 estructuras virales</strong> y la biblioteca de <strong>24 hooks</strong></span></li>
-        <li><span class="check-ico">✓</span><span>Los <strong>8 nichos</strong> con sus hashtags listos para el pie de publicación</span></li>
-        <li><span class="check-ico">✓</span><span><strong>Exportación ilimitada</strong> en PNG 1080 × 1920, en ordenador y en el móvil</span></li>
-        <li><span class="check-ico">✓</span><span><strong>Todas las mejoras futuras incluidas</strong>, sin pagar nunca más</span></li>
+        <li><span class="check-ico">✓</span><span>The <strong>"Steal like an artist"</strong> flow: a library of <strong>10 verified real carousels</strong>, with their TikTok link and views, to copy their structure into the editor + a button to find more virals on TikTok</span></li>
+        <li><span class="check-ico">↻</span><span><strong>Updated every week:</strong> every week the most viral carousels of the moment are added, verified with link and views. You never work with outdated structures.</span></li>
+        <li><span class="check-ico">✦</span><span><strong>Generator included:</strong> creates the full draft of your carousel in seconds. You pay once, no subscription or usage credits.</span></li>
+        <li><span class="check-ico">✓</span><span>The <strong>6 viral structures</strong> and the <strong>24-hook</strong> library</span></li>
+        <li><span class="check-ico">✓</span><span>The <strong>8 niches</strong> with their hashtags ready for your caption</span></li>
+        <li><span class="check-ico">✓</span><span><strong>Unlimited exports</strong> in PNG 1080 × 1920, on desktop and mobile</span></li>
+        <li><span class="check-ico">✓</span><span><strong>All future improvements included</strong>, never pay again</span></li>
       </ul>
 
       <div class="sold-box">
-        <div class="sold-num"><b id="soldCount">0</b><span>Licencias vendidas</span></div>
+        <div class="sold-num"><b id="soldCount">0</b><span>Licenses sold</span></div>
         <div class="sold-bar" aria-hidden="true"><i id="soldBar" style="width:0%"></i></div>
-        <p class="hint" id="soldHint" style="margin:0">Contador público desde el lanzamiento. Quedan <strong style="color:#fff" id="soldLeft">5</strong> licencias a <strong style="color:#fff" class="js-price">99&nbsp;$</strong>.</p>
+        <p class="hint" id="soldHint" style="margin:0">Public counter since launch. <strong style="color:#fff" id="soldLeft">5</strong> licenses left at <strong style="color:#fff" class="js-price">$99</strong>.</p>
       </div>
     </div>
 
     <div>
-      <h3 class="ladder-title">Escalera de precios pública</h3>
-      <p class="hint" style="margin:0;font-size:13px">El precio sube <strong style="color:#fff">según las licencias vendidas</strong>, no por fechas: 99&nbsp;$ las 5 primeras, 129&nbsp;$ las 5 siguientes, 149&nbsp;$ las 15 siguientes, 199&nbsp;$ las 50 siguientes, 249&nbsp;$ las 75 siguientes, 299&nbsp;$ las 50 siguientes y 399&nbsp;$ para siempre. Sin sorpresas ni ofertas ocultas: esta es la escalera completa, anunciada desde el primer día.</p>
+      <h3 class="ladder-title">Public Price Ladder</h3>
+      <p class="hint" style="margin:0;font-size:13px">The price goes up <strong style="color:#fff">based on licenses sold</strong>, not dates: $99 for the first 5, $129 for the next 5, $149 for the next 15, $199 for the next 50, $249 for the next 75, $299 for the next 50 and $399 forever. No surprises or hidden offers: this is the full ladder, announced from day one.</p>
       <div class="ladder" id="ladder"></div>
-      <p class="hint" style="margin:12px 0 0;font-size:13px">Quien compra antes paga menos, y su licencia vale para siempre al precio que pagó. Al llegar a 200 licencias vendidas, el precio se queda fijo en 399&nbsp;$.</p>
+      <p class="hint" style="margin:12px 0 0;font-size:13px">Buy earlier, pay less — and your license is valid forever at the price you paid. Once 200 licenses are sold, the price stays fixed at $399.</p>
     </div>
   </div>
 </section>
 
-<nav class="mobile-bar" aria-label="Acciones rápidas móvil">
+<nav class="mobile-bar" aria-label="Mobile quick actions">
   <button type="button" id="mBtnHook">⚡ Hook</button>
-  <button type="button" id="mBtnCaption">Copiar pie</button>
-  <button type="button" class="primary" id="mBtnExport">↓ Exportar PNG</button>
+  <button type="button" id="mBtnCaption">Copy caption</button>
+  <button type="button" class="primary" id="mBtnExport">↓ Export PNG</button>
 </nav>
 
 <div class="toast" id="toast" role="status"></div>
@@ -560,144 +560,144 @@
   "use strict";
 
   var GRADIENTS = [
-    {id:'negro-rosa', name:'Negro / Rosa', c1:'#0f0f14', c2:'#3d0a1e', accent:'#fe2c55'},
-    {id:'océano', name:'Océano', c1:'#06202b', c2:'#0a4d5c', accent:'#25f4ee'},
-    {id:'bosque', name:'Bosque', c1:'#0a1f14', c2:'#14532d', accent:'#2ee06f'},
-    {id:'atardecer', name:'Atardecer', c1:'#2b1206', c2:'#7c2d12', accent:'#ffb020'},
-    {id:'grafito', name:'Grafito', c1:'#111116', c2:'#2a2a35', accent:'#ffffff'},
-    {id:'vino', name:'Vino', c1:'#1f0714', c2:'#581c3a', accent:'#ff6b9d'},
-    {id:'arena', name:'Arena', c1:'#221a0e', c2:'#574425', accent:'#ffd60a'},
-    {id:'azul-noche', name:'Azul noche', c1:'#0a1030', c2:'#1e2a6b', accent:'#7aa2ff'},
-    {id:'menta', name:'Menta', c1:'#06231f', c2:'#0f4d43', accent:'#5eead4'},
+    {id:'negro-rosa', name:'Black / Pink', c1:'#0f0f14', c2:'#3d0a1e', accent:'#fe2c55'},
+    {id:'océano', name:'Ocean', c1:'#06202b', c2:'#0a4d5c', accent:'#25f4ee'},
+    {id:'bosque', name:'Forest', c1:'#0a1f14', c2:'#14532d', accent:'#2ee06f'},
+    {id:'atardecer', name:'Sunset', c1:'#2b1206', c2:'#7c2d12', accent:'#ffb020'},
+    {id:'grafito', name:'Graphite', c1:'#111116', c2:'#2a2a35', accent:'#ffffff'},
+    {id:'vino', name:'Wine', c1:'#1f0714', c2:'#581c3a', accent:'#ff6b9d'},
+    {id:'arena', name:'Sand', c1:'#221a0e', c2:'#574425', accent:'#ffd60a'},
+    {id:'azul-noche', name:'Midnight Blue', c1:'#0a1030', c2:'#1e2a6b', accent:'#7aa2ff'},
+    {id:'menta', name:'Mint', c1:'#06231f', c2:'#0f4d43', accent:'#5eead4'},
     {id:'coral', name:'Coral', c1:'#2a0d0d', c2:'#6b1f1f', accent:'#ff7a59'}
   ];
 
   var TEMPLATES = [
     {
-      id:'error', name:'El error que todos cometen', desc:'Señalas un error, lo explicas y das la corrección: formato pensado para que se guarde y se comente.', meta:'6 slides · Guardados', grad:'negro-rosa',
+      id:'error', name:'The mistake everyone makes', desc:'You call out a mistake, explain it and give the fix: a format built to get saves and comments.', meta:'6 slides · Saves', grad:'negro-rosa',
       slides:[
-        {kicker:'[NICHO] · ERROR Nº1', title:'Estás haciendo esto mal (y te cuesta dinero)', body:'El 90% empieza por aquí. Por eso no avanza.'},
-        {kicker:'EL PROBLEMA', title:'El error no es la falta de esfuerzo', body:'Es hacer lo difícil antes que lo importante. Orden equivocado = meses perdidos.'},
-        {kicker:'POR QUÉ PASA', title:'Nadie te enseñó el orden correcto', body:'Copias lo que ves en vídeos de 30 segundos, sin el contexto de lo que va antes.'},
-        {kicker:'LA CORRECCIÓN', title:'Haz esto primero, durante 7 días', body:'Un solo paso, repetido cada mañana. Nada más. Anota el resultado cada noche.'},
-        {kicker:'EL RESULTADO', title:'En una semana notas el cambio', body:'No es magia: es dejar de dispersarte. Guarda esto para repasarlo el día 3, cuando quieras rendirte.'},
-        {kicker:'TU TURNO', title:'¿Cuál de estos errores cometes tú?', body:'Déjalo en comentarios y te digo por dónde empezaría yo en tu caso.'}
+        {kicker:'[NICHE] · MISTAKE #1', title:"You're doing this wrong (and it's costing you money)", body:"90% start here. That's why they stall."},
+        {kicker:'THE PROBLEM', title:"The mistake isn't lack of effort", body:"It's doing the hard thing before the important thing. Wrong order = months wasted."},
+        {kicker:'WHY IT HAPPENS', title:'Nobody taught you the right order', body:'You copy what you see in 30-second videos, without the context of what comes first.'},
+        {kicker:'THE FIX', title:'Do this first, for 7 days', body:'One single step, repeated every morning. Nothing else. Write down the result every night.'},
+        {kicker:'THE RESULT', title:"In a week you'll feel the shift", body:"It's not magic: it's focus. Save this to re-read on day 3, when you want to quit."},
+        {kicker:'YOUR TURN', title:'Which of these mistakes are you making?', body:"Drop it in the comments and I'll tell you where I'd start in your case."}
       ]
     },
     {
-      id:'lista', name:'Lista numerada — 5 cosas', desc:'Formato evergreen. Promesa clara en la 1 y la mejor idea guardada para el final.', meta:'7 slides · Alcance', grad:'océano',
+      id:'lista', name:'Numbered list — 5 things', desc:'Evergreen format. Clear promise on slide 1 and the best idea saved for last.', meta:'7 slides · Reach', grad:'océano',
       slides:[
-        {kicker:'GUARDA ESTO', title:'5 cosas que ojalá hubiera sabido antes de empezar', body:'La nº 5 me habría ahorrado meses.'},
-        {kicker:'01 / 05', title:'La primera', body:'Escribe aquí la idea más contraintuitiva. La que nadie espera.'},
-        {kicker:'02 / 05', title:'La segunda', body:'Un ejemplo concreto vale más que 10 consejos genéricos.'},
-        {kicker:'03 / 05', title:'La tercera', body:'Lo que hace la gente que sí obtiene resultados, en silencio.'},
-        {kicker:'04 / 05', title:'La cuarta', body:'El detalle pequeño que cambia el resultado final.'},
-        {kicker:'05 / 05 · LA IMPORTANTE', title:'La que casi nadie aplica', body:'Por eso funciona. Si solo haces una de las cinco, que sea esta.'},
-        {kicker:'RESUMEN', title:'Guárdalo y repásalo mañana', body:'Comenta “LISTA” y te mando el orden exacto en el que yo las aplicaría.'}
+        {kicker:'SAVE THIS', title:"5 things I wish I'd known before starting", body:'No. 5 would have saved me months.'},
+        {kicker:'01 / 05', title:'The first one', body:'Write the most counterintuitive idea here. The one nobody expects.'},
+        {kicker:'02 / 05', title:'The second one', body:'One concrete example beats 10 generic tips.'},
+        {kicker:'03 / 05', title:'The third one', body:'What people who actually get results do, quietly.'},
+        {kicker:'04 / 05', title:'The fourth one', body:'The small detail that changes the final outcome.'},
+        {kicker:'05 / 05 · THE BIG ONE', title:'The one almost nobody applies', body:"That's why it works. If you only do one of the five, make it this one."},
+        {kicker:'SUMMARY', title:'Save it and re-read it tomorrow', body:'Comment "LIST" and I\'ll send you the exact order I\'d apply them in.'}
       ]
     },
     {
-      id:'mito', name:'Mito vs. Realidad', desc:'Contraste directo. Perfecto para nichos con mucha desinformación.', meta:'5 slides · Comentarios', grad:'bosque',
+      id:'mito', name:'Myth vs. Reality', desc:'Direct contrast. Perfect for niches full of misinformation.', meta:'5 slides · Comments', grad:'bosque',
       slides:[
-        {kicker:'MITO VS REALIDAD', title:'Te han mentido sobre esto', body:'Y esa mentira es justo lo que te frena.'},
-        {kicker:'EL MITO', title:'“Necesitas [lo difícil / caro / lento]”', body:'Suena lógico. Por eso todo el mundo lo repite sin comprobarlo.'},
-        {kicker:'LA REALIDAD', title:'Lo que funciona es mucho más simple', body:'Menos pasos, más constancia. Esto es lo que hacen los que avanzan.'},
-        {kicker:'LA PRUEBA', title:'Haz la prueba esta semana', body:'Aplica la versión simple 7 días y compara. Sin opinión: con datos.'},
-        {kicker:'CIERRE', title:'¿Tú de qué lado estás?', body:'Comenta MITO o REALIDAD y debatimos con respeto en los comentarios.'}
+        {kicker:'MYTH VS REALITY', title:"You've been lied to about this", body:"And that lie is exactly what's holding you back."},
+        {kicker:'THE MYTH', title:'"You need [the hard / expensive / slow thing]"', body:"Sounds logical. That's why everyone repeats it without checking."},
+        {kicker:'THE REALITY', title:'What works is much simpler', body:'Fewer steps, more consistency. This is what people who move forward actually do.'},
+        {kicker:'THE PROOF', title:'Try it this week', body:'Apply the simple version for 7 days and compare. No opinions: data.'},
+        {kicker:'WRAP-UP', title:'Which side are you on?', body:'Comment MYTH or REALITY and let\'s debate respectfully in the comments.'}
       ]
     },
     {
-      id:'historia', name:'Historia en 6 actos', desc:'Storytelling corto: dónde estabas, qué cambió y qué aprendiste. Conecta y se comparte.', meta:'6 slides · Compartidos', grad:'atardecer',
+      id:'historia', name:'Story in 6 acts', desc:'Short storytelling: where you were, what changed and what you learned. Connects and gets shared.', meta:'6 slides · Shares', grad:'atardecer',
       slides:[
-        {kicker:'MI HISTORIA', title:'Hace un año estaba en cero', body:'Sin contactos, sin dinero y sin tener ni idea de por dónde empezar.'},
-        {kicker:'EL MOMENTO', title:'Todo cambió un martes cualquiera', body:'No fue un golpe de suerte. Fue una decisión pequeña que repetí cada día.'},
-        {kicker:'LO DIFÍCIL', title:'La parte que nadie cuenta', body:'Hubo semanas sin resultados. Casi lo dejo dos veces.'},
-        {kicker:'EL GIRO', title:'Lo que por fin funcionó', body:'Dejé de buscar el atajo y construí un sistema aburrido que no falla.'},
-        {kicker:'HOY', title:'Esto es lo que haría si empezara de nuevo', body:'Mismo sistema, sin los errores del primer año.'},
-        {kicker:'PARA TI', title:'Tu martes puede ser hoy', body:'Guarda esto para el día que quieras rendirte. Ese día llega para todos.'}
+        {kicker:'MY STORY', title:'A year ago I was at zero', body:'No contacts, no money and no clue where to start.'},
+        {kicker:'THE MOMENT', title:'Everything changed on an ordinary Tuesday', body:"It wasn't luck. It was a small decision I repeated every day."},
+        {kicker:'THE HARD PART', title:'The part nobody talks about', body:'There were weeks with no results. I almost quit twice.'},
+        {kicker:'THE TURN', title:'What finally worked', body:"I stopped chasing shortcuts and built a boring system that doesn't fail."},
+        {kicker:'TODAY', title:"This is what I'd do if I started over", body:'Same system, without the first-year mistakes.'},
+        {kicker:'FOR YOU', title:'Your Tuesday could be today', body:'Save this for the day you want to quit. That day comes for everyone.'}
       ]
     },
     {
-      id:'antes', name:'Antes / Después', desc:'Transformación visual y numérica. Ideal para fitness, dinero, orden, reformas y negocios.', meta:'4 slides · Prueba social', grad:'vino',
+      id:'antes', name:'Before / After', desc:'Visual and numerical transformation. Ideal for fitness, money, organizing, renovations and business.', meta:'4 slides · Social proof', grad:'vino',
       slides:[
-        {kicker:'ANTES', title:'Así estaba hace 90 días', body:'Describe el punto de partida con un número real: peso, ingresos, horas, lo que aplique.'},
-        {kicker:'EL CAMBIO', title:'Solo cambié 3 cosas', body:'1) …  2) …  3) …  Nada extremo, nada que no puedas repetir tú.'},
-        {kicker:'DESPUÉS', title:'Así está hoy', body:'El mismo número, 90 días después. La diferencia no es talento: es el sistema.'},
-        {kicker:'EMPIEZA HOY', title:'Tu día 1 puede ser hoy', body:'Comenta “EMPIEZO” y te digo cuál de las 3 cosas haría primero en tu caso.'}
+        {kicker:'BEFORE', title:'This is where I was 90 days ago', body:'Describe the starting point with a real number: weight, income, hours, whatever applies.'},
+        {kicker:'THE CHANGE', title:'I only changed 3 things', body:"1) …  2) …  3) …  Nothing extreme, nothing you can't repeat."},
+        {kicker:'AFTER', title:'This is where I am today', body:"Same number, 90 days later. The difference isn't talent: it's the system."},
+        {kicker:'START TODAY', title:'Your day 1 could be today', body:'Comment "I\'M IN" and I\'ll tell you which of the 3 things I\'d do first in your case.'}
       ]
     },
     {
-      id:'checklist', name:'Checklist guardable', desc:'La slide que la gente guarda para consultar. Alto guardado = el algoritmo lo empuja días.', meta:'5 slides · Guardados', grad:'azul-noche',
+      id:'checklist', name:'Saveable checklist', desc:'The slide people save to check later. High saves = the algorithm pushes it for days.', meta:'5 slides · Saves', grad:'azul-noche',
       slides:[
-        {kicker:'CHECKLIST', title:'Antes de [acción], revisa estas 5 cosas', body:'La mayoría falla en la nº 2 y ni lo sabe.'},
-        {kicker:'REVISAR · 1–2', title:'1 y 2: lo que casi todos saltan', body:'1) …\n2) … ← aquí está el fallo más común.'},
-        {kicker:'REVISAR · 3–4', title:'3 y 4: lo que marca la diferencia', body:'3) …\n4) …'},
-        {kicker:'REVISAR · 5', title:'5: el control final de 30 segundos', body:'Si esto no está, todo lo anterior no sirve de nada.'},
-        {kicker:'GUÁRDALO', title:'Guárdalo para tu próxima vez', body:'Y compártelo con esa persona que siempre falla en la nº 2.'}
+        {kicker:'CHECKLIST', title:'Before [action], check these 5 things', body:"Most people fail on #2 and don't even know it."},
+        {kicker:'CHECK · 1–2', title:'1 and 2: what almost everyone skips', body:'1) …\n2) … ← the most common failure is here.'},
+        {kicker:'CHECK · 3–4', title:'3 and 4: what makes the difference', body:'3) …\n4) …'},
+        {kicker:'CHECK · 5', title:'5: the final 30-second check', body:"If this isn't in place, everything above is useless."},
+        {kicker:'SAVE IT', title:'Save it for next time', body:'And share it with that person who always fails on #2.'}
       ]
     }
   ];
 
   var HOOKS = [
-    {t:'Deja de hacer [X]. Te está costando [resultado].', c:'Error / dolor'},
-    {t:'Nadie te cuenta esto sobre [tema] porque no vende cursos.', c:'Secreto'},
-    {t:'Hice [X] durante 30 días. Esto pasó.', c:'Experimento'},
-    {t:'El error nº1 en [nicho] no es el que crees.', c:'Error / dolor'},
-    {t:'Si estás empezando en [nicho], mira esto antes que nada.', c:'Principiantes'},
-    {t:'3 señales de que [X] va a salir mal (la 3ª es la clara).', c:'Lista'},
-    {t:'Lo que haría si tuviera que empezar [tema] desde cero hoy.', c:'Autoridad'},
-    {t:'Gasté [cantidad] en [X] para que tú no tengas que hacerlo.', c:'Prueba'},
-    {t:'[Número] cosas que ojalá hubiera sabido antes de [tema].', c:'Lista'},
-    {t:'Esto es legal, nadie lo hace y funciona en [nicho].', c:'Curiosidad'},
-    {t:'Tu problema no es [obvio]. Es [real].', c:'Reencuadre'},
-    {t:'Guarda esto: lo vas a necesitar el día que [situación].', c:'Guardado'},
-    {t:'La diferencia entre quien avanza y quien no, en [nicho]:', c:'Contraste'},
-    {t:'Probé el consejo más repetido de [nicho]. Resultado:', c:'Experimento'},
-    {t:'No necesitas [recurso caro]. Necesitas esto:', c:'Reencuadre'},
-    {t:'Hace un año no sabía ni [básico]. Hoy [resultado].', c:'Historia'},
-    {t:'Si [situación común], este carrusel te ahorra meses.', c:'Beneficio'},
-    {t:'El 90% hace [X] mal por este detalle de 10 segundos.', c:'Error / dolor'},
-    {t:'Pregunta incómoda sobre [tema] que nadie quiere responder:', c:'Comentarios'},
-    {t:'Orden correcto para [objetivo] (casi todos lo hacen al revés):', c:'Sistema'},
-    {t:'Lo que [experto / gente que gana] hace y no publica:', c:'Secreto'},
-    {t:'Antes de pagar por [X], prueba esto gratis 7 días.', c:'Beneficio'},
-    {t:'Señales de que vas por buen camino en [tema] (aunque no lo parezca):', c:'Motivación'},
-    {t:'Esto tarda 2 minutos y cambia cómo haces [X] para siempre.', c:'Beneficio'}
+    {t:'Stop doing [X]. It\'s costing you [result].', c:'Mistake / pain'},
+    {t:'Nobody tells you this about [topic] because it doesn\'t sell courses.', c:'Secret'},
+    {t:'I did [X] for 30 days. This is what happened.', c:'Experiment'},
+    {t:'The #1 mistake in [niche] isn\'t what you think.', c:'Mistake / pain'},
+    {t:'If you\'re just starting in [niche], watch this first.', c:'Beginners'},
+    {t:'3 signs [X] is about to go wrong (the 3rd is the obvious one).', c:'List'},
+    {t:'What I would do if I had to start [topic] from zero today.', c:'Authority'},
+    {t:'I spent [amount] on [X] so you don\'t have to.', c:'Proof'},
+    {t:'[Number] things I wish I\'d known before [topic].', c:'List'},
+    {t:'This is legal, nobody does it and it works in [niche].', c:'Curiosity'},
+    {t:'Your problem isn\'t [obvious]. It\'s [real].', c:'Reframe'},
+    {t:'Save this: you\'ll need it the day [situation] happens.', c:'Save'},
+    {t:'The difference between people who progress and people who don\'t, in [niche]:', c:'Contrast'},
+    {t:'I tried the most repeated advice in [niche]. Result:', c:'Experiment'},
+    {t:'You don\'t need [expensive resource]. You need this:', c:'Reframe'},
+    {t:'A year ago I didn\'t even know [basic]. Today [result].', c:'Story'},
+    {t:'If [common situation], this carousel will save you months.', c:'Benefit'},
+    {t:'90% do [X] wrong because of this 10-second detail.', c:'Mistake / pain'},
+    {t:'Uncomfortable question about [topic] nobody wants to answer:', c:'Comments'},
+    {t:'Correct order for [goal] (almost everyone does it backwards):', c:'System'},
+    {t:'What [experts / people who win] do and don\'t post:', c:'Secret'},
+    {t:'Before you pay for [X], try this free for 7 days.', c:'Benefit'},
+    {t:'Signs you\'re on the right track in [topic] (even if it doesn\'t feel like it):', c:'Motivation'},
+    {t:'This takes 2 minutes and changes how you do [X] forever.', c:'Benefit'}
   ];
 
   var NICHES = {
-    'Negocios y dinero': {tags:'#emprendimiento #negocios #dinero #ventas #marketingdigital', angle:'Promesa: sistema, orden y números reales. Evita prometer ingresos sin prueba.', grad:'arena'},
-    'Fitness y salud': {tags:'#fitness #gymtok #salud #perderpeso #habitos', angle:'Promesa: constancia y proceso, no milagros. Antes/después con fechas funciona muy bien.', grad:'bosque'},
-    'Cocina y recetas': {tags:'#recetasfaciles #cocina #recetastiktok #comidacasera', angle:'Promesa: pocos ingredientes y resultado visible en la última slide.', grad:'coral'},
-    'Viajes': {tags:'#viajes #viajarbarato #traveltok #escapadas', angle:'Promesa: precios, errores a evitar y rutas guardables por días.', grad:'océano'},
-    'Tecnología e IA': {tags:'#tecnologia #inteligenciaartificial #ia #productividad #apps', angle:'Promesa: una herramienta, un uso concreto y el paso a paso en pantalla.', grad:'azul-noche'},
-    'Motivación y hábitos': {tags:'#motivacion #habitos #disciplina #crecimientopersonal', angle:'Promesa: historias cortas y sistemas aburridos que se repiten.', grad:'atardecer'},
-    'Belleza y estilo': {tags:'#belleza #skincare #maquillaje #beautytok', angle:'Promesa: rutina en orden, errores comunes y productos con alternativa barata.', grad:'vino'},
-    'Educación e idiomas': {tags:'#aprender #idiomas #ingles #estudiar #educacion', angle:'Promesa: el error que todos cometen y la corrección en una frase.', grad:'menta'}
+    'Business & Money': {tags:'#entrepreneurship #business #money #sales #digitalmarketing', angle:'Promise: system, order and real numbers. Avoid promising income without proof.', grad:'arena'},
+    'Fitness & Health': {tags:'#fitness #gymtok #health #weightloss #habits', angle:'Promise: consistency and process, not miracles. Before/after with dates works really well.', grad:'bosque'},
+    'Cooking & Recipes': {tags:'#easyrecipes #cooking #tiktokrecipes #homecooking', angle:'Promise: few ingredients and a visible result on the last slide.', grad:'coral'},
+    'Travel': {tags:'#travel #budgettravel #traveltok #getaways', angle:'Promise: prices, mistakes to avoid and saveable day-by-day routes.', grad:'océano'},
+    'Tech & AI': {tags:'#tech #ai #artificialintelligence #productivity #apps', angle:'Promise: one tool, one concrete use and the step-by-step on screen.', grad:'azul-noche'},
+    'Motivation & Habits': {tags:'#motivation #habits #discipline #personalgrowth', angle:'Promise: short stories and boring systems that repeat.', grad:'atardecer'},
+    'Beauty & Style': {tags:'#beauty #skincare #makeup #beautytok', angle:'Promise: routine in order, common mistakes and products with a cheaper alternative.', grad:'vino'},
+    'Education & Languages': {tags:'#learn #languages #english #study #education', angle:'Promise: the mistake everyone makes and the fix in one sentence.', grad:'menta'}
   };
 
   var VIRAL_LIBRARY = [
-    {id:'vr-1', niche:'Fitness y salud', cat:'Fitness · Antes / después', author:'@stronger_gymapp', metric:'36.052.865 visualizaciones', hook:'before and after 1 year of being locked in at the gym', n:2, url:'https://www.tiktok.com/@stronger_gymapp/photo/7584849994226683158', struct:'Antes / después en 2 diapositivas: el antes y el después de 1 año de gimnasio.', grad:'bosque'},
-    {id:'vr-2', niche:'Fitness y salud', cat:'Fitness · 75 Hard', author:'@jessicamaedixon', metric:'1.910.276 visualizaciones', hook:'As a girl who completed 75 hard here are my 75 Medium Rules', n:2, url:'https://www.tiktok.com/@jessicamaedixon/photo/7453098112089869601', struct:'Productividad en 2 diapositivas: completó el reto 75 Hard y comparte su versión «75 Medium» de las reglas.', grad:'bosque'},
-    {id:'vr-3', niche:'Belleza y estilo', cat:'Moda · Outfit del día', author:'@lizukiii', metric:'11,9M visualizaciones', hook:'outfit of the day', n:9, url:'https://www.tiktok.com/@lizukiii/photo/7705466805166345504', struct:'Outfit del día en 9 diapositivas.', grad:'vino'},
-    {id:'vr-4', niche:null, cat:'Mascotas · Cámara trampa', author:'@corememoryarchives', metric:'8,5M visualizaciones', hook:'animals staring at the trail cam', n:10, url:'https://www.tiktok.com/@corememoryarchives/photo/7699954405646388494', struct:'10 diapositivas: animales mirando a la cámara trampa.', grad:'atardecer'},
-    {id:'vr-5', niche:null, cat:'Relaciones · Storytime', author:'@iamcoragreen', metric:'7,3M visualizaciones', hook:'I said i miss someone i used to see everyday', n:3, url:'https://www.tiktok.com/@iamcoragreen/photo/7705263301940251917', struct:'Storytime de relaciones en 3 diapositivas.', grad:'negro-rosa'},
-    {id:'vr-6', niche:null, cat:'Comparación · Tendencia', author:'@xyz.km.xyz', metric:'5,6M visualizaciones', hook:'everyone doing this trend', n:2, url:'https://www.tiktok.com/@xyz.km.xyz/photo/7705423669463403808', struct:'Comparación de una tendencia en 2 diapositivas.', grad:'azul-noche'},
-    {id:'vr-7', niche:'Belleza y estilo', cat:'Belleza · Transformación de piel', author:'@bellamaddd', metric:'937.931 visualizaciones', hook:"I can't", n:2, url:'https://www.tiktok.com/@bellamaddd/photo/7558429491605933333', struct:'Transformación de piel en 2 diapositivas.', grad:'coral'},
-    {id:'vr-8', niche:'Educación e idiomas', cat:'Educación · Condiciones oculares', author:'@lucasvisual', metric:'5,1M visualizaciones', hook:'How People With Different Eye Conditions See The World', n:10, url:'https://www.tiktok.com/@lucasvisual/photo/7699160264918256928', struct:'10 diapositivas: cómo se ve el mundo con distintas condiciones oculares.', grad:'menta'},
-    {id:'vr-9', niche:'Viajes', cat:'Viajes · Top 10 Croacia', author:'@mayrontrip', metric:'10,2K likes', hook:'Top 10 de Croacia', n:10, url:'https://www.tiktok.com/@mayrontrip/photo/7592149873735126294', struct:'Lista del 10 al 1 en 10 diapositivas, un lugar por diapositiva.', grad:'océano', itemsLabel:'Del 10 al 1', items:['Korčula','Pula','Krka','Zadar','Hvar','Rovinj','Zagreb','Plitvice','Split','Dubrovnik']},
-    {id:'vr-10', niche:'Negocios y dinero', cat:'Dinero · Ganar dinero online', author:'@digital.dammy', metric:'65,4K likes', hook:'10 consejos para ganar dinero online', n:10, url:'https://www.tiktok.com/@digital.dammy/photo/7631154853535878408', struct:'Lista del 1 al 10 en 10 diapositivas, un consejo por diapositiva.', grad:'arena', itemsLabel:'Del 1 al 10', items:['invierte en ti','aprende una habilidad digital','no dependas de un solo ingreso','documenta tu camino','usa el móvil para construir','rodéate de gente que construye','sé constante','prioriza tu tiempo','piensa a largo plazo','empieza ahora']}
+    {id:'vr-1', niche:'Fitness & Health', cat:'Fitness · Before / after', author:'@stronger_gymapp', metric:'36,052,865 views', hook:'before and after 1 year of being locked in at the gym', n:2, url:'https://www.tiktok.com/@stronger_gymapp/photo/7584849994226683158', struct:'Before / after in 2 slides: before and after 1 year at the gym.', grad:'bosque'},
+    {id:'vr-2', niche:'Fitness & Health', cat:'Fitness · 75 Hard', author:'@jessicamaedixon', metric:'1,910,276 views', hook:'As a girl who completed 75 hard here are my 75 Medium Rules', n:2, url:'https://www.tiktok.com/@jessicamaedixon/photo/7453098112089869601', struct:'Productivity in 2 slides: she completed the 75 Hard challenge and shares her "75 Medium" version of the rules.', grad:'bosque'},
+    {id:'vr-3', niche:'Beauty & Style', cat:'Fashion · Outfit of the day', author:'@lizukiii', metric:'11.9M views', hook:'outfit of the day', n:9, url:'https://www.tiktok.com/@lizukiii/photo/7705466805166345504', struct:'Outfit of the day in 9 slides.', grad:'vino'},
+    {id:'vr-4', niche:null, cat:'Pets · Trail cam', author:'@corememoryarchives', metric:'8.5M views', hook:'animals staring at the trail cam', n:10, url:'https://www.tiktok.com/@corememoryarchives/photo/7699954405646388494', struct:'10 slides: animals staring at the trail cam.', grad:'atardecer'},
+    {id:'vr-5', niche:null, cat:'Relationships · Storytime', author:'@iamcoragreen', metric:'7.3M views', hook:'I said i miss someone i used to see everyday', n:3, url:'https://www.tiktok.com/@iamcoragreen/photo/7705263301940251917', struct:'Relationship storytime in 3 slides.', grad:'negro-rosa'},
+    {id:'vr-6', niche:null, cat:'Comparison · Trend', author:'@xyz.km.xyz', metric:'5.6M views', hook:'everyone doing this trend', n:2, url:'https://www.tiktok.com/@xyz.km.xyz/photo/7705423669463403808', struct:'Trend comparison in 2 slides.', grad:'azul-noche'},
+    {id:'vr-7', niche:'Beauty & Style', cat:'Beauty · Skin transformation', author:'@bellamaddd', metric:'937,931 views', hook:"I can't", n:2, url:'https://www.tiktok.com/@bellamaddd/photo/7558429491605933333', struct:'Skin transformation in 2 slides.', grad:'coral'},
+    {id:'vr-8', niche:'Education & Languages', cat:'Education · Eye conditions', author:'@lucasvisual', metric:'5.1M views', hook:'How People With Different Eye Conditions See The World', n:10, url:'https://www.tiktok.com/@lucasvisual/photo/7699160264918256928', struct:'10 slides: how the world looks with different eye conditions.', grad:'menta'},
+    {id:'vr-9', niche:'Travel', cat:'Travel · Top 10 Croatia', author:'@mayrontrip', metric:'10.2K likes', hook:'Top 10 in Croatia', n:10, url:'https://www.tiktok.com/@mayrontrip/photo/7592149873735126294', struct:'Countdown from 10 to 1 in 10 slides, one place per slide.', grad:'océano', itemsLabel:'From 10 to 1', items:['Korčula','Pula','Krka','Zadar','Hvar','Rovinj','Zagreb','Plitvice','Split','Dubrovnik']},
+    {id:'vr-10', niche:'Business & Money', cat:'Money · Make money online', author:'@digital.dammy', metric:'65.4K likes', hook:'10 tips to make money online', n:10, url:'https://www.tiktok.com/@digital.dammy/photo/7631154853535878408', struct:'List from 1 to 10 in 10 slides, one tip per slide.', grad:'arena', itemsLabel:'From 1 to 10', items:['invest in yourself','learn a digital skill','don\'t rely on a single income','document your journey','use your phone to build','surround yourself with builders','be consistent','prioritize your time','think long term','start now']}
   ];
 
   var TIKTOK_QUERIES = {
-    'Negocios y dinero':'carrusel viral emprendimiento negocios slideshow',
-    'Fitness y salud':'fitness slideshow carrusel viral gymtok',
-    'Cocina y recetas':'recetas slideshow carrusel viral cocina',
-    'Viajes':'viajes slideshow ruta carrusel viral traveltok',
-    'Tecnología e IA':'inteligencia artificial slideshow carrusel viral prompts',
-    'Motivación y hábitos':'habitos slideshow carrusel viral motivacion',
-    'Belleza y estilo':'skincare slideshow carrusel viral beautytok',
-    'Educación e idiomas':'aprender ingles slideshow carrusel viral idiomas'
+    'Business & Money':'viral carousel entrepreneurship business slideshow',
+    'Fitness & Health':'fitness slideshow viral carousel gymtok',
+    'Cooking & Recipes':'recipes slideshow viral carousel cooking',
+    'Travel':'travel slideshow route viral carousel traveltok',
+    'Tech & AI':'artificial intelligence slideshow viral carousel prompts',
+    'Motivation & Habits':'habits slideshow viral carousel motivation',
+    'Beauty & Style':'skincare slideshow viral carousel beautytok',
+    'Education & Languages':'learn english slideshow viral carousel languages'
   };
 
   var uid = 1;
@@ -707,12 +707,12 @@
 
   var state = {
     templateId: 'error',
-    niche: 'Negocios y dinero',
+    niche: 'Business & Money',
     slides: [],
     current: 0
   };
 
-  var viralFilter = 'Todos';
+  var viralFilter = 'All';
 
   function loadTemplate(id){
     var tpl = TEMPLATES.find(function(x){return x.id===id;});
@@ -721,7 +721,7 @@
     state.slides = tpl.slides.map(function(s){ return makeSlide(s, tpl.grad); });
     state.current = 0;
     renderAll();
-    toast('Plantilla cargada: ' + tpl.name);
+    toast('Template loaded: ' + tpl.name);
   }
 
   function cur(){ return state.slides[state.current]; }
@@ -737,7 +737,7 @@
 
   /* ---------- Render: templates ---------- */
   function renderTemplates(){
-    $('tplCount').textContent = TEMPLATES.length + ' listas';
+    $('tplCount').textContent = TEMPLATES.length + ' ready';
     $('templateList').innerHTML = TEMPLATES.map(function(tpl){
       var g = gradById(tpl.grad);
       var first = tpl.slides[0];
@@ -755,15 +755,15 @@
     var q = (filter||'').toLowerCase().trim();
     var list = HOOKS.filter(function(h){ return !q || (h.t+' '+h.c).toLowerCase().indexOf(q)>-1; });
     $('hookList').innerHTML = list.length ? list.map(function(h,i){
-      return '<button type="button" class="hook" data-hook="'+escapeHtml(h.t)+'"><strong>'+escapeHtml(h.t)+'</strong><span>'+escapeHtml(h.c)+' · Toca para ponerlo en la slide 1</span></button>';
-    }).join('') : '<p class="hint">Ningún hook coincide. Prueba con “error”, “deja” o “nadie”.</p>';
+      return '<button type="button" class="hook" data-hook="'+escapeHtml(h.t)+'"><strong>'+escapeHtml(h.t)+'</strong><span>'+escapeHtml(h.c)+' · Tap to put it on slide 1</span></button>';
+    }).join('') : '<p class="hint">No hook matches. Try "mistake", "stop" or "nobody".</p>';
     Array.prototype.forEach.call(document.querySelectorAll('[data-hook]'), function(b){
       b.addEventListener('click', function(){
         if(!state.slides.length) loadTemplate('error');
         state.slides[0].title = b.getAttribute('data-hook');
         state.current = 0;
         renderAll();
-        toast('Hook aplicado a la slide 1. Ahora personalízalo.');
+        toast('Hook applied to slide 1. Now make it yours.');
       });
     });
   }
@@ -773,7 +773,7 @@
     sel.innerHTML = Object.keys(NICHES).map(function(n){ return '<option value="'+escapeHtml(n)+'"'+(state.niche===n?' selected':'')+'>'+escapeHtml(n)+'</option>'; }).join('');
     var info = NICHES[state.niche];
     $('nicheInfo').innerHTML = '<div class="caption-box" style="margin-bottom:10px">'+escapeHtml(info.angle)+'</div>'
-      + '<p class="hint" style="margin:0 0 6px">Hashtags que se añaden a tu pie de publicación:</p>'
+      + '<p class="hint" style="margin:0 0 6px">Hashtags added to your caption:</p>'
       + '<div class="caption-box">'+escapeHtml(info.tags)+'</div>';
     var gsel = $('genNiche');
     if(gsel){ gsel.innerHTML = sel.innerHTML; gsel.value = state.niche; }
@@ -786,12 +786,12 @@
   function renderVirales(){
     if($('stealNicheName')) $('stealNicheName').textContent = state.niche;
     if($('tiktokSearchNiche')) $('tiktokSearchNiche').textContent = state.niche;
-    if($('viralNicheLabel')) $('viralNicheLabel').textContent = 'reales verificados';
+    if($('viralNicheLabel')) $('viralNicheLabel').textContent = 'verified real ones';
     var btn = $('btnTikTokSearch');
     if(btn) btn.href = tiktokSearchUrl(state.niche);
     var filterEl = $('viralFilters');
     if(filterEl){
-      var filterNames = ['Todos'].concat(Object.keys(NICHES));
+      var filterNames = ['All'].concat(Object.keys(NICHES));
       filterEl.innerHTML = filterNames.map(function(n){
         return '<button type="button" class="chip'+(viralFilter===n?' active':'')+'" data-viral-filter="'+escapeHtml(n)+'" aria-pressed="'+(viralFilter===n?'true':'false')+'">'+escapeHtml(n)+'</button>';
       }).join('');
@@ -799,28 +799,28 @@
         b.addEventListener('click', function(){ viralFilter = b.getAttribute('data-viral-filter'); renderVirales(); });
       });
     }
-    var filtered = viralFilter==='Todos' ? VIRAL_LIBRARY : VIRAL_LIBRARY.filter(function(v){ return v.niche===viralFilter; });
-    if($('viralCount')) $('viralCount').textContent = viralFilter==='Todos' ? (VIRAL_LIBRARY.length + ' con enlace') : (filtered.length + ' de ' + VIRAL_LIBRARY.length + ' con enlace');
+    var filtered = viralFilter==='All' ? VIRAL_LIBRARY : VIRAL_LIBRARY.filter(function(v){ return v.niche===viralFilter; });
+    if($('viralCount')) $('viralCount').textContent = viralFilter==='All' ? (VIRAL_LIBRARY.length + ' with link') : (filtered.length + ' of ' + VIRAL_LIBRARY.length + ' with link');
     if(!filtered.length){
-      $('viralList').innerHTML = '<div class="viral-empty"><strong>Sin carruseles de «'+escapeHtml(viralFilter)+'» todavía.</strong><br>La biblioteca verificada aún no tiene ningún carrusel de este nicho. Pulsa «Todos» para ver los '+VIRAL_LIBRARY.length+'.</div>';
+      $('viralList').innerHTML = '<div class="viral-empty"><strong>No carousels for "'+escapeHtml(viralFilter)+'" yet.</strong><br>The verified library doesn\'t have a carousel for this niche yet. Tap "All" to see all '+VIRAL_LIBRARY.length+'.</div>';
       return;
     }
     $('viralList').innerHTML = filtered.map(function(v){
       var itemsHtml = '';
       if(v.items){
         itemsHtml = '<ol class="viral-slides">' + v.items.map(function(it, i){
-          var num = v.itemsLabel === 'Del 10 al 1' ? (v.items.length - i) : (i + 1);
-          return '<li><strong style="color:#e8e8ee">Nº ' + num + ':</strong> ' + escapeHtml(it) + '</li>';
+          var num = v.itemsLabel === 'From 10 to 1' ? (v.items.length - i) : (i + 1);
+          return '<li><strong style="color:#e8e8ee">No. ' + num + ':</strong> ' + escapeHtml(it) + '</li>';
         }).join('') + '</ol>';
       }
       return '<article class="viral-card">'
         + '<div class="viral-top"><span class="viral-badge">' + escapeHtml(v.cat) + '</span><span class="viral-badge metric">' + escapeHtml(v.metric) + '</span></div>'
         + '<h3>&ldquo;' + escapeHtml(v.hook) + '&rdquo;</h3>'
-        + '<p>' + escapeHtml(v.author) + ' · ' + v.n + ' diapositivas</p>'
+        + '<p>' + escapeHtml(v.author) + ' · ' + v.n + ' slides</p>'
         + '<p style="margin-top:4px">' + escapeHtml(v.struct) + '</p>'
         + itemsHtml
-        + '<div class="viral-actions"><button type="button" class="btn btn-primary" data-viral="' + v.id + '">Copiar estructura al editor</button>'
-        + '<a class="btn" href="' + v.url + '" target="_blank" rel="noopener noreferrer">Ver en TikTok ↗</a></div>'
+        + '<div class="viral-actions"><button type="button" class="btn btn-primary" data-viral="' + v.id + '">Copy structure to editor</button>'
+        + '<a class="btn" href="' + v.url + '" target="_blank" rel="noopener noreferrer">Watch on TikTok ↗</a></div>'
         + '</article>';
     }).join('');
     Array.prototype.forEach.call(document.querySelectorAll('[data-viral]'), function(b){
@@ -830,13 +830,13 @@
   function viralEditorSlides(v){
     if(v.items){
       return v.items.map(function(it, i){
-        var num = v.itemsLabel === 'Del 10 al 1' ? (v.items.length - i) : (i + 1);
-        return {kicker: v.cat.toUpperCase() + ' · Nº ' + num, title: it, body: ''};
+        var num = v.itemsLabel === 'From 10 to 1' ? (v.items.length - i) : (i + 1);
+        return {kicker: v.cat.toUpperCase() + ' · No. ' + num, title: it, body: ''};
       });
     }
     var out = [{kicker: v.cat.toUpperCase(), title: v.hook, body: ''}];
     for(var i = 2; i <= v.n; i++){
-      out.push({kicker: 'SLIDE ' + i + ' DE ' + v.n, title: 'Tu foto y tu texto aquí', body: 'Sustituye esta slide por tu foto y tu texto corto.'});
+      out.push({kicker: 'SLIDE ' + i + ' OF ' + v.n, title: 'Your photo and text here', body: 'Replace this slide with your photo and short text.'});
     }
     return out;
   }
@@ -847,7 +847,7 @@
     state.slides = viralEditorSlides(v).map(function(s){ return makeSlide(s, v.grad); });
     state.current = 0;
     renderAll();
-    toast('Estructura copiada al editor: ' + v.cat + ' (' + v.author + ')');
+    toast('Structure copied to editor: ' + v.cat + ' (' + v.author + ')');
     var ed = document.querySelector('.col-editor');
     if(ed && window.innerWidth>760) ed.scrollIntoView({behavior:'smooth', block:'start'});
     else window.scrollTo({top:0, behavior:'smooth'});
@@ -869,7 +869,7 @@
     view.innerHTML = bgImg
       + '<div class="slide-content" style="text-align:'+textAlign+'">'
       + (s.kicker ? '<span class="kicker '+alignClass+'">'+escapeHtml(s.kicker)+'</span>' : '')
-      + '<div class="slide-title" style="font-size:'+s.size+'px">'+escapeHtml(s.title||'Escribe tu titular…')+'</div>'
+      + '<div class="slide-title" style="font-size:'+s.size+'px">'+escapeHtml(s.title||'Write your headline…')+'</div>'
       + '<div class="slide-body">'+escapeHtml(s.body||'')+'</div>'
       + '<div class="slide-foot"><span class="dots">'+ state.slides.map(function(_,i){ return '<span class="dot'+(i===state.current?' on':'')+'"></span>'; }).join('') +'</span>'
       + '<span class="counter">'+(state.current+1)+' / '+state.slides.length+'</span></div>'
@@ -877,24 +877,24 @@
     $('progressBar').style.width = state.slides.length ? (((state.current+1)/state.slides.length)*100)+'%':'0%';
     $('prevBtn').disabled = state.current===0;
     $('nextBtn').disabled = state.current>=state.slides.length-1;
-    $('editorPos').textContent = 'Slide '+(state.current+1)+' de '+state.slides.length;
+    $('editorPos').textContent = 'Slide '+(state.current+1)+' of '+state.slides.length;
   }
 
   function renderStrip(){
     var strip = $('strip');
     strip.innerHTML = state.slides.map(function(s,i){
       var inner = s.img ? '<img src="'+s.img+'" alt="" />' : '<span style="position:absolute;inset:0;background:'+slideBackgroundCSS(s)+'"></span>';
-      return '<button type="button" class="thumb'+(i===state.current?' active':'')+'" data-idx="'+i+'" aria-label="Editar slide '+(i+1)+'">'
-        + inner + '<span class="thumb-num">'+(i+1)+'</span><span class="thumb-label">'+escapeHtml((s.title||'Sin título').slice(0,26))+'</span></button>';
-    }).join('') + '<button type="button" class="add-slide" id="btnAddSlide" aria-label="Añadir slide">+</button>';
+      return '<button type="button" class="thumb'+(i===state.current?' active':'')+'" data-idx="'+i+'" aria-label="Edit slide '+(i+1)+'">'
+        + inner + '<span class="thumb-num">'+(i+1)+'</span><span class="thumb-label">'+escapeHtml((s.title||'Untitled').slice(0,26))+'</span></button>';
+    }).join('') + '<button type="button" class="add-slide" id="btnAddSlide" aria-label="Add slide">+</button>';
     Array.prototype.forEach.call(strip.querySelectorAll('[data-idx]'), function(b){
       b.addEventListener('click', function(){ state.current = parseInt(b.getAttribute('data-idx'),10); renderAll(); });
     });
     $('btnAddSlide').addEventListener('click', function(){
       var g = cur() ? cur().grad : 'negro-rosa';
-      state.slides.push(makeSlide({kicker:'NUEVA SLIDE', title:'Escribe el titular aquí', body:'Una idea. Frases cortas.'}, g));
+      state.slides.push(makeSlide({kicker:'NEW SLIDE', title:'Write the headline here', body:'One idea. Short sentences.'}, g));
       state.current = state.slides.length-1;
-      renderAll(); toast('Slide añadida al final');
+      renderAll(); toast('Slide added at the end');
     });
   }
 
@@ -906,7 +906,7 @@
       b.classList.toggle('active', b.getAttribute('data-align')===s.align);
     });
     $('swatches').innerHTML = GRADIENTS.map(function(g){
-      return '<button type="button" class="sw'+(s.grad===g.id && !s.img?' active':'')+'" data-grad="'+g.id+'" title="'+escapeHtml(g.name)+'" aria-label="Fondo '+escapeHtml(g.name)+'" style="background:linear-gradient(150deg,'+g.c1+','+g.c2+')"></button>';
+      return '<button type="button" class="sw'+(s.grad===g.id && !s.img?' active':'')+'" data-grad="'+g.id+'" title="'+escapeHtml(g.name)+'" aria-label="Background '+escapeHtml(g.name)+'" style="background:linear-gradient(150deg,'+g.c1+','+g.c2+')"></button>';
     }).join('');
     Array.prototype.forEach.call(document.querySelectorAll('[data-grad]'), function(b){
       b.addEventListener('click', function(){ var ss=cur(); ss.grad=b.getAttribute('data-grad'); ss.img=null; renderAll(); });
@@ -921,9 +921,9 @@
     var first = state.slides[0];
     var niche = NICHES[state.niche];
     var title = first ? first.title : '';
-    var cap = title + '\n\nGuárdalo para repasarlo y compártelo con quien lo necesita.\nComenta tu caso y te respondo.\n\n' + (niche ? niche.tags : '') + ' #tiktokmademebuyit #parati #fyp';
+    var cap = title + '\n\nSave it to re-read it and share it with someone who needs it.\nComment your case and I\'ll reply.\n\n' + (niche ? niche.tags : '') + ' #tiktokmademebuyit #foryou #fyp';
     // Cleaner default tags: keep niche tags + generic
-    cap = title + '\n\nGuárdalo para repasarlo y compártelo con quien lo necesita.\nComenta tu caso y te respondo.\n\n' + (niche ? niche.tags : '') + ' #parati #fyp #carrusel';
+    cap = title + '\n\nSave it to re-read it and share it with someone who needs it.\nComment your case and I\'ll reply.\n\n' + (niche ? niche.tags : '') + ' #foryou #fyp #carousel';
     $('captionBox').textContent = cap;
   }
 
@@ -942,7 +942,7 @@
     });
   });
   $('hookSearch').addEventListener('input', function(){ renderHooks(this.value); });
-  $('nicheSel').addEventListener('change', function(){ state.niche = this.value; renderNiches(); renderVirales(); renderStatsCaption(); toast('Nicho: '+this.value); });
+  $('nicheSel').addEventListener('change', function(){ state.niche = this.value; renderNiches(); renderVirales(); renderStatsCaption(); toast('Niche: '+this.value); });
 
   /* ---------- Editor events ---------- */
   $('fKicker').addEventListener('input', function(){ cur().kicker=this.value; renderPreview(); renderStrip(); });
@@ -954,7 +954,7 @@
   });
   $('imgInput').addEventListener('change', function(){
     var file = this.files && this.files[0]; if(!file) return;
-    var url = URL.createObjectURL(file); cur().img = url; renderAll(); toast('Foto aplicada a esta slide');
+    var url = URL.createObjectURL(file); cur().img = url; renderAll(); toast('Photo applied to this slide');
     this.value='';
   });
   $('btnRemoveImg').addEventListener('click', function(){ cur().img=null; renderAll(); });
@@ -978,11 +978,11 @@
 
   $('btnDup').addEventListener('click', function(){
     var s=cur(); var copy=makeSlide({kicker:s.kicker,title:s.title,body:s.body}, s.grad); copy.img=s.img; copy.size=s.size; copy.align=s.align;
-    state.slides.splice(state.current+1,0,copy); state.current++; renderAll(); toast('Slide duplicada');
+    state.slides.splice(state.current+1,0,copy); state.current++; renderAll(); toast('Slide duplicated');
   });
   $('btnDelete').addEventListener('click', function(){
-    if(state.slides.length<=1){ toast('Necesitas al menos 1 slide'); return; }
-    state.slides.splice(state.current,1); if(state.current>=state.slides.length) state.current=state.slides.length-1; renderAll(); toast('Slide borrada');
+    if(state.slides.length<=1){ toast('You need at least 1 slide'); return; }
+    state.slides.splice(state.current,1); if(state.current>=state.slides.length) state.current=state.slides.length-1; renderAll(); toast('Slide deleted');
   });
   $('btnMoveL').addEventListener('click', function(){
     if(state.current===0) return; var a=state.slides[state.current-1]; state.slides[state.current-1]=state.slides[state.current]; state.slides[state.current]=a; state.current--; renderAll();
@@ -995,7 +995,7 @@
     if(!state.slides.length) loadTemplate('error');
     state.slides[0].title = h.t; state.current=0; renderAll(); toast('Hook: '+h.t);
   });
-  // Barra móvil: mismos acciones, botones grandes para el pulgar
+  // Mobile bar: same actions, large thumb-friendly buttons
   var mHook=$('mBtnHook'), mCap=$('mBtnCaption'), mExp=$('mBtnExport');
   if(mHook) mHook.addEventListener('click', function(){ $('btnRandomHook').click(); window.scrollTo({top:0,behavior:'smooth'}); });
   if(mCap) mCap.addEventListener('click', function(){ copyCaption(); });
@@ -1004,12 +1004,12 @@
   function copyCaption(){
     var txt = $('captionBox').textContent;
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(function(){ toast('Pie copiado. Pégalo al publicar en TikTok.'); }, function(){ fallbackCopy(txt); });
+      navigator.clipboard.writeText(txt).then(function(){ toast('Caption copied. Paste it when you post on TikTok.'); }, function(){ fallbackCopy(txt); });
     } else fallbackCopy(txt);
   }
   function fallbackCopy(txt){
     var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
-    try{ document.execCommand('copy'); toast('Pie copiado.'); }catch(e){ toast('Copia el texto del cuadro manualmente.'); }
+    try{ document.execCommand('copy'); toast('Caption copied.'); }catch(e){ toast('Copy the text from the box manually.'); }
     document.body.removeChild(ta);
   }
   $('btnCopyCaption').addEventListener('click', copyCaption);
@@ -1093,29 +1093,29 @@
   function pad(n){ return (n<10?'0':'')+n; }
 
   $('btnExportOne').addEventListener('click', function(){
-    drawSlideToCanvas(cur(), state.current, state.slides.length, function(cv){ downloadCanvas(cv,'tiktok-'+pad(state.current+1)+'.png'); toast('Slide '+(state.current+1)+' descargada en 1080×1920'); });
+    drawSlideToCanvas(cur(), state.current, state.slides.length, function(cv){ downloadCanvas(cv,'tiktok-'+pad(state.current+1)+'.png'); toast('Slide '+(state.current+1)+' downloaded at 1080×1920'); });
   });
   $('btnExportAll').addEventListener('click', function(){
-    var i=0; toast('Exportando '+state.slides.length+' slides… no cierres la pestaña');
+    var i=0; toast('Exporting '+state.slides.length+' slides… don\'t close the tab');
     function next(){
-      if(i>=state.slides.length){ toast('Listo: '+state.slides.length+' PNG descargados. Súbelos en orden a TikTok.'); return; }
+      if(i>=state.slides.length){ toast('Done: '+state.slides.length+' PNGs downloaded. Upload them in order to TikTok.'); return; }
       var idx=i;
       drawSlideToCanvas(state.slides[idx], idx, state.slides.length, function(cv){ downloadCanvas(cv,'tiktok-'+pad(idx+1)+'.png'); i++; setTimeout(next, 450); });
     }
     next();
   });
 
-  /* ---------- Licencia: escalera de precios por ventas y contador ---------- */
-  var SOLD = 0; // Contador público de licencias vendidas: arranca en 0 en el lanzamiento
-  // Escalera exacta de slideshow.sh: el precio depende de las licencias vendidas, no de fechas.
+  /* ---------- License: price ladder by sales and counter ---------- */
+  var SOLD = 0; // Public counter of licenses sold: starts at 0 at launch
+  // Exact slideshow.sh ladder: price depends on licenses sold, not dates.
   var LADDER = [
-    {price:99,  from:0,   to:4,        title:'Primeras 5 licencias',  range:'De 0 a 4 vendidas'},
-    {price:129, from:5,   to:9,        title:'Licencias 6 a 10',      range:'De 5 a 9 vendidas'},
-    {price:149, from:10,  to:24,       title:'Licencias 11 a 25',     range:'De 10 a 24 vendidas'},
-    {price:199, from:25,  to:74,       title:'Licencias 26 a 75',     range:'De 25 a 74 vendidas'},
-    {price:249, from:75,  to:149,      title:'Licencias 76 a 150',    range:'De 75 a 149 vendidas'},
-    {price:299, from:150, to:199,      title:'Licencias 151 a 200',   range:'De 150 a 199 vendidas'},
-    {price:399, from:200, to:Infinity, title:'Precio final',          range:'Desde 200 vendidas'}
+    {price:99,  from:0,   to:4,        title:'First 5 licenses',  range:'0 to 4 sold'},
+    {price:129, from:5,   to:9,        title:'Licenses 6 to 10',      range:'5 to 9 sold'},
+    {price:149, from:10,  to:24,       title:'Licenses 11 to 25',     range:'10 to 24 sold'},
+    {price:199, from:25,  to:74,       title:'Licenses 26 to 75',     range:'25 to 74 sold'},
+    {price:249, from:75,  to:149,      title:'Licenses 76 to 150',    range:'75 to 149 sold'},
+    {price:299, from:150, to:199,      title:'Licenses 151 to 200',   range:'150 to 199 sold'},
+    {price:399, from:200, to:Infinity, title:'Final price',          range:'From 200 sold'}
   ];
 
   function renderPricing(){
@@ -1125,35 +1125,35 @@
     var isFinal = step === LADDER.length - 1;
     var currentPrice = current.price;
 
-    Array.prototype.forEach.call(document.querySelectorAll('.js-price'), function(el){ el.textContent = currentPrice + ' $'; });
-    $('priceNow').textContent = currentPrice + ' $';
+    Array.prototype.forEach.call(document.querySelectorAll('.js-price'), function(el){ el.textContent = '$' + currentPrice; });
+    $('priceNow').textContent = '$' + currentPrice;
 
     if (isFinal) {
-      $('riseNote').textContent = 'Precio final alcanzado: ' + currentPrice + ' $, fijo para siempre. Ya no sube más.';
+      $('riseNote').textContent = 'Final price reached: $' + currentPrice + ', fixed forever. It won\'t go up again.';
     } else {
       var next = LADDER[step + 1];
       var left = current.to - SOLD + 1;
-      $('riseNote').textContent = (step === 0 ? 'Precio de lanzamiento para las 5 primeras licencias. ' : '')
-        + 'Quedan ' + left + (left === 1 ? ' licencia' : ' licencias') + ' a ' + currentPrice
-        + ' $: al venderse la ' + next.from + '.ª, el precio sube a ' + next.price + ' $.';
+      $('riseNote').textContent = (step === 0 ? 'Launch price for the first 5 licenses. ' : '')
+        + left + (left === 1 ? ' license' : ' licenses') + ' left at $' + currentPrice
+        + ': once No. ' + next.from + ' sells, the price goes up to $' + next.price + '.';
     }
 
     var rows = LADDER.map(function(tier, i){
       var cls = i < step ? 'past' : (i === step ? 'now' : '');
       var tag;
-      if (i === step) tag = '<span class="ladder-tag">Ahora</span>';
-      else if (i < step) tag = '<span class="ladder-tag">Agotado</span>';
-      else if (i === LADDER.length - 1) tag = '<span class="ladder-tag final">Fijo para siempre</span>';
-      else tag = '<span class="ladder-tag">Anunciado</span>';
+      if (i === step) tag = '<span class="ladder-tag">Now</span>';
+      else if (i < step) tag = '<span class="ladder-tag">Sold out</span>';
+      else if (i === LADDER.length - 1) tag = '<span class="ladder-tag final">Fixed forever</span>';
+      else tag = '<span class="ladder-tag">Announced</span>';
       return '<div class="ladder-row ' + cls + '"><span class="ladder-when"><b>' + tier.title + '</b><small>'
-        + tier.range + '</small></span><span class="ladder-price">' + tier.price + ' $</span>' + tag + '</div>';
+        + tier.range + '</small></span><span class="ladder-price">$' + tier.price + '</span>' + tag + '</div>';
     });
     $('ladder').innerHTML = rows.join('');
 
     $('soldCount').textContent = SOLD;
     if (isFinal) {
       $('soldBar').style.width = '100%';
-      $('soldHint').innerHTML = 'Contador público desde el lanzamiento. El precio final de <strong style="color:#fff">' + currentPrice + '&nbsp;$</strong> ya está activo y es fijo para siempre.';
+      $('soldHint').innerHTML = 'Public counter since launch. The final price of <strong style="color:#fff">$' + currentPrice + '</strong> is now active and fixed forever.';
     } else {
       $('soldBar').style.width = Math.min(100, (SOLD / (current.to + 1)) * 100) + '%';
       $('soldLeft').textContent = Math.max(0, current.to - SOLD + 1);
@@ -1166,22 +1166,22 @@
   }
   renderPricing();
 
-  /* ---------- Generador: tema + nicho + estructura → borrador en el editor ---------- */
+  /* ---------- Generator: topic + niche + structure → draft in the editor ---------- */
   function fillHook(t, topic, niche){
     var reps = {
-      '[tema]': topic,
-      '[nicho]': niche.toLowerCase(),
+      '[topic]': topic,
+      '[niche]': niche.toLowerCase(),
       '[X]': topic,
-      '[resultado]': 'resultados reales',
-      '[cantidad]': 'dinero',
-      '[Número]': '5',
-      '[obvio]': 'la falta de tiempo',
-      '[real]': 'el orden en el que lo haces',
-      '[situación]': 'lo necesites',
-      '[situación común]': 'estás empezando',
-      '[recurso caro]': 'un curso caro',
-      '[básico]': 'por dónde empezar',
-      '[experto / gente que gana]': 'los que sí avanzan'
+      '[result]': 'real results',
+      '[amount]': 'money',
+      '[Number]': '5',
+      '[obvious]': 'lack of time',
+      '[real]': 'the order you do it in',
+      '[situation]': 'you need it',
+      '[common situation]': 'you\'re just starting',
+      '[expensive resource]': 'an expensive course',
+      '[basic]': 'where to start',
+      '[experts / people who win]': 'the ones who actually progress'
     };
     var out = String(t);
     Object.keys(reps).forEach(function(k){ out = out.split(k).join(reps[k]); });
@@ -1191,55 +1191,55 @@
 
   var GEN_BUILDERS = {
     error: function(c){ return [
-      {kicker: c.nicheUp + ' · ERROR Nº1', title: c.hook, body: 'No es falta de esfuerzo: es un error concreto que se repite en casi todos los que empiezan con ' + c.topic + '.'},
-      {kicker:'EL PROBLEMA', title:'El error: intentarlo todo a la vez', body:'Con ' + c.topic + ' la mayoría cambia todo en una semana. Resultado: abandono en el día 4.'},
-      {kicker:'POR QUÉ PASA', title:'Nadie te enseñó el orden correcto', body:'Copias trucos sueltos de vídeos de 30 segundos, sin saber qué va antes y qué va después.'},
-      {kicker:'LA CORRECCIÓN', title:'Un solo paso, repetido 7 días', body:'Elige la acción más pequeña de ' + c.topic + ' y repítela cada día. Nada más. Anota el resultado cada noche.'},
-      {kicker:'EL RESULTADO', title:'En una semana notas el cambio', body:'No es magia: es dejar de dispersarte. Guarda esto para repasarlo el día 3, cuando quieras rendirte.'},
-      {kicker:'TU TURNO', title:'¿Cuál de estos errores cometes tú?', body:'Déjalo en comentarios y te digo por dónde empezaría yo con ' + c.topic + ' en tu caso.'}
+      {kicker: c.nicheUp + ' · MISTAKE #1', title: c.hook, body: 'It\'s not lack of effort: it\'s one specific mistake almost everyone starting with ' + c.topic + ' repeats.'},
+      {kicker:'THE PROBLEM', title:'The mistake: trying everything at once', body:'With ' + c.topic + ' most people change everything in one week. Result: they quit on day 4.'},
+      {kicker:'WHY IT HAPPENS', title:'Nobody taught you the right order', body:'You copy random tricks from 30-second videos, without knowing what comes before and after.'},
+      {kicker:'THE FIX', title:'One single step, repeated for 7 days', body:'Pick the smallest action for ' + c.topic + ' and repeat it every day. Nothing else. Write down the result every night.'},
+      {kicker:'THE RESULT', title:"In a week you'll feel the shift", body:"It's not magic: it's focus. Save this to re-read on day 3, when you want to quit."},
+      {kicker:'YOUR TURN', title:'Which of these mistakes are you making?', body:'Drop it in the comments and I\'ll tell you where I\'d start with ' + c.topic + ' in your case.'}
     ];},
     lista: function(c){ return [
-      {kicker:'GUARDA ESTO', title: c.hook, body:'La nº 5 es la que marca la diferencia. Quédate hasta el final.'},
-      {kicker:'01 / 05', title:'Define el objetivo en una frase', body:'Antes de tocar nada de ' + c.topic + ', escribe qué quieres conseguir en 30 días. Sin objetivo claro, todo parece urgente.'},
-      {kicker:'02 / 05', title:'Elimina lo que sobra', body:'La mayoría falla en ' + c.topic + ' por exceso, no por defecto. Quita la mitad de lo que haces y quédate con lo que funciona.'},
-      {kicker:'03 / 05', title:'Crea una rutina de 10 minutos', body:'Lo pequeño y diario gana a lo grande y ocasional: 10 minutos al día con ' + c.topic + ' superan a un atracón de fin de semana.'},
-      {kicker:'04 / 05', title:'Mide una sola cosa', body:'Elige un número relacionado con ' + c.topic + ' y revísalo cada domingo. Lo que se mide, mejora.'},
-      {kicker:'05 / 05 · LA IMPORTANTE', title:'Constancia aburrida, 90 días', body:'Repetir lo básico sin buscar novedades. Por eso funciona: casi nadie aguanta tanto. Si solo haces una de las cinco, que sea esta.'},
-      {kicker:'RESUMEN', title:'Guárdalo y repásalo mañana', body:'Comenta «LISTA» y te digo en qué orden aplicaría estas 5 cosas a tu caso con ' + c.topic + '.'}
+      {kicker:'SAVE THIS', title: c.hook, body:'No. 5 is the one that makes the difference. Stay to the end.'},
+      {kicker:'01 / 05', title:'Define the goal in one sentence', body:'Before you touch anything about ' + c.topic + ', write down what you want to achieve in 30 days. Without a clear goal, everything feels urgent.'},
+      {kicker:'02 / 05', title:'Cut what\'s extra', body:'Most people fail at ' + c.topic + ' from excess, not lack. Cut half of what you do and keep what works.'},
+      {kicker:'03 / 05', title:'Build a 10-minute routine', body:'Small and daily beats big and occasional: 10 minutes a day on ' + c.topic + ' beats a weekend binge.'},
+      {kicker:'04 / 05', title:'Measure one thing', body:'Pick one number related to ' + c.topic + ' and check it every Sunday. What gets measured improves.'},
+      {kicker:'05 / 05 · THE BIG ONE', title:'Boring consistency, 90 days', body:'Repeat the basics without chasing novelty. That\'s why it works: almost nobody lasts that long. If you only do one of the five, make it this one.'},
+      {kicker:'SUMMARY', title:'Save it and re-read it tomorrow', body:'Comment "LIST" and I\'ll tell you what order I\'d apply these 5 things to your case with ' + c.topic + '.'}
     ];},
     mito: function(c){ return [
-      {kicker:'MITO VS REALIDAD', title: c.hook, body:'Y esa mentira es justo lo que te frena con ' + c.topic + '.'},
-      {kicker:'EL MITO', title:'«Necesitas lo difícil, lo caro y lo lento»', body:'Suena lógico. Por eso todo el mundo lo repite sin comprobarlo.'},
-      {kicker:'LA REALIDAD', title:'Lo que funciona es mucho más simple', body:'Menos pasos, más constancia. Esto es lo que hace la gente que de verdad avanza con ' + c.topic + '.'},
-      {kicker:'LA PRUEBA', title:'Haz la prueba esta semana', body:'Aplica la versión simple durante 7 días y compara. Sin opiniones: con datos.'},
-      {kicker:'CIERRE', title:'¿Tú de qué lado estás?', body:'Comenta MITO o REALIDAD y debatimos con respeto en los comentarios.'}
+      {kicker:'MYTH VS REALITY', title: c.hook, body:'And that lie is exactly what\'s holding you back with ' + c.topic + '.'},
+      {kicker:'THE MYTH', title:'"You need the hard, expensive, slow thing"', body:'Sounds logical. That\'s why everyone repeats it without checking.'},
+      {kicker:'THE REALITY', title:'What works is much simpler', body:'Fewer steps, more consistency. This is what people who actually progress with ' + c.topic + ' do.'},
+      {kicker:'THE PROOF', title:'Try it this week', body:'Apply the simple version for 7 days and compare. No opinions: data.'},
+      {kicker:'WRAP-UP', title:'Which side are you on?', body:'Comment MYTH or REALITY and let\'s debate respectfully in the comments.'}
     ];},
     historia: function(c){ return [
-      {kicker:'MI HISTORIA', title: c.hook, body:'Sin contactos, sin dinero y sin tener ni idea de por dónde empezar con ' + c.topic + '.'},
-      {kicker:'EL MOMENTO', title:'Todo cambió un martes cualquiera', body:'No fue un golpe de suerte. Fue una decisión pequeña sobre ' + c.topic + ' que repetí cada día.'},
-      {kicker:'LO DIFÍCIL', title:'La parte que nadie cuenta', body:'Hubo semanas sin resultados. Casi lo dejo dos veces.'},
-      {kicker:'EL GIRO', title:'Lo que por fin funcionó', body:'Dejé de buscar el atajo y construí un sistema aburrido con ' + c.topic + ' que no falla.'},
-      {kicker:'HOY', title:'Esto haría si empezara de nuevo', body:'El mismo sistema, sin los errores del primer año.'},
-      {kicker:'PARA TI', title:'Tu martes puede ser hoy', body:'Guarda esto para el día que quieras rendirte. Ese día llega para todos.'}
+      {kicker:'MY STORY', title: c.hook, body:'No contacts, no money and no clue where to start with ' + c.topic + '.'},
+      {kicker:'THE MOMENT', title:'Everything changed on an ordinary Tuesday', body:'It wasn\'t luck. It was a small decision about ' + c.topic + ' that I repeated every day.'},
+      {kicker:'THE HARD PART', title:'The part nobody talks about', body:'There were weeks with no results. I almost quit twice.'},
+      {kicker:'THE TURN', title:'What finally worked', body:'I stopped chasing shortcuts and built a boring system with ' + c.topic + ' that doesn\'t fail.'},
+      {kicker:'TODAY', title:'This is what I\'d do if I started over', body:'The same system, without the first-year mistakes.'},
+      {kicker:'FOR YOU', title:'Your Tuesday could be today', body:'Save this for the day you want to quit. That day comes for everyone.'}
     ];},
     antes: function(c){ return [
-      {kicker:'ANTES', title: c.hook, body:'Así estaba hace 90 días con ' + c.topic + '. Escribe aquí tu punto de partida con un número real.'},
-      {kicker:'EL CAMBIO', title:'Solo cambié 3 cosas', body:'1) Un paso pequeño cada día. 2) Medir el avance cada semana. 3) No rendirme en la semana 2. Nada extremo, nada que no puedas repetir tú.'},
-      {kicker:'DESPUÉS', title:'Así está hoy', body:'El mismo número, 90 días después. La diferencia no es talento: es el sistema.'},
-      {kicker:'EMPIEZA HOY', title:'Tu día 1 puede ser hoy', body:'Comenta «EMPIEZO» y te digo cuál de las 3 cosas haría primero con ' + c.topic + ' en tu caso.'}
+      {kicker:'BEFORE', title: c.hook, body:'This is where I was 90 days ago with ' + c.topic + '. Write your starting point here with a real number.'},
+      {kicker:'THE CHANGE', title:'I only changed 3 things', body:'1) One small step every day. 2) Measure progress every week. 3) Don\'t quit in week 2. Nothing extreme, nothing you can\'t repeat.'},
+      {kicker:'AFTER', title:'This is where I am today', body:"Same number, 90 days later. The difference isn't talent: it's the system."},
+      {kicker:'START TODAY', title:'Your day 1 could be today', body:'Comment "I\'M IN" and I\'ll tell you which of the 3 things I\'d do first with ' + c.topic + ' in your case.'}
     ];},
     checklist: function(c){ return [
-      {kicker:'CHECKLIST', title: c.hook, body:'Antes de lanzarte con ' + c.topic + ', revisa estas 5 cosas. La mayoría falla en la nº 2 y ni lo sabe.'},
-      {kicker:'REVISAR · 1–2', title:'1 y 2: lo que casi todos saltan', body:'1) Objetivo claro en una frase.\n2) El primer paso definido para mañana ← aquí está el fallo más común.'},
-      {kicker:'REVISAR · 3–4', title:'3 y 4: lo que marca la diferencia', body:'3) Un hueco fijo en tu día para ' + c.topic + '.\n4) Una forma de medir el avance cada semana.'},
-      {kicker:'REVISAR · 5', title:'5: el control final de 30 segundos', body:'Pregúntate: ¿puedo mantener esto 90 días? Si la respuesta es no, simplifica antes de empezar.'},
-      {kicker:'GUÁRDALO', title:'Guárdalo para tu próxima vez', body:'Y compártelo con esa persona que siempre falla en la nº 2 con ' + c.topic + '.'}
+      {kicker:'CHECKLIST', title: c.hook, body:'Before you dive into ' + c.topic + ', check these 5 things. Most people fail on #2 and don\'t even know it.'},
+      {kicker:'CHECK · 1–2', title:'1 and 2: what almost everyone skips', body:'1) Clear goal in one sentence.\n2) First step defined for tomorrow ← the most common failure is here.'},
+      {kicker:'CHECK · 3–4', title:'3 and 4: what makes the difference', body:'3) A fixed slot in your day for ' + c.topic + '.\n4) A way to measure progress every week.'},
+      {kicker:'CHECK · 5', title:'5: the final 30-second check', body:'Ask yourself: can I keep this up for 90 days? If the answer is no, simplify before you start.'},
+      {kicker:'SAVE IT', title:'Save it for next time', body:'And share it with that person who always fails on #2 with ' + c.topic + '.'}
     ];}
   };
 
   function generateCarousel(){
     var topic = $('genTopic').value.trim();
-    if(!topic){ toast('Escribe primero el tema del carrusel'); $('genTopic').focus(); return; }
+    if(!topic){ toast('Write the carousel topic first'); $('genTopic').focus(); return; }
     var niche = $('genNiche').value || state.niche;
     var tpl = TEMPLATES.find(function(x){ return x.id === $('genStruct').value; }) || TEMPLATES[1];
     var hook = fillHook(HOOKS[Math.floor(Math.random()*HOOKS.length)].t, topic, niche);
@@ -1251,7 +1251,7 @@
     state.slides = builder(ctx).map(function(s){ return makeSlide(s, grad); });
     state.current = 0;
     renderAll();
-    toast('Carrusel generado: «' + tpl.name + '» sobre ' + topic + '. Edítalo a tu gusto y exporta.');
+    toast('Carousel generated: "' + tpl.name + '" about ' + topic + '. Edit it your way and export.');
     window.scrollTo({top:0, behavior:'smooth'});
   }
 
@@ -1281,11 +1281,11 @@
   var pagoOk = document.getElementById('pagoOkMsg');
   var toolButtons = ['btnRandomHook','btnCopyCaption','btnExportAll','mBtnHook','mBtnCaption','mBtnExport'];
 
-  // Mensaje tras volver de Stripe con ?pago=ok
+  // Message after returning from Stripe with ?pago=ok
   try {
     var params = new URLSearchParams(window.location.search);
     if (params.get('pago') === 'ok' && pagoOk) pagoOk.classList.add('show');
-  } catch (e) { /* sin parámetros: no pasa nada */ }
+  } catch (e) { /* no params: nothing happens */ }
 
   function setToolButtons(disabled){
     toolButtons.forEach(function(id){
@@ -1323,7 +1323,7 @@
   }
 
   function loadKeys(){
-    // keys.json vive junto a la web, en assets/ (lista de claves válidas)
+    // keys.json lives next to the site, in assets/ (list of valid keys)
     return fetch('data:application/json;base64,W10K', {cache:'no-store'})
       .then(function(r){ if (!r.ok) throw new Error('keys'); return r.json(); })
       .catch(function(){
@@ -1339,7 +1339,7 @@
     return loadKeys().then(function(keys){ return keys.indexOf(wanted) > -1; });
   }
 
-  // Arranque: si hay una clave guardada en este navegador, se comprueba y se desbloquea sin pedirla
+  // Startup: if a key is saved in this browser, verify it and unlock without asking
   lock();
   var saved = null;
   try { saved = window.localStorage.getItem(STORAGE_KEY); } catch (e) { saved = null; }
@@ -1354,21 +1354,21 @@
     ev.preventDefault();
     hideError();
     var key = input ? input.value : '';
-    if (!normalize(key)) { showError('Escribe tu clave de licencia. Te llegó por correo al comprar en Stripe.'); return; }
-    if (btn) { btn.disabled = true; btn.textContent = 'Comprobando…'; }
+    if (!normalize(key)) { showError('Enter your license key. It was emailed to you when you bought on Stripe.'); return; }
+    if (btn) { btn.disabled = true; btn.textContent = 'Checking…'; }
     checkKey(key).then(function(ok){
-      if (btn) { btn.disabled = false; btn.textContent = 'Desbloquear'; }
+      if (btn) { btn.disabled = false; btn.textContent = 'Unlock'; }
       if (ok) {
         try { window.localStorage.setItem(STORAGE_KEY, normalize(key)); } catch (e) {}
         unlock();
         window.scrollTo({top:0, behavior:'smooth'});
       } else {
-        showError('Clave no válida. Revisa el correo que recibiste al pagar en Stripe y cópiala tal cual, sin espacios al principio ni al final.');
+        showError('Invalid key. Check the email you got when you paid on Stripe and copy it exactly, with no spaces at the start or end.');
         if (input) input.focus();
       }
     }).catch(function(){
-      if (btn) { btn.disabled = false; btn.textContent = 'Desbloquear'; }
-      showError('No se ha podido comprobar la clave ahora mismo. Inténtalo de nuevo en unos segundos.');
+      if (btn) { btn.disabled = false; btn.textContent = 'Unlock'; }
+      showError('Couldn\'t verify the key right now. Try again in a few seconds.');
     });
   });
 })();
