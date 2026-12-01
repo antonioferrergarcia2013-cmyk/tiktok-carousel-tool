@@ -167,6 +167,13 @@
   .swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
   .sw{height:44px;border-radius:10px;border:2px solid transparent;cursor:pointer;padding:0}
   .sw.active{border-color:#fff;box-shadow:0 0 0 2px var(--pink)}
+  .stock-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .stock-chips .chip{min-height:34px;padding:6px 10px;font-size:12px}
+  .stock-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+  .stock-grid:empty{margin-top:0}
+  .stock-thumb{padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#222;cursor:pointer;aspect-ratio:3/4;min-height:0}
+  .stock-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .stock-thumb.active{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}
   input[type="range"]{width:100%;accent-color:var(--pink);min-height:36px}
   .seg{display:flex;background:#0f0f13;border:1px solid var(--line);border-radius:999px;padding:3px}
   .seg button{flex:1;border:0;background:transparent;color:var(--muted);padding:8px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer;min-height:36px}
@@ -292,7 +299,7 @@
     <div>TikTok Carousels<small>Copy the viral structure · Fill it in · Export at 1080 × 1920</small></div>
   </div>
   <div class="top-actions">
-    <a class="btn" href="#license">License · <span class="js-price">$99</span></a>
+    <a class="btn" href="#license">License · <span class="js-price">$49</span></a>
     <button class="btn" id="btnRandomHook" type="button">⚡ Random hook</button>
     <button class="btn btn-cyan" id="btnCopyCaption" type="button">Copy caption</button>
     <button class="btn btn-primary" id="btnExportAll" type="button">↓ Export all (.PNG)</button>
@@ -313,7 +320,7 @@
     </form>
     <p class="license-error" id="licenseError" role="alert"></p>
     <div class="license-divider">Don't have a license yet?</div>
-    <a class="btn btn-primary license-buy" href="https://buy.stripe.com/aFa8wHgJec9q6xBdlO7EQ04" target="_blank" rel="noopener">Buy license — $99</a>
+    <a class="btn btn-primary license-buy" href="https://buy.stripe.com/3cIaEP78EflCcVZ3Le7EQ05" target="_blank" rel="noopener">Buy license — $49</a>
     <p class="hint">One-time payment on Stripe, no subscription. As soon as you pay, you get your key by email and paste it above. You can view the preview and prices below without a key.</p>
   </div>
 </section>
@@ -474,6 +481,17 @@
         </div>
 
         <div class="field">
+          <label for="stockSearch">Free stock photos</label>
+          <div class="row" style="flex-wrap:nowrap">
+            <input type="text" id="stockSearch" placeholder="Search photos… e.g. gym, office, beach" style="flex:1;min-width:0" />
+            <button class="btn btn-primary" id="btnStockSearch" type="button">Search</button>
+          </div>
+          <div class="stock-chips" id="stockChips" role="group" aria-label="Search photos by niche"></div>
+          <div class="stock-grid" id="stockGrid"></div>
+          <p class="hint" id="stockStatus" style="margin:8px 0 0">Free photos from Openverse (Unsplash, Flickr and more), no account needed. Tap a photo to set it as this slide's background.</p>
+        </div>
+
+        <div class="field">
           <label for="fSize">Headline size · <span id="sizeVal">46</span>px</label>
           <input type="range" id="fSize" min="30" max="64" step="1" value="46" />
         </div>
@@ -513,18 +531,18 @@
       <p class="pricing-sub">One payment and the tool is yours forever. <strong>No subscription</strong>, no renewals and no monthly fees: the same pricing model as slideshow.sh.</p>
 
       <div class="price-row">
-        <span class="price-now" id="priceNow">$99</span>
+        <span class="price-now" id="priceNow">$49</span>
         <span class="price-once">One-time payment · Forever</span>
       </div>
-      <p class="rise-note" id="riseNote">Launch price for the first 5 licenses. 5 licenses left at $99: as soon as the 5th sells, it goes up to $129.</p>
+      <p class="rise-note" id="riseNote">Launch price for the first 5 licenses. 5 licenses left at $49: as soon as the 5th sells, it goes up to $64.</p>
 
-      <a class="btn btn-primary buy-btn" id="buyBtn" href="https://buy.stripe.com/aFa8wHgJec9q6xBdlO7EQ04" target="_blank" rel="noopener">Buy license — <span class="js-price">$99</span></a>
+      <a class="btn btn-primary buy-btn" id="buyBtn" href="https://buy.stripe.com/3cIaEP78EflCcVZ3Le7EQ05" target="_blank" rel="noopener">Buy license — <span class="js-price">$49</span></a>
 
       <ul class="checklist" style="margin-top:20px">
         <li><span class="check-ico">✓</span><span>The <strong>"Steal like an artist"</strong> flow: a library of <strong>10 verified real carousels</strong>, with their TikTok link and views, to copy their structure into the editor + a button to find more virals on TikTok</span></li>
         <li><span class="check-ico">↻</span><span><strong>Updated every week:</strong> every week the most viral carousels of the moment are added, verified with link and views. You never work with outdated structures.</span></li>
         <li><span class="check-ico">✦</span><span><strong>Generator included:</strong> creates the full draft of your carousel in seconds. You pay once, no subscription or usage credits.</span></li>
-        <li><span class="check-ico">✓</span><span>The <strong>6 viral structures</strong> and the <strong>24-hook</strong> library</span></li>
+        <li><span class="check-ico">✓</span><span>The <strong>8 viral structures</strong>, the <strong>24-hook</strong> library and a <strong>built-in free stock-photo search</strong> for your slide backgrounds</span></li>
         <li><span class="check-ico">✓</span><span>The <strong>8 niches</strong> with their hashtags ready for your caption</span></li>
         <li><span class="check-ico">✓</span><span><strong>Unlimited exports</strong> in PNG 1080 × 1920, on desktop and mobile</span></li>
         <li><span class="check-ico">✓</span><span><strong>All future improvements included</strong>, never pay again</span></li>
@@ -533,15 +551,15 @@
       <div class="sold-box">
         <div class="sold-num"><b id="soldCount">0</b><span>Licenses sold</span></div>
         <div class="sold-bar" aria-hidden="true"><i id="soldBar" style="width:0%"></i></div>
-        <p class="hint" id="soldHint" style="margin:0">Public counter since launch. <strong style="color:#fff" id="soldLeft">5</strong> licenses left at <strong style="color:#fff" class="js-price">$99</strong>.</p>
+        <p class="hint" id="soldHint" style="margin:0">Public counter since launch. <strong style="color:#fff" id="soldLeft">5</strong> licenses left at <strong style="color:#fff" class="js-price">$49</strong>.</p>
       </div>
     </div>
 
     <div>
       <h3 class="ladder-title">Public Price Ladder</h3>
-      <p class="hint" style="margin:0;font-size:13px">The price goes up <strong style="color:#fff">based on licenses sold</strong>, not dates: $99 for the first 5, $129 for the next 5, $149 for the next 15, $199 for the next 50, $249 for the next 75, $299 for the next 50 and $399 forever. No surprises or hidden offers: this is the full ladder, announced from day one.</p>
+      <p class="hint" style="margin:0;font-size:13px">The price goes up <strong style="color:#fff">based on licenses sold</strong>, not dates: $49 for the first 5, $64 for the next 5, $74 for the next 15, $99 for the next 50, $124 for the next 75, $149 for the next 50 and $199 forever. No surprises or hidden offers: this is the full ladder, announced from day one.</p>
       <div class="ladder" id="ladder"></div>
-      <p class="hint" style="margin:12px 0 0;font-size:13px">Buy earlier, pay less — and your license is valid forever at the price you paid. Once 200 licenses are sold, the price stays fixed at $399.</p>
+      <p class="hint" style="margin:12px 0 0;font-size:13px">Buy earlier, pay less — and your license is valid forever at the price you paid. Once 200 licenses are sold, the price stays fixed at $199.</p>
     </div>
   </div>
 </section>
@@ -569,7 +587,11 @@
     {id:'arena', name:'Sand', c1:'#221a0e', c2:'#574425', accent:'#ffd60a'},
     {id:'azul-noche', name:'Midnight Blue', c1:'#0a1030', c2:'#1e2a6b', accent:'#7aa2ff'},
     {id:'menta', name:'Mint', c1:'#06231f', c2:'#0f4d43', accent:'#5eead4'},
-    {id:'coral', name:'Coral', c1:'#2a0d0d', c2:'#6b1f1f', accent:'#ff7a59'}
+    {id:'coral', name:'Coral', c1:'#2a0d0d', c2:'#6b1f1f', accent:'#ff7a59'},
+    {id:'brasa', name:'Ember', c1:'#1c0d05', c2:'#8a2f0e', accent:'#ff8c42'},
+    {id:'oliva', name:'Olive', c1:'#131a07', c2:'#445418', accent:'#cde06a'},
+    {id:'acero', name:'Steel', c1:'#0c1219', c2:'#2e4356', accent:'#8ecae6'},
+    {id:'terracota', name:'Terracotta', c1:'#200f0a', c2:'#7a3b26', accent:'#f0a868'}
   ];
 
   var TEMPLATES = [
@@ -634,6 +656,27 @@
         {kicker:'CHECK · 3–4', title:'3 and 4: what makes the difference', body:'3) …\n4) …'},
         {kicker:'CHECK · 5', title:'5: the final 30-second check', body:"If this isn't in place, everything above is useless."},
         {kicker:'SAVE IT', title:'Save it for next time', body:'And share it with that person who always fails on #2.'}
+      ]
+    },
+    {
+      id:'qa', name:'Questions & Answers', desc:'You ask the questions your audience is already searching for, then answer them one per slide. Built for comments and shares.', meta:'6 slides · Comments', grad:'oliva',
+      slides:[
+        {kicker:'Q&A', title:'Your most-asked questions, answered honestly', body:'No fluff. The same answers I give everyone who asks me.'},
+        {kicker:'QUESTION 1', title:'"How long does it actually take?"', body:"The honest answer, with the number nobody wants to hear — and why it's still worth it."},
+        {kicker:'QUESTION 2', title:'"What does it cost to start?"', body:'The real starting cost, and the free version almost nobody uses.'},
+        {kicker:'QUESTION 3', title:'"What\'s the biggest mistake beginners make?"', body:'The one mistake that wastes the most time — and the 10-minute fix.'},
+        {kicker:'QUESTION 4', title:'"Is it too late to start?"', body:"What the data says, not the gurus. The short answer: no, but the window moves."},
+        {kicker:'YOUR QUESTION', title:'What should I answer next?', body:"Drop your question in the comments and I'll answer the most-liked one in the next carousel."}
+      ]
+    },
+    {
+      id:'versus', name:'Comparison — A vs B', desc:'Two options, head to head, with a clear verdict at the end. People love picking a side: comments guaranteed.', meta:'5 slides · Comments', grad:'acero',
+      slides:[
+        {kicker:'A VS B', title:'[Option A] vs [Option B]: which one actually wins?', body:'I tested both. The result surprised me.'},
+        {kicker:'OPTION A', title:'The case for [Option A]', body:'Best at: …\nWorst at: …\nCosts: …'},
+        {kicker:'OPTION B', title:'The case for [Option B]', body:'Best at: …\nWorst at: …\nCosts: …'},
+        {kicker:'HEAD TO HEAD', title:'Where each one wins', body:'Speed: … · Price: … · Results: … · For beginners: …'},
+        {kicker:'THE VERDICT', title:"My pick — and when I'd choose the other one", body:"If you're starting, go with the winner. Already advanced? The other one. Which team are you? Comment A or B."}
       ]
     }
   ];
@@ -958,6 +1001,90 @@
     this.value='';
   });
   $('btnRemoveImg').addEventListener('click', function(){ cur().img=null; renderAll(); });
+
+  /* ---------- Free stock photos (Openverse API, no key) ---------- */
+  var STOCK_QUERIES = {
+    'Business & Money':'business office',
+    'Fitness & Health':'gym workout',
+    'Cooking & Recipes':'food cooking',
+    'Travel':'travel landscape',
+    'Tech & AI':'technology computer',
+    'Motivation & Habits':'sunrise mountain',
+    'Beauty & Style':'beauty skincare',
+    'Education & Languages':'study books'
+  };
+  function renderStockChips(){
+    var el = $('stockChips'); if(!el) return;
+    el.innerHTML = Object.keys(STOCK_QUERIES).map(function(n){
+      return '<button type="button" class="chip" data-stock-niche="'+escapeHtml(n)+'">'+escapeHtml(n)+'</button>';
+    }).join('');
+    Array.prototype.forEach.call(el.querySelectorAll('[data-stock-niche]'), function(b){
+      b.addEventListener('click', function(){
+        var q = STOCK_QUERIES[b.getAttribute('data-stock-niche')];
+        $('stockSearch').value = q;
+        searchStock(q);
+      });
+    });
+  }
+  function searchStock(q){
+    q = (q||'').trim();
+    var grid = $('stockGrid'), status = $('stockStatus');
+    if(!q){ toast('Type what photo you need first'); $('stockSearch').focus(); return; }
+    status.textContent = 'Searching free photos for "' + q + '"…';
+    grid.innerHTML = '';
+    var url = 'https://api.openverse.org/v1/images/?q=' + encodeURIComponent(q)
+      + '&page_size=20&filter_dead=false&fields=id,title,url,thumbnail,creator,license';
+    fetch(url).then(function(r){ if(!r.ok) throw new Error('stock'); return r.json(); })
+    .then(function(data){
+      // Filter BEFORE showing anything: keep only photos served from a stable
+      // host — images.unsplash.com (direct URL) or the Openverse CDN
+      // (api.openverse.org thumbnail proxy). Every other source URL (Flickr,
+      // Stocksnap, Wikimedia…) is discarded. The URL kept on each result is
+      // the one later assigned as the slide background, so backgrounds only
+      // ever come from those two stable hosts.
+      var results = [];
+      ((data && data.results) || []).forEach(function(x){
+        if(!x) return;
+        var stable = null;
+        if(x.url && x.url.indexOf('images.unsplash.com') > -1) stable = x.url;
+        else if(x.thumbnail && x.thumbnail.indexOf('api.openverse.org') > -1) stable = x.thumbnail;
+        if(stable) results.push({title:x.title, creator:x.creator, license:x.license, url:stable});
+      });
+      // Prefer direct Unsplash CDN URLs first, then Openverse CDN ones.
+      results.sort(function(a,b){
+        var au = a.url.indexOf('images.unsplash.com') > -1 ? 0 : 1;
+        var bu = b.url.indexOf('images.unsplash.com') > -1 ? 0 : 1;
+        return au - bu;
+      });
+      if(!results.length){
+        status.textContent = 'No photos found for "' + q + '". Try another word — English works best.';
+        return;
+      }
+      grid.innerHTML = results.map(function(x,i){
+        var label = (x.title || 'Stock photo') + (x.creator ? ' · by ' + x.creator : '');
+        return '<button type="button" class="stock-thumb" data-stock="'+i+'" title="'+escapeHtml(label)+'" aria-label="'+escapeHtml(label)+'">'
+          + '<img loading="lazy" src="'+escapeHtml(x.url)+'" alt="'+escapeHtml(x.title || 'Stock photo')+'" /></button>';
+      }).join('');
+      status.textContent = results.length + ' free photos via Openverse. Tap one to set it as this slide\'s background.';
+      Array.prototype.forEach.call(grid.querySelectorAll('[data-stock]'), function(b){
+        b.addEventListener('click', function(){
+          var item = results[parseInt(b.getAttribute('data-stock'),10)];
+          if(!item) return;
+          cur().img = item.url;
+          renderAll();
+          Array.prototype.forEach.call(grid.querySelectorAll('.stock-thumb'), function(t){ t.classList.remove('active'); });
+          b.classList.add('active');
+          toast('Stock photo applied to this slide');
+        });
+      });
+    })
+    .catch(function(){
+      status.textContent = 'Couldn\'t load photos right now. Check your connection and try again, or upload your own photo above.';
+    });
+  }
+  $('btnStockSearch').addEventListener('click', function(){ searchStock($('stockSearch').value); });
+  $('stockSearch').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); searchStock(this.value); } });
+  renderStockChips();
   $('prevBtn').addEventListener('click', function(){ if(state.current>0){ state.current--; renderAll(); } });
   $('nextBtn').addEventListener('click', function(){ if(state.current<state.slides.length-1){ state.current++; renderAll(); } });
   document.addEventListener('keydown', function(e){
@@ -1074,6 +1201,7 @@
     }
     if(s.img){
       var img=new Image();
+      if(/^https?:\/\//i.test(s.img)) img.crossOrigin='anonymous';
       img.onload=function(){
         // cover draw
         var scale=Math.max(W/img.width, H/img.height); var dw=img.width*scale, dh=img.height*scale;
@@ -1088,7 +1216,10 @@
   function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
 
   function downloadCanvas(canvas, name){
-    var a=document.createElement('a'); a.download=name; a.href=canvas.toDataURL('image/png'); document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    var href;
+    try { href = canvas.toDataURL('image/png'); }
+    catch(e){ toast('This photo\'s source blocks export. Pick another stock photo or upload your own.'); return; }
+    var a=document.createElement('a'); a.download=name; a.href=href; document.body.appendChild(a); a.click(); document.body.removeChild(a);
   }
   function pad(n){ return (n<10?'0':'')+n; }
 
@@ -1109,13 +1240,13 @@
   var SOLD = 0; // Public counter of licenses sold: starts at 0 at launch
   // Exact slideshow.sh ladder: price depends on licenses sold, not dates.
   var LADDER = [
-    {price:99,  from:0,   to:4,        title:'First 5 licenses',  range:'0 to 4 sold'},
-    {price:129, from:5,   to:9,        title:'Licenses 6 to 10',      range:'5 to 9 sold'},
-    {price:149, from:10,  to:24,       title:'Licenses 11 to 25',     range:'10 to 24 sold'},
-    {price:199, from:25,  to:74,       title:'Licenses 26 to 75',     range:'25 to 74 sold'},
-    {price:249, from:75,  to:149,      title:'Licenses 76 to 150',    range:'75 to 149 sold'},
-    {price:299, from:150, to:199,      title:'Licenses 151 to 200',   range:'150 to 199 sold'},
-    {price:399, from:200, to:Infinity, title:'Final price',          range:'From 200 sold'}
+    {price:49,  from:0,   to:4,        title:'First 5 licenses',  range:'0 to 4 sold'},
+    {price:64,  from:5,   to:9,        title:'Licenses 6 to 10',      range:'5 to 9 sold'},
+    {price:74,  from:10,  to:24,       title:'Licenses 11 to 25',     range:'10 to 24 sold'},
+    {price:99,  from:25,  to:74,       title:'Licenses 26 to 75',     range:'25 to 74 sold'},
+    {price:124, from:75,  to:149,      title:'Licenses 76 to 150',    range:'75 to 149 sold'},
+    {price:149, from:150, to:199,      title:'Licenses 151 to 200',   range:'150 to 199 sold'},
+    {price:199, from:200, to:Infinity, title:'Final price',          range:'From 200 sold'}
   ];
 
   function renderPricing(){
@@ -1160,7 +1291,7 @@
     }
 
     var buy = $('buyBtn');
-    buy.href = 'https://buy.stripe.com/aFa8wHgJec9q6xBdlO7EQ04';
+    buy.href = 'https://buy.stripe.com/3cIaEP78EflCcVZ3Le7EQ05';
     buy.target = '_blank';
     buy.rel = 'noopener';
   }
@@ -1234,6 +1365,21 @@
       {kicker:'CHECK · 3–4', title:'3 and 4: what makes the difference', body:'3) A fixed slot in your day for ' + c.topic + '.\n4) A way to measure progress every week.'},
       {kicker:'CHECK · 5', title:'5: the final 30-second check', body:'Ask yourself: can I keep this up for 90 days? If the answer is no, simplify before you start.'},
       {kicker:'SAVE IT', title:'Save it for next time', body:'And share it with that person who always fails on #2 with ' + c.topic + '.'}
+    ];},
+    qa: function(c){ return [
+      {kicker:'Q&A', title: c.hook, body:'Your most-asked questions about ' + c.topic + ', answered honestly. No fluff.'},
+      {kicker:'QUESTION 1', title:'"How long does ' + c.topic + ' actually take?"', body:'The honest answer, with the number nobody wants to hear — and why it\'s still worth it.'},
+      {kicker:'QUESTION 2', title:'"What does it cost to start with ' + c.topic + '?"', body:'The real starting cost, and the free version almost nobody uses.'},
+      {kicker:'QUESTION 3', title:'"What\'s the biggest mistake beginners make?"', body:'With ' + c.topic + ' it\'s starting too big. The fix takes 10 minutes: shrink the first step until it feels easy.'},
+      {kicker:'QUESTION 4', title:'"Is it too late to start?"', body:'What the data says, not the gurus. The short answer: no, but the window moves.'},
+      {kicker:'YOUR QUESTION', title:'What should I answer next?', body:'Drop your question about ' + c.topic + ' in the comments and I\'ll answer the most-liked one in the next carousel.'}
+    ];},
+    versus: function(c){ return [
+      {kicker:'A VS B', title: c.hook, body:'Two ways to approach ' + c.topic + ', head to head. I tested both. The result surprised me.'},
+      {kicker:'OPTION A', title:'The case for the classic way', body:'Best at: proven results with ' + c.topic + '.\nWorst at: slow to start.\nCosts: more time than money.'},
+      {kicker:'OPTION B', title:'The case for the new way', body:'Best at: fast start with ' + c.topic + '.\nWorst at: easy to do badly.\nCosts: less time, more trial and error.'},
+      {kicker:'HEAD TO HEAD', title:'Where each one wins', body:'Speed: B · Price: A · Results: tie · For beginners: B. It depends on where you are with ' + c.topic + '.'},
+      {kicker:'THE VERDICT', title:'My pick — and when I\'d choose the other one', body:'Starting with ' + c.topic + '? Go with B. Already consistent? A wins. Which team are you? Comment A or B.'}
     ];}
   };
 
@@ -1264,6 +1410,7 @@
 
   /* ---------- Init ---------- */
   loadTemplate('error');
+  searchStock(STOCK_QUERIES[state.niche]);
 })();
 </script>
 
