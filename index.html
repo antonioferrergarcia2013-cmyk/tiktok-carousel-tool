@@ -43,7 +43,8 @@
   .panel{min-width:0}
   .tpl>span:last-child{min-width:0;flex:1}
   .tpl h3,.tpl p{overflow-wrap:break-word;word-break:break-word}
-  .tabs{min-width:0}.tab{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tabs{min-width:0;flex-wrap:wrap}
+  .tab{min-width:0}
   @media(max-width:1100px){.layout{grid-template-columns:280px 1fr}.col-editor{grid-column:1/-1}}
   @media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr);padding:14px 12px 32px}.topbar{padding:10px 12px}.logo{font-size:16px;min-width:0}.logo small{white-space:normal}.top-actions{margin-left:0;width:100%}.top-actions .btn{flex:1;justify-content:center}}
   /* ===== MÓVIL WEB — usable con una mano, sin zoom ni scroll lateral ===== */
@@ -70,7 +71,7 @@
     .slide-view{padding:22px 18px 64px}
     .slide-title{line-height:1.08}
     .progress{width:min(92vw,360px)}
-    .stat-grid{width:100%!important}
+    .stat-grid{width:100%!important;grid-template-columns:1fr!important}
     .stat{padding:10px 6px}.stat b{font-size:17px}
     .strip{gap:8px;padding-bottom:12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
     .thumb,.add-slide{width:58px;height:90px;scroll-snap-align:start}
@@ -106,8 +107,8 @@
   .panel-head h2{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#fff}
   .panel-head span{font-size:12px;color:var(--muted)}
   .panel-body{padding:0 14px 16px}
-  .tabs{display:flex;gap:6px;padding:0 14px 12px}
-  .tab{flex:1;padding:9px 6px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:600;font-size:13px;cursor:pointer;min-height:38px}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px}
+  .tab{flex:1 1 calc(50% - 6px);padding:9px 8px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:600;font-size:13px;cursor:pointer;min-height:38px;white-space:normal;text-align:center;line-height:1.25}
   .tab.active{background:#fff;color:#000;border-color:#fff}
   .tpl{display:flex;gap:12px;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;cursor:pointer;color:var(--text)}
   .tpl:hover{border-color:#454556}
